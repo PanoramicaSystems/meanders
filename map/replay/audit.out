@@ -1,0 +1,27 @@
+3 3 3 0 0
+4 12 0 0 0
+5 50 50 50 0
+6 195 0 195 60
+7 756 756 756 0
+8 2968 0 4228 832
+9 11670 11670 11670 0
+10 46665 0 46665 6600
+11 187957 187957 187957 0
+12 767712 0 1003332 96600
+13 3164096 3164096 3164096 0
+14 13188266 0 13188266 880824
+through 14 17370350 3364532 17607215 984916
+15 55453841 55453841 55453841 0
+16 235320036 0 293518176 13719552
+majority 3 matchings 4 legal splices 9
+majority 4 matchings 9 legal splices 24
+majority 5 matchings 21 legal splices 85
+majority 6 matchings 51 legal splices 240
+majority 7 matchings 127 legal splices 742
+majority 8 matchings 323 legal splices 2136
+majority 9 matchings 835 legal splices 6372
+majority 10 matchings 2188 legal splices 18510
+majority 11 matchings 5798 legal splices 54593
+majority 12 matchings 15511 legal splices 159372
+majority 13 matchings 41835 legal splices 468481
+both induction budgets passed

@@ -1,0 +1,10 @@
+prefix length 0 candidate pairs 1 accepted 1 aggregates 1
+prefix length 1 candidate pairs 4 accepted 3 aggregates 3
+prefix length 2 candidate pairs 20 accepted 11 aggregates 11
+prefix length 3 candidate pairs 104 accepted 45 aggregates 45
+prefix length 4 candidate pairs 560 accepted 199 aggregates 197
+prefix length 5 candidate pairs 3072 accepted 925 aggregates 892
+prefix length 6 candidate pairs 17088 accepted 4445 aggregates 4102
+faces [[1, 2, 5, 7], [1, 7, 8, 2], [2, 3, 5], [2, 8, 4, 3], [3, 4, 6, 5], [4, 8, 6], [5, 6, 8], [5, 8, 7]]
+all tours [(1, 1), (10, 2), (20, 2), (30, 1)] reserved [(1, 1), (10, 2)]
+equal suffixes [(((-2, -1), (1, 2)), 1, 1), (((-2, 2), (-1, 1)), 0, 1)]

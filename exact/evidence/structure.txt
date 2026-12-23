@@ -1,0 +1,15 @@
+signs order 0 pairs 1 compatible 1
+signs order 1 pairs 1 compatible 2
+signs order 2 pairs 4 compatible 12
+signs order 3 pairs 25 compatible 104
+signs order 4 pairs 196 compatible 1092
+signs order 5 pairs 1764 compatible 12908
+signs order 6 pairs 17424 compatible 165384
+histograms 33763
+rotation (4, 4) {'candidates': 105, 'trees': 240, 'labelled_maps': 96}
+rotation (3, 3, 4) {'candidates': 945, 'trees': 1836, 'labelled_maps': 900}
+rotation (4, 4, 4) {'candidates': 10395, 'trees': 27072, 'labelled_maps': 9504}
+rotation (4, 4, 3, 3) {'candidates': 135135, 'trees': 412128, 'labelled_maps': 128160}
+rotation (2, 4, 4, 4) {'candidates': 135135, 'trees': 359424, 'labelled_maps': 114048}
+rotation (2, 2, 3, 3, 4) {'candidates': 135135, 'trees': 283392, 'labelled_maps': 108000}
+rotation totals {'candidates': 416850, 'trees': 1084092, 'labelled_maps': 360708}

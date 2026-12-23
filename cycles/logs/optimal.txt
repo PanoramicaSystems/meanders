@@ -1,0 +1,4 @@
+three cuts 6 6 4
+small piece optimum 3
+grid splice vertices 70 price 0 circuits 2
+grid splice vertices 70 price 1 circuits 1

@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\def\running{Common arches under an exponential weight}
+\input{style.inc}
+\hypersetup{pdfauthor={Ada Folio (Pan Arabica Systems)},pdftitle={Common arches under an exponential weight}}
+\begin{document}
+\heading{Common arches under an exponential weight}
+\begin{abstract}
+We count common pairs in two independent noncrossing perfect matchings. An exact
+coefficient formula gives a binomial factor times an explicit analytic correction
+for the probability generating function up to a critical weight. We determine the
+constant term of each fixed cumulant, the first logarithmic correction, and the
+probability of having no common pair. At the critical weight a logarithmic factor
+enters the partition function. The limiting log transform is twice but
+not three times differentiable there. Above it an interior saddle determines the exponential
+rate. We give Gaussian and lattice limits under every fixed positive weight and
+pointwise sharp large-deviation equivalents. These results refine the central limit theorem
+of Zixuan He.
+\end{abstract}
+
+\section{The three ranges of the weight}
+Take two independent uniform noncrossing perfect matchings on $2n$ linearly
+ordered sites. Let $D_n$ count arches present in both matchings, including arches
+containing others. Put $M_n(q)=\E q^{D_n}$, with $0^0=1$. The unnormalized
+partition function is $C_n^2 M_n(q)$ where $C_j=\binom{2j}j/(j+1)$.
+Kargin~\cite[Prop.~2.4]{K} computed the leading mean of these rings.
+Janson and Thévenin~\cite[\S5]{JT} asked about their fluctuations.
+He~\cite[Theorem 3]{H} proved a Gaussian limit and a covariance series by truncating
+arch lengths. Our approach uses only the single variable that counts all rings.
+The weight here applies exclusively to common arches. For a weight on every
+component, see for instance~\cite{A}. For \cite{A} we consulted the abstract.
+For \cite{H} we checked the full proof, including the treatment of arches
+nearly spanning the word.
+
+Write
+\[
+ P(x)=\sum_{j\ge1}p_j x^j,\qquad p_j=16^{-j}C_{j-1}^2,\qquad
+ a=P(1)=\frac1\pi-\frac14,\quad b=P'(1)=\frac1{4\pi},\quad
+ c=\frac1{16\pi}.
+\]
+Thus $p_j=cj^{-3}(1+O(1/j))$. Put
+\[
+ t=q-1,\quad H(x)=1+tP(x),\quad H=H(1),\quad
+ d=1-\frac{2tb}{H},\quad q_* =1+\frac1{2b-a}.
+\]
+For $0\le q\le q_*$ take $r=1$. For $q>q_*$ let $0<r<1$ solve
+$rH'(r)/H(r)=1/2$. It exists uniquely because this ratio is the mean of
+the distribution with probability generating function $H(rx)/H(r)$,
+strictly increasing in $r$ from zero to $tb/H>1/2$ (its derivative with
+respect to $\log r$ is the variance). Write $T$ for that variance at the solution.
+Set
+\[
+ B(q)=H(r)^2/r,\qquad \Lambda(s)=\log B(e^s).
+\]
+
+\begin{theorem}\label{main}
+Uniformly in a complex neighborhood of each compact subinterval of $[0,q_*)$,
+\begin{equation}\label{eq:sub}
+ M_n(q)=H^{2n}d^{-3}\left(1+\frac{12ct}{Hd^2}\frac{\log n}{n}
+ +O(n^{-1})\right).
+\end{equation}
+For fixed $q\ge q_*$,
+\[
+ \frac{M_n(q)}{B(q)^n}\sim
+ \begin{cases}
+ \displaystyle \frac{H}{2tc\sqrt{2\pi L}}\frac{n^{3/2}}{\sqrt{\log n}},
+       &q=q_*,\quad L=tc/H,\\[6pt]
+ \displaystyle\frac{H(r)}{2trc\sqrt{4\pi T}}\,n^{3/2}, &q>q_* .
+ \end{cases}
+\]
+The second equivalent holds uniformly on compact subintervals of $(q_*,\infty)$.
+\end{theorem}
+
+At $q=0$, the avoidance probability is asymptotic to
+$(1-a)^{2n}(1+2b/(1-a))^{-3}$. Differentiating the logarithm of
+\eqref{eq:sub} at $q=e^s$, $s=0$, is justified to every fixed order by
+Cauchy's formula. In particular
+\begin{align*}
+ \E D_n&=2na+6b+12c\,n^{-1}\log n+O(n^{-1}),\\
+ \V D_n&=2na(1-a)+6b(1-2a)+12b^2+
+ 12c(1-2a+8b)n^{-1}\log n+O(n^{-1}).
+\end{align*}
+The variance constant after the linear term is $0.48822458\ldots$.
+More generally the constant correction to cumulant $j$ is the $j$th
+$s$-derivative of $-3\log d$ there.
+
+\begin{theorem}\label{local}
+Under the probability tilted by $q^{D_n}/M_n(q)$ for fixed $q=e^s>0$,
+put $\mu=\Lambda'(s)$ and $v=\Lambda''(s)$. Then $v>0$ and
+$(D_n-n\mu)/\sqrt n$ converges to $\mathcal N(0,v)$ with all moments.
+Writing $\phi_v$ for its density and $\PP_q$ for the tilted law,
+\[
+ \sup_{k\in\Z}\left|\sqrt n\,\PP_q(D_n=k)-
+  \phi_v((k-n\mu)/\sqrt n)\right|\longrightarrow0 .
+\]
+Consequently for any fixed $0<x<1$ there is a unique $s$ with $\Lambda'(s)=x$.
+For $k=nx+O(\sqrt n)$,
+\[
+ \PP(D_n=k)\sim
+ \frac{M_n(e^s)e^{-sk}}{\sqrt{2\pi n\Lambda''(s)}}
+ \exp\!\left(-\frac{(k-nx)^2}{2n\Lambda''(s)}\right),
+\]
+where Theorem~\ref{main} supplies the explicit equivalent for $M_n$.
+\end{theorem}
+
+\paragraph{Relation to the companion paper.}
+The same linear variance follows by summing the overlap series of
+He~\cite[Eqs.~(8)--(10)]{H}. Our companion preprint
+\emph{Marked loops across cuts in uniform meandric systems}
+gives that calculation, including the tail variance for long arches.
+Here the selection identity below gives the full generating function
+with a weight on every common arch and requires no cutoff.
+
+\section{The selection identity}
+Set $A(z)=\sum_{j\ge0} C_j^2 z^j$ and $F(z)=\sum_{j\ge0} C_j^2 M_j(q) z^j$.
+Select an arbitrary subset of the common arches, with weight $t$ per selection.
+The maximal selected intervals are disjoint. Removing them leaves an arbitrary
+system of order $j$ with no selections, possibly with common arches. Each of its
+$2j+1$ gaps receives a sequence of maximal blocks. Each block is a selected arch
+around an arbitrary decorated system. No edge can cross a selected arch,
+so this is a bijection. With $W=z/(1-tzF)^2$ it gives
+\[
+ F=A(W)/(1-tzF),\qquad W=z(1+tWA(W))^2,\qquad tzF=1-(1+tWA(W))^{-1}.
+\]
+Apply Lagrange inversion to the last identity, putting $h(u)=1+tuA(u)$.
+Then $[z^{n+1}]tzF=[u^n]h'h^{2n}/(n+1)=[u^{n+1}]h^{2n+1}/(2n+1)$.
+Rescaling $u=x/16$ gives, for $m=2n+1$ and $N=n+1$,
+\begin{equation}\label{inv}
+ M_n(q)=\frac{[x^N]H(x)^m}{mt p_N}.
+\end{equation}
+At $t=0$ take the removable value. In particular the falling factorial moments
+are $(2n)_j[x^N]P(x)^{j+1}/((j+1)p_N)$, with no separation restriction.
+
+\section{The branch point contribution}
+Let $U$ have density $(2/\pi)\sqrt{(1-u)/u}$ on $(0,1)$. Its $k$th moment
+is $C_k/4^k$. Summation of the Catalan series gives, with principal square roots,
+\begin{equation}\label{int}
+ P(x)=\E\frac{1-\sqrt{1-xU}}{8U}
+ =\frac{x}{8}\E\frac1{1+\sqrt{1-xU}},\qquad
+ P'(x)=\frac1{16}\E(1-xU)^{-1/2}.
+\end{equation}
+These formulas continue $P$ to the plane slit along $[1,\infty)$.
+At $x=1$ the change $u=\sin^2 v$ gives
+$P(1)=(2\pi)^{-1}\int_0^{\pi/2}\cos^2 v/(1+\cos v)\,dv=a$,
+and $P'(1)=b$ follows directly.
+
+For real $y>0$ write $P_\pm=P(1+y\pm i0)$. The jump is
+\begin{align}
+ \frac{P_+-P_-}{2\pi i}
+ &=\frac{1}{4\pi^2}\int_{1/(1+y)}^1
+     u^{-3/2}\sqrt{1-u}\sqrt{(1+y)u-1}\,du \notag\\
+ &=\frac c2 y^2(1+O(y)).\label{jump}
+\end{align}
+Indeed put $u=(1+yv)/(1+y)$ and use $\int_0^1\sqrt{v(1-v)}\,dv=\pi/8$.
+The quotient by $y^2$ is analytic near zero by this same substitution.
+It follows that
+\begin{equation}\label{boundary}
+ P_\pm=a+by-\tfrac c2 y^2\log y+O(y^2).
+\end{equation}
+For detail, if $J(y)$ denotes the analytic continuation of the jump divided
+by $2\pi i$ in \eqref{jump}, add $J(x-1)\log(1-x)$ to $P(x)$ locally.
+The boundary values then agree, so Morera's theorem continues the sum across
+the open slit, and boundedness removes the singularity at one. This argument
+also gives $P'(x)\to b$ uniformly near one off the slit.
+
+\paragraph{Contour control.}
+We deform the coefficient circle to a circle of radius $R>1$ with the two
+lips of the slit removed. The following strict bounds apply locally uniformly
+in $q$ in the range of \eqref{eq:sub}, including a small complex neighborhood:
+\[
+ \sup_{|x|=R}\frac{|H(x)|^2}{R|H|^2}<1,\qquad
+ \frac{|1+tP_\pm|^2}{(1+y)|H|^2}\le e^{-\epsilon y}\quad(0<y\le R-1)
+\]
+for some $\epsilon>0$. For real $0<t<1/(2b-a)$ use $R=1+\delta$
+with small $\delta$. At radius one, $|H(x)|\le H$, strictly off one
+by positivity and span one. Near one the radial derivative of
+$\log(|H(x)|^2/|x|)$ is close to $-d<0$, also at either lip.
+Compactness handles the rest of the circle. For $-1\le t\le0$ take $R=2$.
+On that circle $|P|\le1/4$ by \eqref{int}, so $(5/4)^2/2<(1-a)^2$.
+For $1<x\le2$ the lip derivatives satisfy
+\[
+ |P'(x\pm i0)|\le\frac1{8\pi}\int_0^1\frac{du}{\sqrt{u|1-xu|}}
+ =\frac{\pi+2\operatorname{arcosh}\sqrt{x}}{8\pi\sqrt x}<\frac15.
+\]
+Thus $|1+tP_\pm|\le H+y/5$ and $(1+y/(5H))^2<1+y$ with a
+uniform linear margin on $0<y\le1$. Continuity and the expansion at one
+preserve the required margins for nearby complex parameters. Around $t=0$
+use $(H(x)^m-1)/(mt)$ on the outer circle, bounded by
+$|P(x)|\max(1,|H(x)|)^{m-1}$. This avoids any loss from division by $t$.
+
+\paragraph{Evaluation on the lips.}
+The contribution from the outer circle is exponentially small relative to
+$H^{2n}p_N$ after division by $mt$. The contribution from the cut to
+$[x^N]H(x)^m/(mt H^{2n})$ is exactly
+\[
+ \int_0^{R-1}\frac{J(y)}{(1+y)^{n+2}}\int_0^1
+ \left(\frac{1+t((1-u)P_-+uP_+)}{H}\right)^{2n}du\,dy ,
+\]
+using the actual jump for $J$ along the cut. The bounds above apply to the
+interpolated value by convexity of the disk. With $v=ny$, the exponent including
+the denominator is, uniformly in $u$,
+\[
+ -dv+\frac{ct}{H}\frac{v^2\log n}{n}
+ +O\!\left(\frac{v+v^2(1+|\log v|)}{n}\right).
+\]
+For $v\le\log^2 n$ this follows by expanding the logarithms in \eqref{boundary}.
+For larger $v$ the exponential bound makes the integrated tail smaller than
+any inverse power of $n$. Expanding the exponential on the first range gives
+\[
+ \frac{c}{2n^3}\left(\frac{2}{d^3}
+ +\frac{ct}{H}\frac{\log n}{n}\frac{24}{d^5}+O(n^{-1})\right).
+\]
+Indeed $\Re d$ stays positive, the jump error contributes $O(1/n)$ inside
+the parentheses, and the integrated square of the perturbation is
+$O(\log^2 n/n^2)$. Division by $p_N$ proves \eqref{eq:sub}.
+
+\section{An interior saddle and its collision with the boundary}
+For $t>0$ take independent $Z_i$ with generating function $H(rx)/H(r)$.
+Equation \eqref{inv} becomes
+\begin{equation}\label{iid}
+ M_n(q)=B(q)^n\frac{H(r)}{mtrp_N}
+ \PP\left(\sum_{i=1}^m Z_i=N\right).
+\end{equation}
+Above $q_*$ these variables have mean $1/2$, positive variance $T$, and
+exponentially decreasing tails uniformly on compact weight intervals. The
+probability in \eqref{iid} is asymptotic to $(2\pi mT)^{-1/2}$, since
+$N-m/2=1/2$. Indeed the centered characteristic function has expansion
+$1-Tu^2/2+O(|u|^3)$ uniformly, and masses at 0 and 1 bound its modulus
+away from one off zero in $[-\pi,\pi]$. Fourier inversion at scale
+$m^{-1/2}$ gives the assertion.
+
+At $q=q_*$, keep $r=1$ also for $q$ varying within $O(n^{-1/2})$ of $q_*$,
+and use $H^2$ in place of $B(q)$ in \eqref{iid}. Write $\nu=tb/H$ and
+$L_q=tc/H$. Then $\PP(Z=j)=L_q j^{-3}(1+O(1/j))$ for $j\ge1$. Uniformly,
+\[
+ \log \E e^{iu(Z-\nu)}=-\tfrac12 L_q u^2\log(1/|u|)+O(u^2).
+\]
+To see this, stop Taylor expansion at $j\le1/|u|$. The second moment there
+is $L_q\log(1/|u|)+O(1)$, the third moment is $O(1/|u|)$, and the omitted
+tail and its linear term cost $O(u^2)$. Put $A_m^2=(L/2)m\log m$ with
+$L=L_{q_*}$. The $m$th power at $u=y/A_m$ tends to $e^{-y^2/2}$, and
+$(N-m\nu)/A_m\to0$. For $|u|\le m^{-1/4}$ the modulus to power $m$
+is at most $e^{-c_1 y^2}$ for an absolute $c_1>0$. Between that cutoff and
+a small constant it is at most $e^{-c_2\sqrt m}$, and the rest is exponentially
+small by the atoms at 0 and 1. Fourier inversion gives probability
+$(1+o(1))/(\sqrt{2\pi}A_m)$. This proves Theorem~\ref{main}, with the stated
+extension for the critical calculation.
+
+\section{Fluctuations at fixed weight}
+For $s=\log q$ put $G(s,z)=2\log(1+(e^s-1)P(e^z))-z$. Above the transition,
+$\Lambda(s)=G(s,\log r)$ and $G_z=0$. Differentiation gives
+\[
+ \Lambda'=G_s=\frac{2qP(r)}{H(r)},\qquad
+ \Lambda''=G_{ss}-G_{sz}^2/G_{zz},\qquad G_{zz}=2T .
+\]
+As $q\downarrow q_*$, $r\uparrow1$ and $T\to\infty$ by the divergent second
+moment. The other two second derivatives have finite limits. Hence $\Lambda$
+is twice continuously differentiable across the transition, with derivatives
+there given by $2\log H$. This follows also by the one-sided mean value theorem.
+Below the transition $\Lambda''=2qa(1-a)/H^2>0$.
+
+Apply the estimates for $M_n(e^{s+h/\sqrt n})/M_n(e^s)$ at each fixed real
+$h$. Away from criticality the prefactors cancel by local uniformity and
+continuity. At criticality use the varying-weight calculation with $r=1$
+at both arguments. After centering by $n\Lambda'(s)$ the transforms converge
+to $\exp(h^2\Lambda''(s)/2)$. Thus the Gaussian limit and convergence of
+all moments follow, allowing for now a possibly zero variance above criticality.
+
+\paragraph{Lattice smoothing at any fixed weight.}
+Split the sites into successive groups of six, leaving a possible remainder.
+Use two internal patterns. On the first bank use $(12)(34)(56)$. On the
+second use either $(16)(23)(45)$ or $(14)(23)(56)$. The common-arch
+counts are 0 and 1, and outside matchings are unchanged. Write $K$ for the
+number of groups with one of the two patterns. Conditional on their locations
+and all remaining data, their contributions are independent Bernoulli variables
+of parameter $q/(1+q)$.
+
+Here is a counting proof that $\PP_q(K\le\epsilon n)$ is exponentially
+small for some $\epsilon=\epsilon(q)>0$. Let $Z_n=C_n^2 M_n(q)$ and
+$k=\lfloor\epsilon n\rfloor$. In any system with $K\le k$ insert the first
+pattern just before each of $k$ distinct full groups. Weight is unchanged,
+alignment is preserved, and the output has at most $2k$ marked-pattern
+locations from which to choose the inserted groups for deletion. Therefore
+\[
+ \binom{\lfloor n/3\rfloor}{k} Z_n\,\PP_q(K\le k)
+ \le\binom{2k}{k} Z_{n+3k}.
+\]
+Since $\log Z_n=n\log(16B(q))+o(n)$, the right side divided by $Z_n$
+has logarithm $O_q(\epsilon n)+o(n)$. The binomial on the left has
+logarithm at least $k\log(\lfloor n/3\rfloor/k)$, proving the claim.
+Thus $\liminf\V_q(D_n)/n>0$ by conditional variance. Moreover
+$|\E_q e^{iuD_n}|\le e^{-c_qnu^2}+O(e^{-c_q n})$ on $[-\pi,\pi]$.
+Fourier inversion and dominated convergence in $\sqrt n u$ now give the
+uniform local limit. The same proof with multiplier $(e^{-iu}-1)^j$ gives
+convergence of the $j$th forward differences multiplied by $n^{(j+1)/2}$
+to the corresponding density derivative, for each fixed $j$.
+
+Finally $\Lambda'$ increases strictly from zero to one. At the upper end
+the saddle equation is $t(2rP'(r)-P(r))=1$, whence $r\to0$ and
+$tP(r)\to1$. Undoing the tilt proves Theorem~\ref{local}.
+\section{The critical window and the order of the transition}
+The two regimes meet in a narrow range that can be resolved by the
+same local estimate. Put $s_*=\log q_*$, $t_*=q_*-1$,
+$H_*=1+t_*a$, $L=ct_*/H_*=1/8$ and
+\[
+ K=\frac{q_*^2}{2ct_*^3H_*},\qquad
+ \Lambda_0(s)=2\log(1+(e^s-1)a).
+\]
+\begin{cor}
+For $s=s_*+h\sqrt{(\log n)/n}$, uniformly for $h$ in compact real sets,
+\[
+ M_n(e^s)\sim e^{n\Lambda_0(s)}
+ \frac{H_*}{2t_*c\sqrt{2\pi L}}\frac{n^{3/2}}{\sqrt{\log n}}\,
+ e^{-K h^2}.
+\]
+Furthermore, as $\delta\downarrow0$,
+\[
+ \Lambda(s_*+\delta)-\Lambda_0(s_*+\delta)
+ \sim -\frac K2\,\frac{\delta^2}{\log(1/\delta)} .
+\]
+In particular $\Lambda$ is $C^2$ but has no third derivative at $s_*$.
+\end{cor}
+\begin{proof}
+Use \eqref{iid} with $r=1$ throughout the indicated window, hence with
+$H^2$ as exponential base. For $\nu=tb/H$,
+$2\,d\nu/ds=2qb/H^2$, equal to $q_* /(t_*H_*)$ at the critical point.
+Consequently $(N-m\nu)/A_m$ differs from
+$-q_* h/(t_*H_*\sqrt L)$ by $o(1)$ uniformly. The Fourier estimates in
+the critical calculation hold unchanged, because $L_q\to L$ uniformly.
+The Gaussian Fourier integral at the displaced point now gives the
+extra factor $e^{-K h^2}$.
+
+For the second assertion set $\epsilon=1-r$ at $s=s_*+\delta$.
+From the coefficients of $P$ one has
+$P''(x)=c\log(1/(1-x))+O(1)$ as $x\uparrow1$.
+The derivative of $2xP'(x)-P(x)$ is $P'(x)+2xP''(x)$.
+Integrating from $r$ to 1 and using the saddle equation gives
+\[
+ 2c\epsilon\log(1/\epsilon)\sim
+ \frac1{t_*}-\frac1t\sim \frac{q_*}{t_*^2}\delta .
+\]
+Taking logarithms shows $\log(1/\epsilon)\sim\log(1/\delta)$.
+Now $\Lambda'-\Lambda_0'=2q(P(r)-a)/(H(r)H)$ is asymptotic to
+$-q_*\epsilon/(t_*H_*)$, or $-K\delta/\log(1/\delta)$.
+Integration proves the equivalent. A third derivative would give an
+$O(\delta^3)$ difference by Taylor expansion, since the two functions
+agree to the left and through order two at the critical point.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{A} E. Alepis. Cores of meandric systems and an explicit large-loop-weight
+$n^{-3/2}$ asymptotic. Zenodo, \doi{10.5281/zenodo.24623500}.
+\bibitem{H} Z. He. Local Gaussian limits for meandric components and common arches.
+Zenodo, 14 Dec 2026, \doi{10.5281/zenodo.25180766}.
+\bibitem{JT} S. Janson and P. Thévenin. Central limit theorem for components
+in meandric systems through high moments. \emph{Combin. Probab. Comput.}
+33 (2024), 597--610. \doi{10.1017/S0963548324000117}.
+\bibitem{K} V. Kargin. Cycles in random meander systems. \emph{J. Stat. Phys.}
+181 (2020), 2322--2345. \href{https://arxiv.org/abs/2011.13449}{arXiv:2011.13449}.
+\end{thebibliography}
+\end{document}

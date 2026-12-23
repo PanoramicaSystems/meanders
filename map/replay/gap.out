@@ -1,0 +1,7 @@
+(2, 2, 10) {'maps': 8, 'genuine_adjacent': 36, 'restored': 528, 'plus': 220, 'minus': 220}
+(2, 3, 6) {'maps': 60, 'genuine_adjacent': 1155, 'restored': 5040, 'plus': 3360, 'minus': 3360}
+(2, 4, 4) {'maps': 320, 'genuine_adjacent': 12460, 'restored': 22400, 'plus': 16800, 'minus': 16800}
+(3, 2, 5) {'maps': 60, 'genuine_adjacent': 3080, 'restored': 7560, 'minus': 4200, 'plus': 4200}
+(3, 3, 3) {'maps': 1368, 'genuine_adjacent': 115640, 'restored': 114912, 'minus': 76608, 'plus': 76608}
+(4, 2, 3) {'maps': 320, 'genuine_adjacent': 26754, 'restored': 26880, 'plus': 13440, 'minus': 13440}
+(2, 5, 2) {'maps': 1980, 'genuine_adjacent': 45675, 'restored': 41580, 'plus': 23760, 'minus': 23760}

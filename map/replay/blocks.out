@@ -1,0 +1,11 @@
+size 1 1
+size 3 1
+size 5 3
+size 7 14
+2x2 orders 8, prefix 72, suffix 200, fail snake 0
+2x3 orders 60, prefix 1620, suffix 7500, fail snake 12
+3x2 orders 60, prefix 4860, suffix 37500
+2x4 orders 320, prefix 3200, suffix 6400, fail snake 112
+3x3 orders 1368, prefix 13680, suffix 27360
+2x5 orders 1980, prefix 19800, suffix 39600, fail snake 960
+4x2 orders 320, prefix 3200, suffix 6400

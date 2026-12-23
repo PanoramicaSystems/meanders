@@ -1,0 +1,12 @@
+order, distinct rows, affine rank on six columns, rank with two redundant columns
+1 1 0 0
+2 4 3 3
+3 9 5 5
+4 21 6 6
+5 37 6 6
+6 68 6 6
+negative control: n, wrong single, true single, wrong separated and wrong nested
+1 1 1 0 0
+2 3 4 1 1
+3 18 27 5 5
+4 145 232 39 36

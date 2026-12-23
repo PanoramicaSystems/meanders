@@ -1,0 +1,17 @@
+length pairs mixed paths, shapes, terminal windows
+1 4 4 0 8
+2 16 18 1 48
+3 64 96 1 320
+4 256 406 4 1536
+5 1024 1872 4 8192
+6 4096 7776 19 36864
+7 16384 34080 19 180224
+8 65536 140294 114 786432
+order cuts wrong-suffix slots
+1 6 0 0
+2 60 0 3
+3 700 8 24
+first error (zero-based edges, cut after i and j sites) (((0, 1), (2, 5), (3, 4)), ((0, 3), (1, 2), (4, 5)), 1, 4)
+4 8820 200 225
+5 116424 3760 2352
+6 1585584 63998 26460

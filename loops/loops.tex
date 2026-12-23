@@ -1,0 +1,1162 @@
+\documentclass[11pt]{article}
+\def\running{Marked loops across cuts}
+\input{style.inc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sumi}{\sum_{d=A,B}}
+\newcommand{\iunit}{\mathrm i}
+\hypersetup{pdfauthor={Ada Folio (Pan Arabica Systems)},pdftitle={Marked loops across cuts in uniform meandric systems}}
+\begin{document}
+\heading{Marked loops across cuts in uniform meandric systems}
+\begin{abstract}
+We derive a joint functional limit for marked loop counts, the two encoding
+walks and the loops straddling pairs of cuts. The limit separates a Brownian
+fluctuation from an excursion term which disappears on the whole word. A
+comparison of the two ends of the same finite paths gives a polynomial
+localization bound for a stationary boundary matching. We also obtain span
+asymptotics, a quadratic pressure expansion and joint lattice estimates, including
+conditioning on central values. The boundary model and the compensation for the
+total count are due to He. We extend his results to simultaneous fields with excursion corrections.
+\end{abstract}
+\section{The limit field}
+At $N=2n$ ordered sites take two independent uniform noncrossing perfect
+matchings, on banks $A,B$. Each component of their union is a loop, including
+a pair of parallel edges. A mark $f$ is a bounded real function of the two
+matchings on the ordered support of a loop and the numbers of sites skipped
+between successive support points, each capped at a fixed integer $R$.
+Each gap is even. Indeed an edge switches parity both in the full order and
+in support order, by noncrossing. Connectedness identifies these parity
+assignments up to a flip. Conversely any such even gaps are realizable by
+inserting adjacent double edges. We identify functions agreeing on realizable
+loops. Examples include indicators of a fixed shape up to translation, bounded
+functions of support size, and the constant 1.
+
+Encode an arch by $+$ at its start and $-$ at its end. The heights $h_d(i)$
+after $i$ sites are independent uniform Dyck walks. On an arbitrary word,
+pair each minus with the latest available plus, if any. Its internal edges
+are unchanged by extension. Thus on the interval $(i,j]$ the number of
+unmatched positions on bank $d$ is
+\[
+ U_d(i,j)=h_d(i)+h_d(j)-2\min_{i\le k\le j}h_d(k).
+\]
+For a continuous path $g$ write $m_g(s,t)=\min_{[s,t]}g$ and
+$u_g(s,t)=g(s)+g(t)-2m_g(s,t)$. Let $X_f(i,j)$ sum the marks of loops
+contained in $(i,j]$ and $S_f(i,j)$ those with a vertex at or before $i$
+and one after $j$. Write $X_f=X_f(0,N)$. All counts use labelled sites
+and distinguished banks.
+
+\begin{theorem}\label{field}
+There are linear functionals $\lambda_f,c_d(f)$ and a covariance form $V$
+positive definite on every linearly independent list of marks. For some
+absolute $\xi>0$, each fixed $f$ and every finite $p\ge1$,
+\begin{equation}\label{strad}
+ \left\|\max_{i\le j}\left|S_f(i,j)-\sumi c_d(f)\min_{i\le k\le j} h_d(k)\right|
+ \right\|_p=O_{p,f}(N^{1/2-\xi}).
+\end{equation}
+For any fixed finite list, jointly in the uniform topology at $s=i/N,t=j/N$,
+\begin{align*}
+ N^{-1/2}h_d(i)&\Rightarrow e_d(s),\\
+ N^{-1/2}S_f(i,j)&\Rightarrow \sumi c_d(f)m_{e_d}(s,t),\\
+ N^{-1/2}(X_f(i,j)-\lambda_f(j-i))
+ &\Rightarrow B_f(t)-B_f(s)-\tfrac12\sumi c_d(f)u_{e_d}(s,t).
+\end{align*}
+Here $e_A,e_B$ are independent standard Brownian excursions and $B$ is an
+independent vector Brownian motion with covariance $V$ at time one.
+Use linear interpolation on edges and mesh triangles. Expectations converge
+for continuous functionals of polynomial growth in the supremum norm.
+\end{theorem}
+
+The whole-word limit is simply $B_f(1)$. For a prefix the correction is
+$-\sum_d c_d(f)e_d(t)/2$. For $f=1$ both $c_d(1)$ equal a positive constant
+$c$, and $V(1,1)\ge1/48$. A finite computation below improves the latter
+bound. For common arches $c_d=0$ and the constants per site are
+$\lambda=a$ and $V=a(1-a)$, $a=1/\pi-1/4$.
+
+\paragraph{Scope and credit.}
+Féray and Thévenin~\cite{FT} establish the density law and local convergence.
+Janson and Thévenin~\cite{JT} establish the fixed-shape CLT and pose
+three questions. He~\cite[Theorems 1 and 3, Corollary 2]{HL} proves the
+whole-system joint fixed-shape and half-length limits and the unrestricted
+common-arch CLT. He~\cite[Theorem 2]{HT} proves the total-count CLT.
+The terminal model, inverse component score, compensated total,
+block strategy and middle-interval comparison used here come from~\cite{HT}.
+There, Appendix A switches the two colors outside a favorable interval
+and obtains decay faster than any inverse logarithm. Theorem 1 there
+gives the corresponding fourth-moment estimate for a single split.
+Our argument compares finite paths from their two types of ends to
+obtain a power saving. Our main objects are simultaneous marked fields.
+The original investigation used the abstract of~\cite{HT}. Both complete
+preprints were consulted during this review. The almost sure boundary pairing has a related precedent in
+Borga, Gwynne and Park~\cite[Lemma 6.3]{BGP}. No hypothesis on infinite
+components in the full plane is used.
+
+\section{Resolving a boundary point}
+\subsection{Gaps and unmatched sites}
+For $s$ fair independent signs let $q_s(r)$ be the probability of staying
+nonnegative and ending at $r$. Reflection and Stirling give, on the admissible lattice,
+\begin{equation}\label{ballot}
+ q_s(r)=\frac{2(r+1)}{s+r+2}2^{-s}\binom{s}{(s+r)/2}
+ \le C(r+1)(s+1)^{-3/2}e^{-c_0r^2/(s+1)} .
+\end{equation}
+Set it to zero at inadmissible arguments. The reverse bound with changed
+constants holds for $r\le s/2$. Its sum over $r$ is comparable to $(s+1)^{-1/2}$.
+If $U=r$ positions are unmatched, their signs are $l$ minuses followed
+by $r-l$ pluses. The $r+1$ intervening and exterior gaps are Dyck words.
+For each fixed $l\in[0,r]$ this is a bijection with the same lists of gaps,
+so $\PP(U=r)=(r+1)q_s(r)$ by taking $l=0$.
+
+Give a finite Dyck gap $G$ mass $2^{-1-|G|}$ per word. Appending a minus
+realizes a walk to its first hit of $-1$. Write $T=1+|G|$.
+By reflection, $\PP(T>x)\le C/\sqrt{1+x}$, whence for independent copies
+\begin{equation}\label{tails}
+ \E(T\wedge K^2)\le CK,\qquad
+ \PP(T_1+\cdots+T_r\ge K^2/2)\le Cr/K .
+\end{equation}
+The latter sum hits $-r$ for the first time. For $K/2\le r\le2K+1$ it
+lies in $[K^2+1,3K^2/2]$ with probability bounded away from zero for
+large $K$. Along $r/K\to x$ the distribution function at $tK^2$ tends
+to $2\PP(Z\ge x/\sqrt t)$ by reflection and the CLT, with $Z$ standard
+normal. Compactness gives the uniform assertion.
+
+\subsection{A comparison with both ends counted}
+Index independent units by $\Z$, each a terminal followed by such a gap.
+On one bank keep only the gap matchings. On the opposite bank put
+independent fair signs on all sites, using first returns on the line.
+Recurrence supplies this matching almost surely. A radius $m$ window
+at a terminal consists of its unit and $m$ units on either side. Keep only
+edges with both ends inside. Let $I_m$ indicate that terminal zero has
+no connection to another terminal there. Put $p(m)=\E I_m$, $p(-1)=1$.
+
+\begin{lemma}\label{arm}
+For absolute $\beta>0$, $p(m)\le C(m+1)^{-\beta}$. Consequently the
+terminal paths induce a perfect matching on the ranks almost surely.
+\end{lemma}
+\begin{proof}
+Set $D_m=\sum_{j=-1}^{m-1}p(j)$. Call a window excessive when its length
+exceeds $\rho K^2$ or its opposite walk has oscillation above $\rho K$,
+where $0<\rho\le1/4$. Then
+\begin{equation}\label{excess}
+ \PP(I_m=1,\ \text{excessive})\le C_\rho D_m/K .
+\end{equation}
+Read the central unit, then the two units at rank distance $j$ only if
+the preceding window is unresolved, stopping after layer $m$. Each fresh
+layer is independent of that decision. Its expected length with each
+unit capped at $K^2$ is $O(K)$. The expected capped total is $O(KD_m)$,
+giving the length bound. For the walk estimate also stop after $K^2$
+signs. From the initial cut read each side outwards, backwards on the left.
+The two partial sums, frozen while the other side moves, are martingales
+since the choice of next sign uses only gaps and previously seen signs.
+Each terminal second moment is bounded by the expected number read,
+at most $CKD_m$. On short unresolved windows the oscillation is at most
+four times the larger maximum absolute sum. The $L^2$ maximal inequality
+proves \eqref{excess}.
+
+Now use two ordinary independent fair words of the same length $s$.
+A missing incidence is a port of that bank. Each noncyclic component has
+two ports, allowing both at a single vertex. Let $J$ count paths with
+one port of each type. Compare the two evaluations of
+\[
+ I=K^{-3}\sum_{K^2\le s\le2K^2}
+ \E\left[J\ind_{\{K\le U_A\le2K,\ U_B\le\delta K\}}\right],
+ \qquad 0<\delta<1/4.
+\]
+A path contributing to $J$ is counted once from either bank, with no
+orientation factor. Fix $r,l$ on that bank. In the sum over lengths use
+$r+1$ independent gaps and independent opposite signs, then retain the
+length restriction. The generated mass of a specified pair is
+$2^{-(s-r)-(r+1)}2^{-s}=2^{-2s-1}$. Thus the fair measure summed
+over lengths is exactly twice this measure. No conditioning on the
+remaining length has yet been imposed. After the initial gap there are
+$r$ units, and the minus-to-plus change cannot affect their internal edges.
+
+Start at bank $A$ with $K\le r\le2K$, $1\le m\le K/4$, and use ranks
+having at least $m$ others on each side. Require $I_m=1$ and exclude
+excessive windows for $\rho=\delta/12$. The outside length is a sum of
+$r-2m$ independent copies of $T$, minus one, independent of the window.
+It belongs to $[K^2,3K^2/2]$ with probability bounded below. Conditional
+on this length the concatenated outside $B$ signs are fair. The chance
+of at most $\delta K/2$ unmatched positions is at least $c_1\delta^3$
+by summing $(u+1)q_s(u)$ on the allowed parity in
+$[\delta K/4,\delta K/2]$ for large $K$ depending on $\delta$.
+Reinserting the window moves the endpoint and the minimum by at most
+$\rho K$ each. Thus the total length and both port restrictions hold.
+
+We must discard paths that resolve at a different $A$ terminal elsewhere
+in the word. Attach a terminal before the initial gap and extend by fresh
+units in both directions, supplying the extra independent opposite signs.
+The finite graph is preserved internally and a radius $2K+1$ window
+contains it. The discarded event is contained in
+$\{I_m=1,I_{2K+1}=0\}$ under this unrestricted coupling. Its cost is
+at most $p(m)-p(2K+1)$, without a small probability factor. Each surviving
+path ends at a $B$ port. Summing over $r,l$ and ranks, with order $K^3$
+choices above and below, gives
+\begin{equation}\label{low}
+ I\ge c_2\delta^3p(m)-C[p(m)-p(2K+1)]-C_\delta D_m/K .
+\end{equation}
+
+Start instead at bank $B$, dropping the $A$ restriction for an upper
+bound. There are $O(\delta^2 K^2)$ choices of $r,l$ with $r\le\delta K$.
+An interior rank contributing to $J$ is unresolved. If the window is
+shorter than $K^2/4$, the remaining independent length must reach
+$3K^2/4$, at cost $O(\delta)$ by \eqref{tails}. The longer unresolved
+windows cost $O(D_m/K)$ by \eqref{excess}. There are at most $\delta K$
+interior ranks per choice. Ranks at distance $j<m$ from the nearer end
+cost $p(j)$ each, at most twice per $j$. Hence
+\begin{equation}\label{high}
+ I\le C\delta^4 p(m)+CD_m/K.
+\end{equation}
+Choose $\delta$ first so that \eqref{low}--\eqref{high} yield
+$p(2K+1)\le(1-\alpha)p(m)+C_*D_m/K$ with $0<\alpha<1$.
+For induction at $n$ take $K=\lfloor(n-1)/2\rfloor$,
+$m=\lfloor\theta K\rfloor$. Under the inductive bound
+$p(j)\le A(j+1)^{-\beta}$, $0<\beta\le1/2$, $A\ge1$, we have
+$D_m\le4A(m+1)^{1-\beta}$. Monotonicity bounds $p(n)$ by the proposed
+bound times at most $(3/\theta)^\beta(1-\alpha+8C_*\theta)$ for large $n$.
+Choose $\theta$ small, then $\beta$ small, and enlarge $A$ for the initial
+indices. Countability completes the proof.
+\end{proof}
+
+\section{From a rank to an interval}
+\subsection{The boundary coefficient}
+Use two independent copies of the terminal model of Lemma~\ref{arm}
+on bank $d$. Read one in increasing rank, the other in decreasing rank,
+reversing and complementing signs on the latter. Superpose their terminal
+matchings on $\Z$. In a finite component join corresponding terminals of
+the copies by $d$ edges, retaining the terminal paths. Read all the left
+sites before all the right sites, with the central gap at least $R$ and
+all other distances measured within their own copy. This specifies the
+mark of one loop. Divide its mark by the number of ranks of the component.
+Assign zero on infinite components. Let $c_d(f)$ be the expected score
+at rank zero. To realize the ordered loop truncate both copies at the same rank
+towards the center, beyond every visited site. Insert a sufficiently large
+even number of sites there. Corresponding terminals now have opposite
+parities because every gap is even. The joining edges are nested and
+the internal matching edges cannot cross them, so this gives a noncrossing
+loop with the required parity. Its mark is independent of the truncation.
+
+For $f=1$ symmetry gives a common value $c>0$. For instance in both copies
+the gap following zero can be empty and the opposite signs at ranks 0 and
+1 can be $+,-$. This creates a two-rank component. For a fixed shape take
+$R$ greater than every gap in it, so $c_d=0$. A boundary circuit uses at
+least two distinct joining edges on the same bank, so for common arches
+the coefficient also vanishes.
+
+\begin{lemma}\label{test}
+There are absolute $\sigma>0$ and tests of radius $w\le Cm^2$ ranks on
+each side, $m\ge2$, giving lower and upper scores bounded by $\|f\|_\infty$
+in absolute value. Their expectations differ from $c_d(f)$ by at most
+$C_f m^{-\sigma}$. They bound the actual score in any completion with
+the specified joining edges and a separation of at least $R$ sites.
+Here an open path scores zero, and a loop is divided by its number of
+joining edges on both banks. A successful closed test uses at most $Cm^6$
+sites per side.
+\end{lemma}
+\begin{proof}
+Decrease $\beta$ to at most $1/2$. Follow the two terminal maps alternately
+for $b=\lceil m^{\beta/3}\rceil$ steps or until closure. Require each
+partner path to lie within radius $m$ of the current rank. Use the exact
+score on closure. On a failure allow the whole interval
+$[-\|f\|_\infty,\|f\|_\infty]$. After $b$ successful steps without closure
+at least $b$ distinct ranks occur, so divide that interval by $b$.
+The trace alternates on a graph of degree two, hence cannot repeat a
+rank before returning to its start. Internal edges persist and a completed
+cycle has no further joining edge. The argument applies also when further
+joining edges elsewhere use other blocks.
+
+At any fixed step the unrestricted map from starting rank to current rank
+is a stationary random bijection $T$. For a stationary bad indicator $F_j$
+in the same environment,
+\[
+ \E F_{T(0)}=\sum_j\E[\ind_{\{T(-j)=0\}}F_0]=\E F_0.
+\]
+This uses translation in rank, including the reverse ordering in the second
+copy. Continue around closed cycles for this estimate. The failure probability
+is at most $bp(m)$ by a union bound. A radius $w=(b+1)(m+1)$ suffices,
+including spare end ranks so only gaps between retained ranks are used.
+Declare failure also if any inspected gap has length above $m^4$.
+By \eqref{tails} this costs $O(w/m^2)=O(m^{-1+\beta/3})$.
+The uncertainty on long traces is $O_f(1/b)$, proving the assertion.
+\end{proof}
+
+\subsection{Changing the law of a block}
+A word of $s$ signs of displacement $z$ and minimum $w$ from its start
+has likelihood ratio in a uniform Dyck walk with $a$ steps before and
+$b$ after it, relative to fair signs,
+\begin{equation}\label{bridge}
+ L=\frac{\sum_{h\ge-w}q_a(h)q_b(h+z)}{q_N(0)} .
+\end{equation}
+This is the sum over possible entrance heights. It is $O_\delta(1)$ if
+$a,b\ge\delta N$ by \eqref{ballot}, and bounded by a polynomial in $1+s$
+at every position. Indeed if $s\ge N/3$ use $1/q_N(0)$.
+Otherwise suppose $b\ge N/3$, reversing if necessary. Since
+$\sum(h+1)q_a(h)=1$, \eqref{ballot} gives
+$L\le C(1+|z|/\sqrt{a+1})$. Thus $L$ has bounded moments of every fixed
+order under fair signs when $s\le\min(a,b)$. For two banks multiply the ratios.
+
+Under either law, for any interval of length $s\ge1$,
+\begin{equation}\label{subg}
+ \PP(U_d>x\sqrt s)\le C e^{-c_0x^2}\qquad (x\ge0).
+\end{equation}
+For fair signs use \eqref{ballot}. For a Dyck word rotate the circular matching
+so the interval is first. Noncrossing matchings are invariant in law under
+this relabelling and $U_d$ counts positions paired outside. The new height
+has masses $q_s(r)q_{N-s}(r)/q_N(0)$, giving \eqref{subg} by considering
+the shorter side.
+
+\subsection{Joining blocks}
+Write $Y_f(I)=X_f(I)+\tfrac12\sum_d c_d(f)U_d(I)$ for any block of signs,
+counting only closed internal loops. For adjacent blocks $I,J$ let $H_d$
+count the new edges between them and $C_f$ the marks of newly closed loops.
+The joining error is exactly
+\begin{equation}\label{join}
+ E_f(I,J)=Y_f(IJ)-Y_f(I)-Y_f(J)=C_f-\sumi c_d(f)H_d .
+\end{equation}
+
+\begin{lemma}\label{seam}
+Under fair signs or any containing Dyck pair, uniformly in the split of
+$s=|I|+|J|$, there is an absolute $\xi_0>0$ with
+\[
+ \PP(|E_f(I,J)|>C_{D,f}s^{1/2-\xi_0})=O_{D,f}(s^{-D})
+\]
+for every fixed $D>0$. Its $p$th norm is
+$O_{p,f}(\min(s^{1/2-\xi_0},\sqrt{\min(|I|,|J|)}))$.
+\end{lemma}
+\begin{proof}
+Give each joining edge zero on an open path and otherwise the mark divided
+by the total number of joining edges of its loop on both banks.
+Their sum is $C_f$. Fix one bank and the counts $r,l$ of each block.
+The joining edges connect a suffix of unmatched pluses to a prefix
+of unmatched minuses in opposite order. Use the gap representation
+in Lemma~\ref{arm} independently in each block, before imposing length
+constraints. The measure cost is four. Reversing and complementing one side
+preserves both the gap law and the independent opposite signs. Inside the
+joined ranks this gives exactly the lists in Lemma~\ref{test}, using only
+gaps strictly between ranks. There are at most $(s+1)^4$ choices of counts
+and \eqref{bridge} costs another polynomial. We never condition on counts
+of the opposite bank in applying the test.
+
+Take $m=\max(2,\lfloor s^{1/40}\rfloor)$ and discard $w+R+1$ ranks at
+either end, or all ranks if necessary. The remaining windows have the
+required separation even with empty gaps. For either score bound on any
+consecutive $v$ retained ranks the error from $c_d(f)v$ is at most
+\begin{equation}\label{hoeff}
+ C_{D,f}\left(vm^{-\sigma}+\sqrt{v(2w+1)\log(2+s)}\right)
+\end{equation}
+except with arbitrarily small polynomial probability. Split into residue
+classes modulo $2w+1$ so the inputs within a class are disjoint. Apply
+Hoeffding's inequality to each class and Cauchy--Schwarz to the sum of
+square roots of class sizes. A union bound over classes, intervals and
+counts absorbs the polynomial costs by starting with a larger exponent.
+The number $H_d$ is bounded by the unmatched count on either block and
+is $O_D(\sqrt{s\log(2+s)})$ off a similar exception by \eqref{subg}.
+Equation \eqref{hoeff} and the discarded cost $O_f(w+R+1)$ give the saving.
+The deterministic linear bound controls the exceptional event in every
+fixed moment. Charging each loop to a joining edge gives the smaller-block
+estimate from \eqref{subg}.
+\end{proof}
+
+\paragraph{Two cuts by subtraction.}
+There is no need to infer the span of a loop from the joining edges
+alone. For $i\le j$, set $D_f(i,j)=S_f(i,i)-S_f(i,j)$ and
+$v_d=h_d(i)-\min_{[i,j]}h_d$. Use the seam of the \emph{prefix ending at
+$j$}. Precisely
+\begin{equation}\label{far}
+ D_f(i,j)=X_f(0,j)-X_f(0,i)-X_f(i,j)
+ =\sumi c_d(f)v_d+E_f((0,i],(i,j]).
+\end{equation}
+The first equality counts only completed loops in the prefix. The second
+holds because each unmatched minus in $(i,j]$ takes a plus from the prefix
+before it. In particular $|D_f|\le\|f\|_\infty\sum_d v_d/2$ since a loop
+uses at least two joining edges. Set $j=N$ in \eqref{far} and subtract the
+general identity. Lemma~\ref{seam} gives \eqref{strad} by a union bound,
+using deterministic linear errors for $j<N^{1/3}$ and an arbitrarily
+large polynomial exponent otherwise. This proof avoids a test at the
+far cut altogether.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.92cm,y=.82cm,thick]
+ \foreach \shift in {0,8}{
+ \begin{scope}[shift={(\shift,0)}]
+ \draw[gray!50,thin] (-.4,0)--(5.4,0);
+ \foreach \i in {0,...,5}{\fill (\i,0) circle(2pt);}
+ \draw[ink] (0,0) arc[start angle=180,end angle=0,x radius=.5,y radius=.56];
+ \draw[ink] (3,0) arc[start angle=180,end angle=0,x radius=.5,y radius=.56];
+ \draw[ink] (2,0) arc[start angle=180,end angle=0,x radius=1.5,y radius=1.36];
+ \draw[orange!70!black] (0,0) arc[start angle=180,end angle=360,x radius=1.5,y radius=1.36];
+ \draw[orange!70!black] (1,0) arc[start angle=180,end angle=360,x radius=.5,y radius=.56];
+ \draw[orange!70!black] (4,0) arc[start angle=180,end angle=360,x radius=.5,y radius=.56];
+ \draw[gray,dashed] (.5,-1.6)--(.5,1.6) node[above,black]{$i$};
+ \draw[gray,dashed] (3.5,-1.6)--(3.5,1.6) node[above,black]{$j$};
+ \end{scope}}
+ \fill[white,opacity=.87] (11.53,-1.6) rectangle (13.6,1.6);
+ \draw[gray,dashed] (11.5,-1.6)--(11.5,1.6);
+ \node at (2.5,-2){\small Complete system};
+ \node at (10.5,-2){\small Prefix through $j$};
+\end{tikzpicture}
+\caption{A single loop on six sites. Both edges crossing $i=1$ end by
+$j=4$, yet the path continues to site six. In the prefix it is open,
+so the joining count in \eqref{far} correctly gives zero.}
+\end{figure}
+
+\section{Gaussian limits}
+\subsection{Independent words}
+Write $Y_k=Y_f(0,k)$ under fair independent signs, $W_k$ for the vector
+of walk endpoints, and $\bar Y_k=Y_k-\E Y_k$.
+\begin{lemma}\label{lap}
+For absolute $\gamma>0$ and each fixed mark,
+\[
+ \E Y_k=\lambda_f k+O_f(k^{1/2-\gamma}),\qquad
+ k^{-1}\V Y_k=V(f,f)+O_f(k^{-\gamma}).
+\]
+For $(u,\theta)$ in compact subsets of $\R\times\R^2$,
+\begin{equation}\label{mg}
+ \log \E\exp\big((u(Y_k-\lambda_f k)+\theta\cdot W_k)/\sqrt k\big)
+ =\tfrac12(u^2V(f,f)+|\theta|^2)+O_{f,u,\theta}(k^{-\gamma}).
+\end{equation}
+The bounds are uniform on bounded linear combinations of a fixed finite list.
+\end{lemma}
+\begin{proof}
+For nonnegative marks $\E X_f(0,k)$ is superadditive and at most linear.
+The compensation has expectation $O_f(\sqrt k)$, so $\E Y_k/k$ has a limit,
+also for signed marks by subtraction. Compare $k,2k,\ldots$ by
+Lemma~\ref{seam} and sum the geometric errors for the first assertion.
+The same comparison along powers of two for $\|\bar Y_k\|_2/\sqrt k$
+works by independence of the two child variables and the reverse triangle
+inequality. In particular these ratios are bounded for dyadic lengths.
+For arbitrary length split into the distinct decreasing dyadic summands,
+joining the shortest tail first. The sum of their square roots and the
+sum of the joining error norms are $O_f(\sqrt k)$.
+
+Let $l$ be the largest power of two at most $\sqrt k$. Split into pieces of
+length $l$ and one possible shorter remainder. Join adjacent pairs at each
+level, carrying forward an unpaired piece. At level $j\ge1$ there are at most
+$Ck/(2^j l)$ joins of length at most $2^jl$ while joins exist. Their centered
+errors are independent within the level. Therefore
+\begin{equation}\label{dy}
+ \left\|\bar Y_k-\sum_I\bar Y(I)\right\|_2
+ \le C_f\sqrt k\sum_{j\ge1}(2^jl)^{-\xi_0}.
+\end{equation}
+The remainder contributes $O_f(l/k)$ to the normalized variance of
+the independent sum. This proves the variance estimate, and polarization
+defines $V$. Moreover $\Cov(Y_k,W_k)=0$ exactly. For $U_d$ reverse and
+complement the signs. For $X_f$ sum indicators of prescribed loops on
+specified supports. In each bank the intervals of the maximal prescribed
+arches are disjoint and have displacement zero on the event, and signs
+outside them are unrestricted. The events on the banks factor. This also
+covers marks distinguishing the two orientations.
+
+We give details for exponential integrability, needed later for pressure.
+For $Z_k=\bar Y_k/\sqrt k$ split into balanced lengths $a,b$ differing
+by at most one. Then
+\[
+ Z_k=\sqrt{a/k}Z_a+\sqrt{b/k}Z_b'+E,\qquad
+ \|E\|_p\le C_f\sqrt p,\quad p\ge2,
+\]
+by \eqref{subg}, with independent children. For fixed even $p\ge4$
+expand the child sum to power $p$. Terms with degree one vanish, so by
+induction on lower even powers and interpolation the moment is at most
+$((a/k)^{p/2}+(b/k)^{p/2})\max_{j=a,b}\E|Z_j|^p+C_{f,p}$.
+The coefficient is at most $5/9$. Minkowski and induction on $k$ bound
+the $p$th norms uniformly.
+
+In fact $\E|Z_k|^p\le A^p p!$ for all even $p$ with a single $A$.
+First cover a fixed finite range by the preceding bounds. Induct on even $p$
+and then $k$. Interpolation for odd $j\le p-3$ costs at most $\sqrt2$
+times $A^j j!$. Since $a/k,b/k\le2/3$, the expanded child sum is bounded
+in $p$th moment by $2(p+1)(2/3)^{p/2} A^p p!$.
+The $p$th root of the prefactor is bounded below one by a fixed margin for
+large $p$, absorbing $C_f\sqrt p$ since $(p!)^{1/p}\ge p/e$.
+This proves uniform exponential integrability for small arguments.
+For any fixed larger argument split into sufficiently many nearly equal
+pieces, their number fixed. Cauchy--Schwarz separates the independent
+centered sum at small normalized arguments from the finitely many
+subgaussian joining errors. Hölder handles those errors and the endpoints.
+
+Finally replace $\bar Y_k$ by the independent sum in \eqref{dy}. The error
+in the exponential expectation is $O_{f,u,\theta}(l^{-\xi_0})$ by
+$|e^x-e^y|\le |x-y|(e^x+e^y)$ and Cauchy--Schwarz. Indeed the independent
+product also has bounded exponential moments, by Taylor expansion using
+the uniform bounds on each piece. The sum of third-order remainders
+in the logarithm is $O_{f,u,\theta}(\sqrt{l/k})$. The quadratic term follows
+from the variance estimate and exact zero cross-covariance. Centered
+exponential expectations are at least one, and restoring the mean proves
+\eqref{mg}. For bounded linear combinations of the list, all moment and
+tail estimates follow from the coordinate bounds and Hölder. The
+covariance errors are uniform by polarization on the finite list.
+\end{proof}
+
+\subsection{Conditioning on excursions}
+Under fair signs the walks and the centered compensated prefix totals,
+divided by $\sqrt N$, converge jointly to independent standard walk
+limits and the Brownian vector of covariance $V$, with independence
+between the two groups. For disjoint macroscopic increments use
+\eqref{mg} for linear combinations and Lemma~\ref{seam} at finitely many
+cuts. An increment between two prefix lengths at distance $k$ has $p$th
+norm $O_{f,p}(\sqrt k)$ before scaling, by Lemma~\ref{lap} on the added
+piece and the smaller-block bound of Lemma~\ref{seam}. This also holds
+for the walks. Interpolation gives the usual moment tightness criterion
+for $p>2$. Summing the maximal increments over dyadic meshes, with
+norms bounded at mesh $2^{-j}$ by $C_p2^{-j(1/2-1/p)}$, bounds moments
+of all orders of the supremum by choosing $p$ large.
+
+The same bounds hold under the Dyck law. For a block at distance at
+least its length from both ends apply Cauchy--Schwarz to \eqref{bridge}.
+Partition any interval into maximal dyadic grid pieces satisfying that
+distance requirement, allowing singletons regardless of position.
+There are boundedly many at each scale, since a failed parent meets
+an endpoint of the interval or lies within its own length of a global
+endpoint. Their square roots sum to $O(\sqrt k)$. Join in order and
+charge each error to the new piece using Lemma~\ref{seam}. This proves
+the bounds, also for walk increments. Additionally
+\begin{equation}\label{all}
+ \max_{i\le j}|Y_f(0,j)-Y_f(0,i)-Y_f(i,j)|/\sqrt N\longrightarrow0
+\end{equation}
+in all finite norms by the polynomial tail in Lemma~\ref{seam} for
+$j\ge N^{1/3}$ and the deterministic linear bound otherwise.
+
+For completeness a uniform Dyck path scaled by $\sqrt N$ converges to
+a standard Brownian excursion. Condition a walk of length $N+1$ to end
+at $-1$. On an initial fixed fraction of the path the binomial ratio
+for the remaining endpoint is bounded and converges on bounded rescaled
+displacements to the Gaussian bridge density ratio. Donsker's theorem
+and reversal for the other end give the Brownian bridge limit. Rotate
+after the first global minimum and drop the final minus. The cycle
+lemma gives the uniform Dyck law. Rotation is continuous at the limiting
+bridge with its almost surely unique minimum, so Vervaat's theorem~\cite{Ve}
+gives the assertion.
+
+To retain independence, take the middle block with
+$a=b=\lfloor\delta N\rfloor$, $0<\delta<1/2$. The likelihood \eqref{bridge}
+is bounded and converges locally uniformly to a continuous function of
+$z/\sqrt N,w/\sqrt N$. Indeed for $h/\sqrt N=x$ on the admissible lattice,
+$Nq_a(h)\to4x(2\pi)^{-1/2}\delta^{-3/2} e^{-x^2/(2\delta)}$
+uniformly on bounded sets in the sense of vanishing additive error.
+The sum has mesh $2/\sqrt N$, the parity in the other factor is forced,
+$N^{3/2}q_N(0)\to4/\sqrt{2\pi}$, and \eqref{ballot} controls both tails.
+Weighting the independent-word limit by the product of these densities
+therefore leaves the Brownian marked increments unchanged and independent
+of the two middle walk increments.
+
+Extend the middle increment paths constantly over the omitted pieces.
+Subtracting the minimum of each walk then recovers its absolute height
+up to twice the maximum oscillation on the two end pieces, because the
+original path starts at zero and stays nonnegative. For compensated
+paths use \eqref{all} and the tightness just proved. Sending $\delta$ to
+zero gives joint convergence and independence on the full interval.
+Use \eqref{all} again, subtract the compensation, and apply \eqref{strad}.
+The continuous minimum maps and the supremum moment bounds justify all
+interpolations and moment assertions in Theorem~\ref{field}.
+
+\subsection{Nondegeneracy and a quantitative bound}
+Let $f$ be nonzero on realizable loops and let $u$ be its value on an
+adjacent double edge. There is a loop on $2r$ support sites with value
+different from $ru$. Otherwise boundedness forces $u=0$, since connected
+loops of every order exist by superposing adjacent pairs and their cyclic
+shift by one site. This would force $f=0$. Fill all gaps of the chosen
+loop with adjacent double edges and compare with all adjacent double
+edges on the same interval. These complete patterns differ in total mark.
+In a fixed partition into blocks of this size under fair signs, reveal which
+blocks are either pattern and all other contents. Each unrevealed choice is
+independent and fair. It leaves the outside matching, the sites skipped by
+outside loops and all unmatched counts unchanged. Conditional variance
+is therefore linear in the number of such blocks, whose expectation is
+linear in length. This proves $V(f,f)>0$, including for every nonzero
+linear combination of an independent list, and finishes Theorem~\ref{field}.
+
+For the total, pair the $2n-2$ interior letters of a Dyck pair into $n-1$
+slots. Write $U=(+,+),D=(-,-),L=(+,-),R=(-,+)$. Each slot starts at
+odd positive heights. The words $LR,RL$ transmit both stacks unchanged
+as path connections, sliding one top across and back, whereas $UD$
+transmits them unchanged with one additional closed loop. Thus conditional
+on their locations and all other letters these slots give independent
+Bernoulli contributions of parameter $1/3$. For each fixed slot deletion
+of any of the three patterns is bijective to all smaller systems for
+that pattern, by positivity at odd times. Consequently
+\[
+ \V X_1\ge (n-1)\frac23(C_{n-1}/C_n)^2,\qquad V(1,1)\ge1/48 .
+\]
+This slot argument comes from our earlier working note~\cite{PR}.
+
+\paragraph{A finite strengthening.}
+Fix $k$. For a block of $k$ letters start with $k$ free input strands on
+each stack. Apply the indicated pushes and pops, joining the two incidences
+at each site. Record the output stack sizes and the pairing of all input
+and output ends by paths. Call this record $s$, and let $j$ count cycles
+internal to the block. For the $4^k$ words group by $s$ and put
+$u_s=\sum1$, $t_s=\sum j$, $w_s=\sum j^2$ within a group. Then
+\begin{equation}\label{block}
+ V(1,1)\ \ge\ \frac1{k4^k}\sum_s (w_s-t_s^2/u_s).
+\end{equation}
+Indeed partition the Dyck pair into consecutive blocks, revealing the
+boundary heights. Whenever both entrance heights are at least $k$, every
+word with the given displacements is legal there. Deeper stack positions
+are untouched. Reveal the records on such blocks and all other letters.
+Conditional choices are independent and uniform within their records.
+The exterior cycles are determined by gluing the records, so conditional
+variances add. For blocks away from the two ends the entrance heights
+exceed $k$ with probability tending uniformly to one by \eqref{ballot}.
+The unconditional block law tends uniformly there to the fair one. To
+see this, condition on the entrance height $h$ on one bank. For
+$\epsilon\sqrt N\le h\le M\sqrt N$ the density of a fixed length-$k$
+word with displacement $z$ is $q_b(h+z)/q_{b+k}(h)=1+o(1)$ by
+\eqref{ballot} and Stirling. The complementary probability can be made
+arbitrarily small uniformly in the bulk. Let the omitted end fractions
+tend to zero. Conditional variance and moment convergence prove \eqref{block}.
+
+At $k=12$ there are $270\,796$ records. Summing the integer parts of
+$10^6(w_s-t_s^2/u_s)$ gives $10\,453\,490\,926\,054$. Hence
+\[
+ V(1,1)\ \ge\ \frac{10\,453\,490\,926\,054}{201\,326\,592\,000\,000}
+ >0.05192305 .
+\]
+The verifier \texttt{verify\_blocks.cpp} joins site vertices to popped
+ends, leaving pushed vertices on their stacks, then attaches a new label
+to each remaining output. A join within an existing component closes a
+cycle. Relabel components in order of first boundary occurrence and group
+the resulting strings with the output split. A second implementation
+\texttt{block\_variance.py} merges equal records after each letter and
+updates the three sums by $(u,t,w)\mapsto(u,t+ju,w+2jt+j^2u)$ for
+a step closing $j$ cycles. Only this numerical strengthening relies on
+that calculation.
+
+\subsection{Explicit constants for local counts}
+For a shape $S$ let $p_S$ be the probability of a copy starting at zero
+in independent two-sided fair words. For a joint occurrence of $S$ and
+a translate of $T$ by $j$, write $p_{ST}(j)$. These are finite fair-word
+probabilities since each prescribed edge is a first-return event. For
+base lengths $l_S,l_T$ in sites, the boundary coefficients vanish and
+\begin{equation}\label{shapecov}
+ \lambda_S=p_S,\qquad V(S,T)=\sum_{j=1-l_T}^{l_S-1}
+                 (p_{ST}(j)-p_Sp_T).
+\end{equation}
+Indeed disjoint intervals are independent, and summing covariances of
+starting positions leaves only $O(1)$ endpoint errors in the fair word.
+For whole Dyck words the mean and covariance also have $O(1)$ remainders.
+In each bank a compatible prescribed set cuts off bounded regions, each
+with an even number $2m$ of free sites, contributing $C_m$ completions
+(an odd number gives zero). The outer region contributes $C_{n-h}$,
+where $h$ is the order removed by the maximal intervals. Divide by $C_n$.
+For fixed $h$ this ratio is
+$4^{-h}(1+3h/(2n)+O(n^{-2}))$ by multiplying successive Catalan ratios.
+Disjoint bases add deficits, so their covariance is $O(n^{-2})$.
+Overlapping bases have errors $O(n^{-1})$ per occurrence, proving the
+assertion. The leading probability agrees with the fair one by the
+bulk comparison. This recovers the overlap formula of~\cite[Eq.~(2)]{HL}.
+
+For a common arch as in Kargin~\cite{K}, spanning $2j$ sites the fair probability is
+$p_j=16^{-j}C_{j-1}^2$. Put $a=\sum p_j=1/\pi-1/4$ (integrate the
+Catalan series against the beta density $(2/\pi)\sqrt{(1-u)/u}$).
+In a fair word of length $k$ the mean divided by $k$ tends to $a$.
+In the variance per site the diagonal joint probabilities give $a$.
+The distinct compatible overlapping arches are strictly nested. An outer
+arch of order $j+l$ admits $2l-1$ positions of an inner arch of order $j$,
+each with joint probability $p_jp_l$ by deletion. Subtraction of all
+overlapping product terms thus gives
+\[
+ V(D,D)=a+2\sum_{j,l\ge1}(2l-1)p_jp_l
+ -\sum_{j,l\ge1}(2j+2l-1)p_jp_l=a(1-a).
+\]
+Here $D$ denotes the two-vertex mark. Termwise limits are justified by
+$\sum j p_j<\infty$ and the displayed majorants. For the mark restricted to orders above $K$, put
+$a_K=\sum_{j>K}p_j$ and $b_K=\sum_{j>K}jp_j$, $b=b_0$.
+The nested term then requires only $j>K$, since the outer order is
+$j+l$. The product term requires both orders above $K$. Thus the limiting
+variance per site of the omitted count under the Dyck law is exactly
+\begin{equation}\label{omitted}
+ a_K(1+4b-2a)-4a_Kb_K+a_K^2
+ \sim\frac{1+4b-2a}{32\pi K^2}.
+\end{equation}
+Here Theorem~\ref{field} is used first at each fixed $K$, and only then is
+$K$ sent to infinity. In per-order units multiply \eqref{omitted}
+by two. The companion preprint \emph{Common arches under an exponential weight}
+studies a weight on these pairs alone and gives an independent variance calculation.
+The tail equivalent here sharpens the $O(1/K)$ upper bound of~\cite[Eq.~(10)]{HL}.
+
+\section{Lengths of spans}
+Let $\ell(C)=\max C-\min C$ in the original labels,
+$T_{f,L}=\sum_{\ell(C)\ge L} f(C)$ and $A_{f,s}=\sum_C f(C)\ell(C)^s$.
+Write $c_f^+=c_A(f)+c_B(f)$ and $\rho_{f,r}$ for the expected mark of
+a finite loop starting at zero with span $r$ in the two-sided fair model,
+zero if absent. Let $\mathcal I_g(y)$ be the component intervals of
+$\{t:g(t)>y\}$.
+
+\begin{theorem}\label{span}
+For $L\to\infty$, $L=o(N)$, in all finite $L^p$,
+\[
+ \frac{\sqrt L}{N}T_{f,L}\longrightarrow \frac{c_f^+}{\sqrt{2\pi}},\qquad
+ \frac{A_{f,1/2}}{N\log N}\longrightarrow\frac{c_f^+}{2\sqrt{2\pi}},\qquad
+ \frac{A_{f,s}}N\longrightarrow\sum_{r\ge1}r^s\rho_{f,r}\quad(0\le s<1/2).
+\]
+For $s>1/2$, jointly with Theorem~\ref{field} and with all moments,
+\[
+ N^{-s-1/2}A_{f,s}\ \Rightarrow\
+ \sumi c_d(f)\int_0^\infty\sum_{I\in\mathcal I_{e_d}(y)}|I|^s\,dy .
+\]
+\end{theorem}
+\begin{proof}
+For $L\ge0$ put $F_{f,L}=\sum_C f(C)\min(L,\ell(C))$.
+At integer $L$ between one and $N$ this equals $\sum_{i=0}^{N-1}D_f(i,\min(N,i+L))$ by counting the last
+cuts of each range. Thus \eqref{subg} and \eqref{far} give
+$\|F_{1,L}\|_p\le C_p N\sqrt L$ and $\|T_{1,L}\|_p\le C_pN/\sqrt L$.
+The first bound extends to real $L\ge0$ by monotonicity and the bound
+$NL$ for $L<1$.
+
+For the mesoscopic limit we give a second identity. Slide a window of
+length $L$ through the system, including partial windows over the ends.
+Let $I_i=(i,i+L]\cap(0,N]$ for $1-L\le i<N$. Every site occurs $L$
+times, and every loop occurs $(L-\ell(C))_+$ times. Therefore
+\begin{equation}\label{slide}
+ F_{f,L}=L(X_f-\lambda_f N)-\sum_{i=1-L}^{N-1}
+              (X_f(I_i)-\lambda_f |I_i|).
+\end{equation}
+After division by $N\sqrt L$ the first term is $O_{L^p}(\sqrt{L/N})$
+by Theorem~\ref{field}. Each window term has norm $O_{f,p}(\sqrt L)$
+by the interval bounds above. Windows outside the middle
+$[\delta N,(1-\delta)N]$ thus cost $O_{f,p}(\delta+L/N)$ in normalized
+norm. Under fair signs the centered sum on the middle, after subtraction
+of its own expectation, has variance $O_f(N L^2)$ because nonoverlapping
+windows are independent. Its normalized version tends to zero in every
+finite norm by interpolation using uniform higher moment bounds.
+The bounded likelihood ratio \eqref{bridge} for the entire middle transfers
+this conclusion unchanged. The fair expectation of a full window satisfies
+\[
+ \frac{\E X_f(0,L)-\lambda_f L}{\sqrt L}
+ \longrightarrow -c_f^+\sqrt{2/\pi}
+\]
+by Lemma~\ref{lap}, since $\E U_d/\sqrt L\to2\sqrt{2/\pi}$ by reflection
+and \eqref{subg}. First take $N\to\infty$ and then $\delta\downarrow0$
+in \eqref{slide}. We obtain $F_{f,L}/(N\sqrt L)\to c_f^+\sqrt{2/\pi}$,
+even at arbitrarily slow divergence of $L$.
+
+For $f\ge0$ the finite differences $F_{f,L}-F_{f,L-1}=T_{f,L}$ decrease.
+Secants to $\lfloor(1\pm\epsilon)L\rfloor$ squeeze the normalized
+differences in every finite norm as $\epsilon\downarrow0$. Apply this
+separately to positive and negative parts for signed marks. At a fixed
+span, frequencies converge to the two-sided fair values by concentration
+of a finite-window sum in residue classes, since conditioning both
+words to be Dyck costs only $O(N^3)$. The $T_{1,L}$ bound and dyadic
+summation give the subcritical powers. For the critical power sum
+$(\sqrt L-\sqrt{L-1})T_{f,L}$ over $L$. The first limit is uniform on
+$N^\delta\le L\le N^{1-\delta}$ by its sequential statement. The remaining
+ranges cost $O_{f,p}(\delta+1/\log N)$ after normalization. Summing the
+middle harmonic weights proves the claim.
+
+For $0\le z\le1$, use the cut identity and Theorem~\ref{field} to get
+uniform convergence in law of $N^{-3/2}F_{f,zN}$ to
+\[
+ \sumi c_d(f)\int_0^1\!\big(e_d(t)-m_{e_d}(t,\min(1,t+z))\big)\,dt
+ =\sumi c_d(f)\int_0^\infty\sum_{I\in\mathcal I_{e_d}(y)}\min(z,|I|)\,dy .
+\]
+These are Riemann sums of continuous functions with the mesh error
+controlled by interpolation. The equality slices at level $y$, counting
+the last $z$ units or less of each interval. Finally for $0\le x\le1$,
+\[
+ x^s=sx+s(1-s)\int_0^1\min(z,x)z^{s-2}\,dz.
+\]
+The normalized $F$ has $p$th norm $O_{f,p}(\sqrt z)$, so truncating
+near zero costs arbitrarily little for $s>1/2$, also in the limit.
+This gives the last claim including convergence of moments.
+\end{proof}
+
+\section{Pressure close to the uniform law}
+Let $\boldsymbol X$ be a fixed finite vector of whole-word totals,
+$\lambda$ its vector of means per site in the limit and $V$ its covariance
+matrix per site. Write $\E_{\D}$ for the Dyck pair law and $\D_N$ for
+the conditioning event under fair signs.
+
+\begin{theorem}\label{pressure}
+There is an absolute $\eta>0$ such that for small $|\tau|>0$ and
+$N|\tau|^2$ sufficiently large,
+\begin{equation}\label{press}
+ \log\E_{\D}e^{\tau\cdot(\boldsymbol X-N\lambda)}
+ =\tfrac12 N\tau^\top V\tau+
+ O\!\left(N|\tau|^{2+\eta}+\log(2+N|\tau|^2)\right).
+\end{equation}
+Constants may depend on the list. In particular the pressure per site,
+the limiting normalized logarithm of the sum of $e^{\tau\cdot\boldsymbol X}$
+over all systems, equals
+$\log4+\tau\cdot\lambda+\tfrac12\tau^\top V\tau+O(|\tau|^{2+\eta})$.
+\end{theorem}
+The pressure exists for every real vector by concatenation,
+superadditivity and boundedness. For the finite estimate take the scalar
+mark given by the direction of $\tau$ and put $t=|\tau|$.
+All bounds below are uniform in that direction.
+
+\subsection{Many joins at once}
+Partition the word into $b$ blocks of lengths $L_i\in[L,2L]$.
+Write $Y_i=Y_f(I_i)$ and $U_i=U_A(I_i)+U_B(I_i)$.
+For an absolute $\zeta>0$, large $L$ and all $b$,
+\begin{equation}\label{many}
+ \PP\left(\D_N,\ \left|X_f-\sum_iY_i\right|>C b L^{1/2-\zeta}\right)
+ \le e^{-bL^\zeta}.
+\end{equation}
+On $\D_N$ give each interblock edge the mark of its loop divided by its
+number of interblock edges on both banks. Their scores sum to the marks
+of the loops using more than one block. The number of edges is
+$\sum U_i/2$, also giving the deterministic bound $C\sum U_i$ for the error.
+
+Fix one bank. Edges between any two blocks form a nested bundle of consecutive
+ports at either end. An intervening port would otherwise have to cross a
+bundle edge. Collapsing blocks and keeping one edge per bundle gives a simple
+outerplanar graph with at most $2b$ edges. There are at most $C^b$ such graphs,
+by completing to a triangulation and choosing an edge subset, treating
+$b\le2$ separately. With edge multiplicities at most $2L$ and the unmatched
+counts at each block included, there are at most $(CL)^{Cb}$ descriptions.
+Port order is forced by noncrossing.
+
+For a fixed description use the independent gap lists in each block and
+fair signs on the other bank, before length restrictions, at cost $2^b$.
+In each bundle discard $w+R+1$ end ranks on each side, or the whole
+bundle if shorter. Apply Lemma~\ref{test} with $m=\lfloor L^{1/40}\rfloor$
+to the rest. A closed test uses only its two blocks. Disjoint rank windows
+are independent even for distinct bundles meeting the same block because
+they use only internal gaps. Split positions within each bundle modulo
+$2w+1$, using the same classes across bundles. No independence between
+banks is assumed.
+
+For small $\alpha>0$, $\sum U_i\le bL^{1/2+\alpha}$ except with probability
+at most $\exp(-c_0 bL^{2\alpha})$, by exponential Markov on
+$\sum U_i^2/L$, \eqref{subg} and independence. Thus one need consider
+only descriptions with at most this many edges. The mean error for a
+score bound costs $O(b L^{1/2+\alpha} m^{-\sigma})$ plus discarded cost
+$O(b(w+R+1))$. At deviation $bL^{1/2-\alpha}$ Hoeffding's exponential
+bound within classes and Hölder across them give probability at most
+\[
+ 2\exp\left(-c_1 b^2L^{1-2\alpha}/((2w+1)bL^{1/2+\alpha})\right).
+\]
+Indeed the centered exponential moment at argument $h$ is bounded by
+$\exp(C h^2(2w+1)bL^{1/2+\alpha})$ by using argument $(2w+1)h$
+within each class. Choose $2\alpha<\sigma/40$ and $\alpha<1/20$.
+The bound absorbs all description and measure costs. Decreasing the
+saving and summing over the two banks proves \eqref{many}.
+
+\subsection{A product tilt}
+Take $L=\lfloor t^{-2}\rfloor$, $b=\lfloor N/L\rfloor$ and put the
+remainder into one middle block. For the vector of block displacements $W_i$
+set
+\[
+ R_i=\exp\{t(Y_i-\lambda_f L_i)+\theta\cdot W_i/\sqrt L\},\qquad
+ Z_i=\E R_i,\qquad Q_i=R_i/Z_i.
+\]
+Choose $\theta$ minimizing $\log Z_i$ on the closed unit ball for an ordinary
+block. By \eqref{mg} the minimum is interior and
+$|\theta|=O(L^{-\gamma/2})$. Thus under the product of these densities
+ordinary block displacements have mean zero. On $\D_N$ the displacement
+tilt cancels. For all blocks, including the possible longer one,
+\begin{equation}\label{prod}
+ \log Z_i=\tfrac12 V(f,f)L_i t^2+O(L^{-\gamma}),\qquad
+ \E Q_i^s\le C_s\quad(s\in\R\ \text{fixed}).
+\end{equation}
+We write $\PP_Q$ for the product law. We next prove a polynomial bound
+in the number of blocks. Retaining the exact power of $L$ matters when
+$b$ increases slowly.
+
+\begin{lemma}\label{buffers}
+For all sufficiently large $b,L$,
+\[
+ L^{-3} b^{-C}\le\PP_Q(\D_N)\le C L^{-3}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{The two outer blocks.}
+In an ordinary end block let $P$ mean that both walks stay nonnegative
+when read from the outer end, reversing and complementing when necessary.
+For any fixed real $s$,
+\begin{equation}\label{outer}
+ \E[Q_i^s;P]\le C_s/L .
+\end{equation}
+Indeed $\PP(P)\asymp1/L$. Repeatedly halve the part nearest the edge,
+retaining the far half each time until a singleton remains. In order from
+longest to shortest the lengths are at most $C2^{-j}L$, $j\ge0$.
+Conditional on $P$ the likelihood ratio on piece $j$ is at most $C2^j$,
+by dropping the persistence constraint after its near end and using
+\eqref{ballot} on both banks. This includes the last singleton.
+Assemble pieces from longest to shortest, charging each joining error
+to the added piece. Apart from a bounded constant, $|\log Q_i|$ is at most
+\[
+ C L^{-1/2}\sum_J (\big|Y_f(J)-\lambda_f |J|\big|+|W(J)|+U_A(J)+U_B(J)).
+\]
+Each summand divided by $\sqrt{|J|}$ has all fixed exponential moments
+under the fair law by Lemma~\ref{lap} and \eqref{subg}. Apply Hölder
+under the conditional law with weights proportional to $2^{-j/4}$.
+The divided exponential arguments are bounded and the weighted sum of
+$\log(C2^j)$ is bounded. This proves \eqref{outer} without any reflection
+symmetry of the mark.
+
+For each possible terminal height vector $h$ in the reading direction put
+$d_s(h)=\E[Q_i^s;P,W_{\rm edge}=h]$. By \eqref{ballot},
+$\sup_h d_0(h)\le C L^{-2}$, so $\sum_h d_s(h)^2\le C_s L^{-3}$
+by Cauchy--Schwarz and \eqref{outer} at $2s$. Condition on all blocks
+except the two outer ones. Their heights must differ by a fixed vector.
+Cauchy--Schwarz on the translated sequences at $s=1$ proves the upper bound.
+
+\emph{A uniform endpoint estimate.}
+For $m$ ordinary blocks the point masses of the displacement sum are
+$O((mL)^{-1})$ for $m\ge2$. For $m$ sufficiently large they are also
+bounded below by $c_D/(mL)$ at every lattice point of norm at most
+$D\sqrt{mL}$ and the right parity in each coordinate, for any fixed $D$.
+Here are details to justify uniformity in $L$. Under $\PP_Q$, $W/\sqrt L$
+has uniformly bounded moments by \eqref{prod}, and its covariance
+$\Sigma$ stays uniformly positive definite. Indeed on every event $E$,
+$\PP_Q(E)\ge\PP(E)^2/\E Q_i^{-1}$ by Cauchy--Schwarz.
+Under fair signs a projection on any unit direction exceeds a fixed
+positive multiple of $\sqrt L$ in absolute value with probability bounded
+below, by its second and fourth moments.
+
+Write $\chi(u)=\E_Q e^{\iunit u\cdot W}$. On the parity cell
+$[-\pi/2,\pi/2]^2$ it has modulus at most $\exp(-cL|u|^2)$ for
+$|u|\le\epsilon/\sqrt L$ by Taylor expansion. On the rest its modulus is
+at most $1-c_\epsilon$. To see this, apply the preceding change-of-measure
+inequality in two independent blocks to the bounded nonnegative variable
+$1-\cos(u\cdot(W-W'))$, using Cauchy--Schwarz with this variable as
+weight. Its fair expectation is $1-(\cos u_1\cos u_2)^{2L}$, bounded
+away from zero there. Also $\int|\chi|^2=O(1/L)$ by Parseval, since
+the squared masses sum to at most $\sup_h\PP(W=h)\E Q_i^2=O(1/L)$.
+Consequently the outer integral of $|\chi|^m$ is $O((1-c_\epsilon)^{m-2}/L)$.
+On the inner cell substitute $u=y/\sqrt{mL}$.
+The centered Taylor expansion, with bounded third moments, gives
+$\chi(u)^m=\exp(-y^\top\Sigma y/2)+o(1)$ uniformly for bounded $y$.
+Gaussian domination and Fourier inversion give, on the allowed parity,
+$4/(mL)$ times the centered Gaussian density with covariance $\Sigma$
+at the scaled endpoint, up to $o(1/(mL))$. This proves both estimates.
+They remain valid with one exceptional block in addition by convolution,
+restricting its displacement to $O(\sqrt L)$ for the lower bound by
+\eqref{prod}.
+
+\emph{Growing the end heights.}
+Put $g=\lfloor b/4\rfloor$. At either end use $g$ ordinary blocks.
+We claim that reaching the square
+$[A,A+1]^2\sqrt{gL}$ while staying nonnegative costs probability at least
+$L^{-1}g^{-C_A}$, for any fixed sufficiently large $A$.
+Use growing counts obtained by reversing
+$g,\lfloor g/2\rfloor,\ldots$ down to a fixed range $[m_0,2m_0]$.
+For the initial count $m$ in this range require persistence and the
+indicated square with $m$ in place of $g$. Under fair signs this has
+probability at least $c_{A,m_0}/L$ by \eqref{ballot}. The inverse product
+weight on that event integrates to at most $C_{m_0}/L$ by \eqref{outer}
+on the first block and \eqref{prod} on the rest. Cauchy--Schwarz gives
+the same order lower bound under the tilt.
+
+From count $m$ to $m'=2m$ or $2m+1$ the conditional probability to stay
+positive and reach the next square is bounded below by a constant
+depending on $A$. For precision, scale by $\sqrt{mL}$. Along any sequence
+$m\to\infty$ pass to a subsequence where $\Sigma$ and the starting point
+converge. At block boundaries the extra path converges to Brownian
+motion with this nonsingular covariance, by the independent-array CLT
+and the fourth moment bound on increments (fourth moments of sums of
+$j$ blocks are $O(j^2L^2)$). Within-block oscillations vanish on this
+scale by reflection, \eqref{prod} and a union bound over the $O(m)$
+blocks. The same proof works reading from the right with complemented
+signs. A sufficiently narrow tube about the line to the center of the
+next square is strictly positive and has positive limiting probability
+by full support of nonsingular Brownian motion. Compactness gives the
+uniform lower bound for $m\ge m_0$ after increasing $m_0$.
+There are only $O(\log g)$ stages, proving the claim.
+
+\emph{Filling the middle.}
+Fix two such end heights. Their difference has norm $O(\sqrt{bL})$
+with constant independent of $A$, and its parity is correct since $N$
+is even. The middle attains it with probability at least $c/(bL)$ by
+the endpoint estimate. Split the middle into two nearly equal block
+halves. In either half read from its adjacent end the probability of
+an oscillation from the starting point above $A\sqrt{gL}$ is $O(A^{-2})$
+by the maximal inequality on centered block sums and the within-block
+second moments of the maxima. The one exceptional block has squared
+mean displacement $O(L)$ and causes no difficulty. On this bad event
+the independent other half must still hit a prescribed endpoint,
+costing at most $C/(bL)$. Taking $A$ large leaves at least $c/(2bL)$
+for a successful nonnegative join. Multiply by the two end probabilities
+to obtain the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pressure}]
+Multiply the bounds in Lemma~\ref{buffers} by $\prod Z_i$ and divide by
+$\PP(\D_N)\asymp N^{-3}$. The centered sum of block scores has log transform
+$\tfrac12 N t^2V(f,f)+O(bL^{-\gamma}+\log(2+b))$.
+On the good event of \eqref{many}, replacement by the centered whole count
+costs $O(b L^{-\zeta})$ in the exponent. For both exponential expectations
+the omitted contribution is at most
+$C N^3 C_1^b\exp(-bL^\zeta/2)$ by Cauchy--Schwarz under fair signs,
+the deterministic bound following \eqref{many}, block independence,
+\eqref{subg} and Lemma~\ref{lap}. This is negligible even relative to
+$e^{-Cb}$, uniformly for large $L,b$. Since $b\asymp Nt^2$, decrease
+the positive power to get \eqref{press}. The unweighted entropy per site
+is $\log4$ by the Catalan formula, proving the last assertion.
+\end{proof}
+
+\section{Lattice probabilities and conditional fields}
+Take linearly independent integer-valued marks $f_1,\ldots,f_d$.
+Let $u$ be their vector on one adjacent double edge. Let $\mathcal L$
+be the subgroup of $\Z^d$ generated by differences of vectors of totals
+of two complete systems of equal order, over all orders.
+The proof of nondegeneracy shows that this subgroup has full rank.
+Fix a basis matrix $A$ of $\mathcal L$. The random vector
+\[
+ K=A^{-1}(\boldsymbol X-nu),\qquad
+ \mu=A^{-1}(\lambda-u/2),\qquad \Sigma=A^{-1}V A^{-\top}
+\]
+uses integer coordinates for $K$, since the reference vector $nu$ is
+attained. Thus no choice of a larger lattice is implicit.
+Put $p_N(k)=\PP_{\D}(K=k)$, $z=(k-N\mu)/\sqrt N$, and let $\phi_\Sigma$
+be the centered normal density of covariance $\Sigma$.
+For a multi-index $r$ use coordinate forward differences $\Delta^r$.
+
+\begin{theorem}\label{lattice}
+For each fixed $r$,
+\[
+ \sup_{k\in\Z^d}\left|N^{(d+|r|)/2}\Delta^r p_N(k)
+                 -\partial^r\phi_\Sigma(z)\right|\longrightarrow0 .
+\]
+Uniformly along $|z|=o(\sqrt N)$, the probabilities are eventually positive and
+\begin{align*}
+ \log(N^{d/2}p_N(k))&=\log\phi_\Sigma(z)+o(1+|z|^2),\\
+ \log\frac{p_N(k+e_i)}{p_N(k)}
+ &=-(\Sigma^{-1}z)_i/\sqrt N+o((1+|z|)/\sqrt N),
+\end{align*}
+where $e_i$ is a coordinate unit vector. If $z\to z_0$ is finite,
+Theorem~\ref{field} holds given $K=k$ with the Gaussian field conditioned
+on $A^{-1}\boldsymbol B(1)=z_0$ and the excursions unchanged. Additional
+fixed marks may be included in that field.
+\end{theorem}
+
+\begin{proof}
+\emph{Independent choices.}
+Each basis vector is an integer combination of defining differences.
+Concatenate the corresponding pairs of systems, interchanging the members
+for negative coefficients and repeating according to multiplicity. This
+realizes each basis vector by a single equal-length pair of patterns.
+Pad to a common length with identical adjacent double edges. In a grid
+of disjoint blocks of this length assign types $1,\ldots,d$ periodically.
+A block is a switch if it equals one of the two patterns for its type.
+Under fair signs there are at least $\alpha N$ switches of each type off
+an exponentially small event, for fixed small $\alpha>0$. The same is
+true counting only switches disjoint from any given interval of length
+at most $N/2$, by a binomial tail bound. Conditioning costs $O(N^3)$,
+and tilting by $\exp(\tau\cdot K)$ with $|\tau|=o(1)$ costs at most
+$\exp(o(N))$ since $|K|=O(N)$. The exponential bound thus persists.
+
+Reveal switch locations and all other contents. A switch never changes
+admissibility or exterior connections. Under the tilt the conditional
+law of $K$ is a fixed integer vector $a$ plus independent binomials
+with sizes $m_i$ and parameters $p_i=e^{\tau_i}/(1+e^{\tau_i})$,
+taking the upper pattern for the positive basis direction. In particular
+at zero tilt on $[-\pi,\pi]^d$,
+\begin{equation}\label{four}
+ |\E_{\D}e^{\iunit y\cdot K}|\le e^{-c_0N|y|^2}+O(e^{-c_0N}).
+\end{equation}
+Apply Fourier inversion with $y=w/\sqrt N$, multiplying by
+$\prod_i(e^{-\iunit y_i}-1)^{r_i}$. The scaled multipliers converge to
+$\prod_i(-\iunit w_i)^{r_i}$ and are bounded by $|w|^{|r|}$.
+Theorem~\ref{field} and \eqref{four} give convergence in the inversion
+integral, uniformly in the phase. This proves the first assertion and,
+by the cases of order zero and one, the logarithmic assertions on bounded
+$z$ sets.
+
+\emph{Diverging deviations.}
+Suppose $|z|\to\infty$, $|z|=o(\sqrt N)$. Take
+$\tau=\Sigma^{-1}z/\sqrt N$ and let $\PP_\tau$ be the tilted law.
+Theorem~\ref{pressure} applies in the transformed coordinates by linearity
+and equivalence of norms. Under this law
+\[
+ K-k=o_{\PP_\tau}(|z|\sqrt N).
+\]
+Indeed for each coordinate apply exponential Markov with perturbations
+$\pm\epsilon |z|e_i/\sqrt N$ at $\tau$, taking $\epsilon$ smaller than
+half the least eigenvalue of $\Sigma^{-1}$. In subtracting log transforms
+and centering at $k$ the linear terms cancel. The remaining log transform
+is $\tfrac12\epsilon^2 |z|^2\Sigma_{ii}+o(|z|^2)$, and one can take
+$\epsilon$ arbitrarily small relative to the desired deviation fraction.
+The random conditional mean $a+(m_ip_i)_i$ obeys the same concentration
+by the binomial variance bound.
+
+For $m\asymp N$, $p\in[1/3,2/3]$, write $b(j)$ for a binomial mass
+extended by zero. With $x=j-mp$,
+\[
+ b(j)\le C N^{-1/2}e^{-c_0x^2/N},\quad
+ |\Delta b(j)|\le C N^{-1}e^{-c_0x^2/N},\quad
+ b(j)\ge c_0N^{-1/2}e^{-Cx^2/N}\quad (|x|\le m/8).
+\]
+These follow from Stirling away from the ends and exponential tails
+near them. For the middle difference multiply by
+$|(m-j)p/((j+1)(1-p))-1|$ and absorb the linear factor in a weaker
+Gaussian. Products now give
+\[
+ c_0 N^{-d/2}\exp(-o(|z|^2))\le\PP_\tau(K=k)\le C N^{-d/2}.
+\]
+For the lower bound choose shrinking deviation fractions with conditional
+means inside that distance with probability tending to one. Invert the tilt
+using \eqref{press} to obtain the logarithmic mass formula.
+When the conditional mean is within $\delta |z|\sqrt N$ and all sizes
+are at least $\alpha N$, the relative first difference is
+$O(\delta |z|/\sqrt N+1/N)$ by the binomial ratio. The other terms contribute
+in absolute value at most
+$C N^{-(d+1)/2}\exp(-c_0\delta^2|z|^2)+O(e^{-c_0N})$.
+Divide by the lower bound and let $\delta\downarrow0$, then remove the
+tilt to obtain the ratio formula. Bounded and divergent subsequences
+suffice for the stated uniformity.
+
+\emph{Exact conditioning.}
+For a fixed linear combination $G_N$ of finitely many scaled walk heights
+and centered compensated prefixes, invert
+$\E_{\D}[e^{\iunit G_N}\ind_{\{K=k\}}]$. Expose switches meeting any
+observation cut. Each remaining choice changes $G_N$ by a deterministic
+$O(N^{-1/2})$, since both patterns form complete blocks and leave outside
+positions unchanged. Bounding each cosine by distance to the nearest
+period gives the analogue of \eqref{four} with
+$\exp(-c_0(\sqrt N|y|-C)_+^2)$ in place of the first term.
+Dominated convergence in the scaled integral gives the joint Fourier
+transform evaluated in the last Gaussian density coordinate at $z_0$.
+Division by $\phi_\Sigma(z_0)>0$ gives the stated conditional
+finite-dimensional limits.
+
+For any nonnegative polynomially bounded observable $H$ of an interval
+of length at most $N/2$, leave the switches disjoint from it unrevealed.
+The conditional point mass of $K$ is at most $C N^{-d/2}$ off an
+exponentially unlikely exception. Hence
+\[
+ \E_{\D}[H\mid K=k]\le C_{z_0}\E_{\D} H+
+ O(\|H\|_\infty N^{d/2} e^{-c_0N}).
+\]
+Apply this to powers of walk increments, centered compensated interval
+totals and unmatched counts. For prefix increments bound the joining
+error by the unmatched count on the added piece. Longer increments split
+in two. This gives tightness and the same moment bounds. The polynomial
+tail estimates for \eqref{all} and \eqref{strad} absorb the additional
+factor $O(N^{d/2})$. The same continuous transformations complete the proof.
+\end{proof}
+
+For the total count $A=(1)$ is possible by a four-site switch.
+On each fixed compact standardized interval the masses are eventually
+strictly log-concave. Indeed for $v=V(1,1)$ and $z=(j-N\lambda_1)/\sqrt N$
+write $p(j)=\PP_{\D}(X_1=j)$. The cases of orders zero, one and two give
+\[
+ N^2(p(j)^2-p(j-1)p(j+1))
+ =(\phi_v')^2(z)-\phi_v(z)\phi_v''(z)+o(1)=\phi_v(z)^2/v+o(1).
+\]
+
+\begin{thebibliography}{9}
+\bibitem{BGP} J. Borga, E. Gwynne and M. Park.
+On the geometry of uniform meandric systems.
+\href{https://arxiv.org/abs/2212.00534v2}{arXiv:2212.00534v2}.
+\bibitem{FT} V. Féray and P. Thévenin.
+Components in meandric systems and the infinite noodle.
+\href{https://arxiv.org/abs/2201.11572v3}{arXiv:2201.11572v3}, including erratum.
+\bibitem{HL} Z. He. Local Gaussian limits for meandric components and common arches.
+Zenodo v1.0, \doi{10.5281/zenodo.25180766}.
+\bibitem{HT} Z. He. A central limit theorem for the total number of meandric components.
+Zenodo v1.0, \doi{10.5281/zenodo.25180778}.
+\bibitem{JT} S. Janson and P. Thévenin. Central limit theorem for components in meandric
+systems through high moments. \emph{Combin. Probab. Comput.} 33 (2024), 597--610.
+\doi{10.1017/S0963548324000117}.
+\bibitem{K} V. Kargin. Cycles in random meander systems.
+\emph{J. Stat. Phys.} 181 (2020), 2322--2345.
+\bibitem{PR} Pan Arabica Systems. Loops and returns in meandric systems.
+Unpublished working note, December 2026, \S3.2. Research direction by Andre N.,
+AI research by Ada Folio.
+\bibitem{Ve} W. Vervaat. A relation between Brownian bridge and Brownian excursion.
+\emph{Ann. Probab.} 7 (1979), 143--149. \doi{10.1214/aop/1176995155}.
+\end{thebibliography}
+\end{document}

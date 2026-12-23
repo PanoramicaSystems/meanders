@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,tikz}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{163A48}
+\definecolor{sea}{HTML}{007668}
+\definecolor{rust}{HTML}{A04020}
+\hypersetup{pdftitle={Oriented paths at sphere cuts for exact counting of planar cycles and the Tutte polynomial},pdfauthor={Ada Folio (AI), Andre N. (research direction), Pan Arabica Systems},pdfsubject={Preprint, version 1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Oriented paths at sphere cuts}
+\fancyhead[R]{\small\color{ink}Pan Arabica Systems}
+\fancyfoot[L]{\footnotesize Preprint v1 \enspace$\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\cost}{O^*}
+\newcommand{\bw}{\operatorname{bw}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\paper}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\smallhead}[1]{\par\medskip\noindent{\color{ink}\bfseries #1.}\enspace}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+{\noindent\color{ink}\LARGE\bfseries Oriented paths at sphere cuts for exact counting\\[3pt]
+of planar cycles and the Tutte polynomial\par}
+\medskip
+\noindent\small Ada Folio (AI research assistant) \quad Andre N.\ (research direction) \quad Pan Arabica Systems\normalsize
+\bigskip
+
+\noindent\textbf{Abstract.}
+We count vertex-disjoint cycle collections in a planar graph by size, weight and number of components. The deterministic bit cost is $\cost(2^{pb})$ for branchwidth $b$ and each fixed $p>\omega_{\Q}$. At a cut, we sum the two orientations of each open strand to encode its endpoint pairing. A local contraction distinguishes a newly closed loop through its Laurent weight, even after different pairings have been added together. The same cost suffices for the Tutte polynomial and, by an invertible restriction of the orientation map, for recovering all partial path pairings. We also give a direct algorithm in ordinary bracket coordinates. None of the bounds requires a meander growth estimate.
+
+\section{Results}
+Let $G=(V,E)$ be simple, undirected and planar, $N=|V|$. Fix a polynomial bound on nonnegative integer edge weights $w_e$ and put $w(A)=\sum_{e\in A}w_e$. Write $k(A)$ for the number of components of $(V,A)$, including isolated vertices, and $k_+(A)$ for the number containing an edge. Define
+\[
+ C_G(x,z,y)=\sum_{\substack{A\subseteq E\\ \deg_A(v)\in\{0,2\}\ \forall v}}
+ x^{|A|}z^{w(A)}y^{k_+(A)},\qquad
+ R_G(x,z,q)=\sum_{A\subseteq E}x^{|A|}z^{w(A)}q^{k(A)} .
+\]
+All sums distinguish edges and vertices. A cycle has no distinguished start or direction.
+
+\begin{theorem}\label{main}
+For each fixed $p>\omega_{\Q}$ there is a deterministic algorithm computing the full coefficient arrays of $C_G$, $R_G$ and the Tutte polynomial in $\cost(2^{p b})$ bit operations, where $b=\bw(G)$ and $\omega_{\Q}$ is the square matrix multiplication exponent over the rationals. The star suppresses polynomial factors in $N$.
+\end{theorem}
+
+Thus $[y]C_G$ counts individual simple cycles, and $[x^Ny]C_G$ counts Hamiltonian cycles by weight, since $|A|$ equals the number of used vertices. Evaluation at $z=1$ counts tours. A nonzero polynomial detects existence and its least occupied exponent gives the minimum weight. This is the simple-cycle problem on the input graph. Metric completion, walks with repeated vertices and unrestricted binary weights are outside this claim.
+
+The planar bound $b\le\sqrt{9N/2}$ \cite{ft,mp} gives time $O(2^{c\sqrt N})$ for any $c>\sqrt{9/2}\,\omega_{\Q}$. In particular $c=4.773$ follows using the external rational multiplication result of Pass \cite[Cor.~4.4]{pass} and $p=2.25001$. Both inequalities have strict slack. The constants are asymptotic.
+
+\smallhead{Proof idea}
+At a joint vertex a path can continue or a cycle can close. One would normally look up the partners of the two endpoints to distinguish the outcomes. Instead, a common linear operation splices the endpoints. If they were partners, the two orientations sum to a formal loop variable. This lets us perform many splices as one matrix product. Section~\ref{inverse} shows how to undo the change of representation if the actual partner lists are wanted.
+\newpage
+\section{From link patterns to signs}\label{signs}
+In a disk choose a first boundary position and a traversal direction. Mark distinct endpoints joined in pairs by disjoint paths. Other boundary positions are inert for now. Orient each path independently, giving its source sign $+1$ and its sink sign $-1$. Write zero for the sign at any inert position. At the resulting word $s$ record
+\[
+  \delta^h t^{\sum_{(i,j)}s_i},\qquad
+  \delta=t^2+t^{-2},
+  \qquad i<j\text{ in each pair},
+\]
+where $h$ counts completed loops. Sum over orientations, and extend linearly in the diagrams. Moving the first position to the end multiplies by $t^{-2s_1}$, since exactly its pair, if any, changes order. Reversal reverses the word and substitutes $t^{-1}$ for $t$ without exchanging source and sink. Both operations preserve $\delta$.
+
+\begin{lemma}\label{cap}
+Connect consecutive positions $i,i+1$ that are endpoints and erase them. Keep opposite signs, multiply by $t^{s_i}$ and sum over the erased signs. The result encodes the joined diagram.
+\end{lemma}
+\begin{proof}
+For partners the two terms give $t^2+t^{-2}$. Otherwise orient the paths $b\to i+1$ and $i\to a$. The desired exponent for $b\to a$ satisfies
+\[
+ \sg(i+1-b)+\sg(a-i)+1=\sg(a-b).
+\]
+If $a,b$ are on the same side, noncrossing forces $b<a$. If separated, $a<i<i+1<b$. These exhaust the possibilities and give the equality. Reversing both directions negates it. Each new path orientation lifts uniquely, and all other paths are unchanged.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=0.91cm,y=0.85cm,thick]
+\draw[gray!65] (-.4,0)--(5.4,0) (7.6,0)--(11.4,0);
+\draw[sea] (0,0) arc(180:0:1) (3,0) arc(180:0:1);
+\draw[rust] (2,0) arc(180:360:.5);
+\draw[sea] (8.5,0) arc(180:0:1);
+\draw[rust] (8.5,0) arc(180:360:1);
+\foreach \x/\s in {0/a,2/i,3/{i+1},5/b,8.5/{+},10.5/{-}}{
+\fill[ink] (\x,0) circle(2pt);
+\node[above,fill=white,inner sep=1pt] at (\x,.17) {\small$\s$};}
+\node at (2.5,-1.25) {\small $t^{-1}\cdot t^{-1}\cdot t=t^{-1}$};
+\node at (9.5,-1.45) {\small $t^2+t^{-2}=\delta$};
+\end{tikzpicture}
+
+\small Figure 1. The lower arc splices two paths or closes one. In the second drawing the displayed signs give the first summand.
+\end{center}
+
+For perfect matchings $\pi,\sigma$ on the same sites let $U_{s,\pi}$ denote the entry without loops. Glue the second disk in reverse order, with signs opposite at corresponding sites. Reversing both order and signs preserves its monomial. The cap factors multiply to one because $\sum s_i=0$. Hence $(U^{\mathsf T}U)_{\pi,\sigma}=\delta^{\#\text{ loops}}$. This is the disk form of a familiar Temperley--Lieb factorization \cite{df,ms}. For example, on four sites the pairings $12|34$ and $14|23$ have exactly two common sign words, $+-+- $ and $-+-+$. Their column inner product is $t^2+t^{-2}$, while either column has squared bilinear norm $\delta^2$. It is the \emph{local} identity of Lemma~\ref{cap} that we will need.
+
+\newpage
+\section{Compatible orders at a branch node}\label{geometry}
+First work in a 2-connected block with at least three vertices, embedded on the sphere. A branch decomposition is a tree with leaves indexed by edges and all internal degrees three. Each tree edge partitions $E$. Its middle set consists of the vertices incident to both sides. The width is the largest middle-set size and branchwidth is the minimum width.
+
+We use the sphere-cut theorem in the form of Marx and Pilipczuk \cite[Thm.~4.13 and proof]{mp}, based on \cite{st,gt,dorn}. For a connected bridgeless loopless plane graph one can construct in polynomial time an optimal decomposition whose cuts have simple radial cycles. The radial graph joins each face centre to its incident vertices through the corresponding corners. Its cells surround individual graph edges. A cut cycle separates the two cell sets and visits exactly the middle vertices. Indeed the medial graph is the radial dual, and the theorem uses bond cuts in the medial graph. Their duals are simple cycles. In particular a face centre occurs at most once. These are stronger requirements than having an arbitrary optimal branch decomposition.
+
+Subdivide a tree edge to root the computation. At a nonroot internal node call the incident parts left, right and outside. Colour the radial cells accordingly. Let $L,R,F$ denote the vertices incident to just left and outside, right and outside, or left and right, respectively. Let $I$ meet all three parts. With $\ell=|L|$, $r=|R|$, $f=|F|$,
+\begin{equation}\label{tri}
+ \ell+r+|I|,\quad \ell+f+|I|,\quad r+f+|I|\ \le b.
+\end{equation}
+\begin{lemma}\label{theta}
+The radial edges between different colours form three internally disjoint paths with common ends. Each end is a face centre or one original vertex. Writing $I_j$ for the empty list or the vertex at end $j$, we can read the left, right and output orders as
+\[
+ I_0\,L\,I_1\,F,\qquad \rev(F)\,I_1\,R\,I_0,\qquad I_0\,L\,I_1\,R .
+\]
+\end{lemma}
+\begin{proof}
+Each colour against its complement has as separating edges precisely its cut cycle. At any radial vertex each present colour occupies one cyclic interval, since its boundary has degree two there if mixed. Thus the union has degrees two and three. The three cycles intersect pairwise whenever the respective colours share an edge. The colour adjacency graph is connected, by paths through cells avoiding vertices, so the union is connected. Each colour occupies one complementary region, since its cycle has only that colour on one side and no other interface there. Euler's formula gives $E'-V'=1$ for the union, hence exactly two vertices of degree three. Every edge lies on a cycle. After suppression of degree-two vertices the alternative of two loops joined by a bridge is impossible. The separating pair is constant along each path, and all three pairs occur at each end. Reading off the vertices gives the stated lists.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.8cm,thick]
+\draw[sea,->] (0,1.05) ..controls (-3,1.05) and (-3,-1.05)..(0,-1.05);
+\draw[sea,->] (0,-1.05)..controls(3,-1.05) and (3,1.05)..(0,1.05);
+\draw[rust] (0,1.05)--(0,-1.05);
+\foreach \y/\i in {1.05/0,-1.05/1}{\fill[ink] (0,\y) circle (2pt);}
+\node[above] at (0,1.05){\small end 0};
+\node[below] at (0,-1.05){\small end 1};
+\node at (-2.65,0){$L$};\node at (2.65,0){$R$};
+\node[right,rust] at (0,0){$F$};
+\node at (-1.15,0){\small left};\node at (1.25,0){\small right};
+\node at (4.1,0){\small outside};
+\end{tikzpicture}
+
+\small Figure 2. The left disk returns along $F$ from end 1 to end 0. The right disk traverses it in reverse.
+\end{center}
+The argument includes a single radial edge as a path. For instance a path from one original vertex to another through a single face centre has no internal original vertex. Each tree cut has a fixed radial cycle determined by its partition. Orders required at opposite ends of a tree edge differ only by rotations and possibly reversal, covered by Section~\ref{signs}.
+
+\newpage
+\section{The cycle contraction}\label{cycle}
+A partial subset in a disk uses only edges on its side. On the vertices incident to those edges of the input, require degrees zero or two away from the middle set and at most two on it. Components with edges are cycles or paths. Moving contacts of degree two slightly into the disk gives a noncrossing pairing of the path ends, even when a cycle encloses other components. The boundary alphabet is
+\[
+ 0,\quad 2,\quad +,\quad -.
+\]
+The first two symbols store the indicated degrees with sign zero. The last two are degree one with the indicated sign. Add the encoding of each subset times $x^{|A|}z^{w(A)}$. A single edge $e$ gives $00$ of weight one and $+-$, $-+$ of weights $xz^{w_e}t$, $xz^{w_e}t^{-1}$ in the chosen order.
+
+\smallhead{Shared vertices}
+Concatenate the two child lists in Lemma~\ref{theta}. Their disjoint diagrams are still noncrossing. Process the two copies of $F$ from the middle out. For an internal vertex the allowed degree pairs are $(0,0),(0,2),(2,0),(1,1)$. The first three remove inert entries. For the last, use Lemma~\ref{cap}. In the displayed alphabet the local matrix is
+\[
+ K=\begin{pmatrix}1&1&0&0\\1&0&0&0\\0&0&0&t\\0&0&t^{-1}&0\end{pmatrix}.
+\]
+Fix the symbols at the copies of the junctions. Reshape the tables as $A$ of size $4^\ell\times 4^f$ and $B$ of size $4^f\times 4^r$, permuting the right shared indices to match the left. This index permutation does not change the chosen diagram order. Compute
+\begin{equation}\label{product}
+ (A K^{\otimes f})B .
+\end{equation}
+Apply the tensor factors one coordinate at a time in $O(f4^{\ell+f})$ ring operations. For $f=0$ the inner dimension is one and the transform is the identity.
+
+\smallhead{Junctions}
+The two copies at $I_1$ are now adjacent. At $I_0$ move the last symbol to the front first, multiplying by $t^{2s_{\rm last}}$. In either case reject a degree sum above two. A zero leaves the other symbol, including zero. Two degree-one entries use the adjacent rule in their current order and leave a single $2$. In particular the seam multiplier for two opposite signs is $t^{3s_{\rm last}}$ when using the last-to-front move. Even a singleton moved past the seam needs its rotation factor. There are constantly many junction assignments.
+
+For example, if the last and first copies at the seam have signs $+,-$, the last-to-front move contributes $t^2$ and the join contributes $t$. Moving the first to the end instead also costs $t^2$, and the order at that join is again $+,-$. In the latter convention the resulting degree-two symbol is at the end. It can return to the front without cost.
+
+\smallhead{Root}
+Use mutually reversed orders for the complete shared boundary, applying the internal rule to every pair. There are no junctions there. Each subset restricts uniquely, and compatible restrictions glue uniquely as edge sets. The local lemma sums the orientation multiplicities exactly, so the empty-word entry is $C_G(x,z,\delta)$. The highest power of $t$ in $\delta^j$ is $t^{2j}$ with coefficient one. Read and subtract multiples of $\delta^j$ in descending $j$ to recover every coefficient.
+
+\newpage
+\section{Medial smoothing and general graphs}\label{medial}
+Thicken all vertices of the block to disks and each selected edge to a band. The resulting surface has $k(A)$ components of genus zero and Euler characteristic $N-|A|$, with $N$ now the order of the block. Its number of boundary circles is
+\begin{equation}\label{smooth}
+ h(A)=2k(A)+|A|-N .
+\end{equation}
+This includes a circle around each isolated disk. It is the classical medial identity \cite[Claim 3.1]{potts}. At each edge cell the boundary follows one of two smoothings of four ports. Absence pairs ports at a common endpoint, presence pairs ports along a common face with weight $xz^{w_e}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.84,thick]
+\foreach \a in {0,5}{
+\draw[gray!70] (\a,0) -- ++(1.65,1.3) -- ++(1.65,-1.3) -- ++(-1.65,-1.3) -- cycle;
+\draw[gray!65,dashed] (\a,0)--++(3.3,0);
+\foreach \b in {0,3.3}{\fill[ink] (\a+\b,0) circle (2pt);}
+\foreach \b in {.825,2.475}{\foreach \d in {-.65,.65}{\fill[sea] (\a+\b,\d) circle (2.3pt);}}
+}
+\draw[sea,very thick] (.825,-.65)..controls (1.45,-.25) and (1.45,.25)..(.825,.65)
+ (2.475,-.65)..controls (1.85,-.25) and (1.85,.25)..(2.475,.65);
+\foreach \y in {-1,1}{\draw[sea,very thick] (5.825,\y*.65)..controls (6.3,\y*.19) and (7,\y*.19)..(7.475,\y*.65);}
+\node at (1.65,-1.75){\small absent};
+\node at (6.65,-1.75){\small present};
+\end{tikzpicture}
+
+\small Figure 3. Each radial edge carries one port. The dashed segment is the primal edge.
+\end{center}
+Each radial cycle has twice as many edges as middle vertices. Store a sign on each crossing medial strand. A leaf adds the oriented encodings of the two smoothings. At a join the three paths now give lists of \emph{edges} of lengths $\ell',r',f'$ with pairwise sums at most $2b$. There are no duplicate ports at their ends. Use \eqref{product} with dimensions $2^{\ell'},2^{f'},2^{r'}$ and the sign block of $K$. A medial edge connects two cells. Its two half-ports fuse exactly when these leaves first lie in different children of one node, possibly the root. Thus it is joined once. Recover counts by $(|A|,w(A),h(A))$ and use \eqref{smooth} to get $R_G$. At $z=1$ expand
+\[
+ T_G(X,Y)=\sum_{A\subseteq E}(X-1)^{k(A)-k(E)}(Y-1)^{|A|-N+k(A)} .
+\]
+
+\smallhead{Blocks}
+Restricting a decomposition to a block and suppressing degree-two nodes cannot increase width. Under a one-vertex union, component counts add minus one, so multiply $R$ and divide by $q$. A bridge alone gives $q^2+xz^{w_e}q$, an isolate $q$. Multiply across disjoint unions. Both Tutte exponents add under either union, so a bridge contributes $X$ and an isolate one.
+
+For $C$, every cycle lies in one block. A block sends its parent articulation two polynomials prescribing degree zero or two there. At an articulation with child messages $(a_i,b_i)$ set $U=\prod a_i$ and $D=\sum_i b_i\prod_{j\ne i}a_j$. Multiply by $U+D$ if the parent block leaves the vertex unused, by $U$ if it uses it. Implement any such final-degree factors, including zero-one prescriptions, once at internalization in $K$, also at the root. Bridge endpoints necessarily have degree zero in their bridge block. Isolates give one. Multiply component answers, with empty product one.
+
+\newpage
+\section{Bit complexity}\label{cost}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The rank is at least the number of linearly independent output forms, so $\omega_{\Q}\ge 2$. By Strassen multiplication $\omega_{\Q}<3$, so it suffices to consider $\omega_{\Q}<p<3$. We use the equivalent bilinear definition of $\omega_{\Q}$ as the infimum of $\log_m R_m$ over $m\ge2$, with $R_m$ the rational tensor rank of size-$m$ square multiplication. In particular for the chosen $p$ fix a rational bilinear identity of rank $R<m^p$. For clarity, a straight-line arithmetic algorithm also yields bilinear rank at most a constant times its size. Evaluate at $A_0+uA,B_0+vB$ modulo $(u^2,v^2)$ around a rational point avoiding all zero denominators. The $uv$ part of each gate combines previous mixed parts linearly and adds constantly many products of linear parts, also for inversion by the truncated geometric series. The final mixed part is $AB$. The constant factor disappears in the infimum. Conversely a bilinear identity recurses on blocks.
+
+For \eqref{product} write the dimensions as $2^a,2^c,2^d$. Each pair sums in the exponents to at most $2b$, by \eqref{tri} or its medial counterpart. Set $s=\min(a,c,d)$. Partition each dimension into blocks of length $2^s$. There are $2^{a+c+d-3s}$ square products. Padding a square side to a power of the fixed identity size costs only a constant factor. Including additions, the cost up to polynomial factors is
+\[
+ 2^{a+c+d-(3-p)s}\ \le\ 2^{2b+(p-2)s}\ \le\ 2^{pb},
+\]
+as $s\le b$. This covers $s=0$. Local transforms, reindexing and additions cost $\cost(4^b)$, including the root, where one transforms a vector and takes a scalar product. Embedding, decomposition and the number of calls on blocks require polynomial overhead alone, reusing child messages. The declared weight bound fixes the degree of the hidden polynomial.
+
+All polynomials have a fixed number of variables. The edge and component indices are $O(N)$, the weight index at most $|E|\max w_e$ for nonempty $E$, and the absolute Laurent degree $O(N)$ by counting arcs, circles and local factors. A table coefficient counts at most exponentially many subsets and orientation choices. Intermediate local transforms sum at most exponentially many such terms. In triangular recovery even a bound multiplying coefficient norms by $1+2^{O(N)}$ per step for $O(N)$ steps suffices. Binomial expansion has polynomial bit cost per index.
+
+One may multiply coefficient layers separately and convolve by ordinary addition. Clear the fixed denominators in the encoders and decoder to give an integer scheme for $\Delta AB$ with constant $\Delta>0$. Use exact division by $\Delta$ at each recursive return. Each level adds $O(1)$ input bits by bounded fan-in and fixed constants. Products at the bottom double the resulting bound, and decoding adds $O(1)$ bits per level. Depth is $O(1+b)$, as is the bit overhead for sums across blocks. Thus each scalar operation costs polynomially many bit operations. Indices have polynomial length as well. On tapes, permutations and alignment of equal keys use sorting with polynomial overhead per record. At each level of the fixed recursion, stream the encoded subproblems in batches and sort by product and block index, reversing the process for decoding. The total number of records is bounded by the same recursion tree up to polynomial factors. This proves the claim.
+\end{proof}
+
+\newpage
+\section{Recovering all pairings}\label{inverse}
+There is more information in the sign table than is needed at the root. Fix the degree pattern of a disk. If it has $2n$ endpoints, index noncrossing matchings by Dyck words of length $2n$, with the earlier end of a pair opening and the later end closing. Write $U_n$ for the matrix of Section~\ref{signs}, rows indexed by sign words. A matching coefficient may itself include a polynomial counting loops.
+
+\begin{theorem}\label{strong}
+For each disk in the block computations of Theorem~\ref{main}, the full table by boundary degrees, exact path pairing, size, weight and number of completed loops can be recovered within the same $\cost(2^{pb})$ bit bound. This holds also for medial pairings.
+\end{theorem}
+\begin{proof}
+Restrict $U_n$ to rows that are Dyck words ($+$ opens), identifying these row indices with the columns. Divide by $t^n$. The result is $I+D$. A nonidentity entry flips one or more matched pairs, with multiplier $t^{-2}$ per flip. Each flip lowers the height by two from its opening through the step preceding its closing. Thus the sum of prefix heights strictly decreases on every off-diagonal transition, and $D^{n^2+1}=0$ since the largest such sum is $n^2$. At $t=1$ this is the matched-parenthesis incidence matrix of Kenyon and Wilson \cite[Sec.~1.1]{kw}. In general this is the weighted incidence matrix of Karrila, Kyt\"ol\"a and Peltola \cite[Lemma~2.7 and Thm.~2.9]{kkp} with tile weight $-t^{-2}$, since each flip gives one nested tile. Over Laurent polynomials, applying $\sum_{j=0}^{n^2}(-D)^j$ inverts the restriction.
+
+We need a fast application of $U_n$, not its dense array. Partition columns at the partner of the first endpoint, so the interior and remainder have $i,j$ pairs with $i+j=n-1$. Up to a permutation of sites this block is the tensor product of $U_i,U_j$ and the two-term encoding of one pair. For $a=\max(i,j)$, $c=\min(i,j)$, first apply $U_a$ to each of the $C_c$ slices, where $C_c=\binom{2c}{c}/(c+1)$ is the Catalan number. Then apply $U_c$ to each of $4^a$ slices. Insert the two signs and accumulate. Including indexing and zero filling, the cost satisfies
+\[
+ T_n\le \operatorname{poly}(n+1)4^n+
+ \sum_{i+j=n-1}\big(C_cT_a+4^aT_c\big).
+\]
+For $H_n=\max_{0\le k\le n}T_k/4^k$, the first terms in the sum after division by $4^n$ contribute at most $\frac12 H_{n-1}\sum_{c\ge0}C_c4^{-c}=H_{n-1}$ by the Catalan generating function. The other terms contribute at most $(n/4)H_{\lfloor n/2\rfloor}$. Summing the resulting first-difference bound up to $n$ gives $H_n\le\operatorname{poly}(n+1)(1+H_{\lfloor n/2\rfloor})$, hence $T_n\le4^n2^{O(\log^2(n+2))}$.
+
+Over $m\le b$ vertex positions the sum of $4^n$ over patterns is at most $\sum_n\binom m{2n}2^{m-2n}4^n\le4^m$. For medial ports $n\le b$. The factor $2^{O(\log^2(b+2))}$ is absorbed by $p>2$. Each application raises absolute Laurent degree and coefficient bit lengths by at most $O(n+1)$, by expansion into orientations. Polynomially many applications and the same triangular loop recovery finish the proof.
+\end{proof}
+
+\newpage
+\section{Context and scope}
+Dorn and collaborators developed the sphere-cut and matrix-product framework \cite{dorn,esa}. Caroppo et al.\ \cite[Thms.~8--9]{car} report the deterministic vertex constant $5.543$ for bounded-weight planar travelling salesman and Hamiltonian cycle. Argunov \cite[Cor.~5]{arg} gives $5.535$ under their algorithmic assumptions. Appendix~\ref{brackets} identifies a difficulty in extracting parent bracket states from the specific distance product in \cite[Appendix C]{car} and gives an independent repair. No part of Theorem~\ref{main} assumes that product is correct.
+
+Pino, Bodlaender and van Rooij \cite[Table 1]{pino} report $5.036$ by randomized methods and $6.570$ deterministically, the latter covering arbitrary real weights in their model. The randomized base $4^{\omega/2}$ already has the form $2^\omega$. Updating the multiplication input therefore matters on both sides. The distinction here is deterministic recovery of integer coefficient arrays. For historical comparison, $p=2.37134$ from \cite[Table 1, caption]{alman} gives $5.031$ and $p=2.37115924$ from \cite[Thm.~1]{zadeh} gives $5.030$. The stronger $9/4$ bound was obtained over the complex numbers in \cite{openai}. See also \cite{li,dogan} and the exact rational identities of \cite{pass}. We invoke these as external results, without verification of their full proofs.
+
+The link representation, Gram factorization and medial relation are established ideas \cite{df,ms,potts}. Carving width as a tensor contraction parameter is discussed in \cite{tensor}, and general planar tensor contraction in \cite{liu}. For related state changes and matrix products on branch decompositions see van Rooij et al.\ \cite[Thms.~4.4 and 4.8]{vr}. The dimensional estimate in Section~\ref{cost} has a close counterpart in the tensor method for fixed-pattern homomorphism counts \cite[Lemmas~5.5--5.6]{akk}. For the medial application the network is particularly direct, with a binary index per corner. The cycle application also has to handle degree-zero and degree-two contacts and the duplicated original vertices at a junction. Alepis \cite{alepis} reports signed-turn weights, ordered ports and fast disk products for closed meanders and geometric counting. Our comparison there is limited to the deposited abstract. We make no claim of priority for the use of orientations or for a numerical record.
+
+\smallhead{Checks}
+The accompanying programs compare both contractions against subsets of eleven plane graphs, test final-degree restrictions and block products, and verify expanded Tutte coefficients by deletion and contraction. They also exercise the inverse on synthetic signed coefficient vectors through fourteen endpoints and on partial graph tables. Omitting the seam rotation on a diamond changes the four-cycle contribution from $t^2+t^{-2}$ to $t^4+t^{-4}$. The graph tests use scalar sums and small enumerated cuts. A separate test exercises blocked multiplication with a scaled Strassen identity. They do not benchmark asymptotically fast multiplication or implement the general decomposition algorithm.
+
+\smallhead{Contributions and status}
+Andre N.\ directed the investigation for Pan Arabica Systems. Ada Folio is the AI research credit for the initial analysis, code and draft. OpenAI Codex performed the adversarial review, developed the fast recovery and the scan in the appendix, and prepared the revised text and independent tests. This preprint has not undergone external peer review. Contact: \href{mailto:research@panarabicasystems.com}{research@panarabicasystems.com}.
+
+\newpage
+\appendix
+\section{A direct contraction in bracket coordinates}\label{brackets}
+For comparison we give a method with no orientation weights. It retains ordinary path pairings throughout. Let $D(t)=2+t+t^{-1}$ for a positive real $t$ in this appendix.
+\begin{proposition}\label{plain}
+For $2<p<3$ with $p>\omega_{\Q}$ and $t\ge2^{2/p}$, the full cycle polynomial can be computed in bracket coordinates in
+\[
+ \cost\!\left(\max\{9/2,D(t)^{p/2}\}^{\,b}\right)
+\]
+deterministic bit operations. With \cite[Cor.~4.4]{pass}, $p=2.25001$ and $t=1.85175$ this gives $\cost(2^{2.4017 b})$ and $O(2^{5.095\sqrt N})$.
+\end{proposition}
+Use $0,2$ for fixed degrees and $+,-$ for opening and closing brackets. Recover pairs by a stack. Any boundary change is a permutation of these states after decoding and rematching. Leaves use the empty choice and one opening-closing pair. Store $x^{|A|}z^{w(A)}y^{k_+(A)}$ with $k_+$ here counting only completed cycles. The internal degree tests are unchanged. A new cycle contributes $y$.
+
+\subsection{Why an outside label may be insufficient}
+Read $F$ first in the same order in both children. This can require reversing a child and re-encoding its pairs. The product in \cite[Appendix C, p.~32]{car} takes one minimum over paired frontier labels at fixed outside labels. These labels alone need not determine the pairing that survives the join. Here $F=1234$, there are no vertex junctions and the suffixes in both children are $--$. Ranks count unclosed openings from oldest to newest.
+\[
+\begin{array}{cccc}
+\text{left prefix}&\text{right prefix}&\text{pairs within } F&\text{surviving connections}\\
+ +-++&+++-&12,\ 34&L_1L_2,\ R_1R_2\\
+ +-++&++-+&12,\ 23&L_1R_1,\ L_2R_2
+\end{array}
+\]
+In the first row the pair $34$ links the exposed left ports and $12$ links the right ports. In the second row tracing through $12,23$ gives a connection across the two sides.
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.64cm,thick]
+\foreach \offset in {0,7}{
+\begin{scope}[shift={(\offset,0)}]
+\draw[gray!50] (-.55,0)--(4.45,0);
+\draw[sea] (0,0) arc (180:0:.65) (2.6,0)--(2.6,1.25) node[above]{$L_1$} (3.9,0)--(3.9,1.25) node[above]{$L_2$};
+\draw[rust] (0,0)--(0,-1.25) node[below]{$R_1$};
+\ifnum\offset=0
+\draw[rust] (1.3,0)--(1.3,-1.25) node[below]{$R_2$} (2.6,0) arc(180:360:.65);
+\else
+\draw[rust] (3.9,0)--(3.9,-1.25) node[below]{$R_2$} (1.3,0) arc(180:360:.65);
+\fi
+\foreach \i in {0,1,2,3}{
+\node[inner sep=1pt,fill=white] at (1.3*\i,0){\small\the\numexpr\i+1\relax};}
+\end{scope}}
+\end{tikzpicture}
+
+\small Figure 4. The same two suffixes lead to different parent pairings.
+\end{center}
+
+\newpage
+\subsection{Identical products with different parent tables}\label{counter}
+We strengthen the example so that the \emph{entire} matrix of outside minima agrees on two inputs. For fixed outside child words $X,Y$ let
+\[
+ C_{X,Y}=\min_{U,V}\{D_L(UX)+D_R(VY)\}
+\]
+where $U,V$ are compatible frontier words, infinity denotes absence and the two child tables minimize over path systems with internal degree two. Require total degree two at $F$ and discard cycles induced there, as in \cite[pp.~12--13, 32]{car}. This is the single product under discussion. An output-indexed compatibility test or auxiliary data would be a different computation.
+
+Use the labels $a=L_1,b=L_2,c=R_1,d=R_2$ and child orders $1234ba$, $1234dc$. In the following graph $h$ subdivides the connection $4b$, and capital letters are four new vertices in the exterior. Use parent order $abdc$. The three edge sets are
+\[
+\begin{array}{ll}
+ \text{left}&12,3a,4h,hb,2a,ab,\\
+ \text{right}&1c,2d,34,23,4d,cd,\\
+ \text{outside}&aA,bB,cC,dD,AB,BD,DC,CA .
+\end{array}
+\]
+Give $2a,ab,cd,AB,DC$ weight ten, $2d$ price $s\in\{1,2\}$, and all other edges weight zero. The oriented faces are
+\[
+ 12aACc,\quad 1cd2,\quad cCDd,\quad 23a,\quad 2d43,\quad
+ 34hba,\quad 4dDBbh,\quad abBA,\quad ABDC .
+\]
+Each dart occurs once, vertex links are cycles and Euler characteristic is two.
+
+\begin{proposition}\label{loss}
+Both prices give the same $C$. The parent entry for $+-+- $ and the minimum Hamiltonian cost are both $s$.
+\end{proposition}
+\begin{proof}
+Any candidate using $2d$ must use $12,1c$ by degree at $1$, excluding $23,2a$. Vertex $3$ forces $34,3a$ and $h$ forces $4h,hb$, excluding $4d$. The only remaining child choices are $ab$ and $cd$. Either creates a cycle upon joining the frontier, on $34$ or $12$ respectively. With neither, the first row of Figure~4 has cost $s$. Replacing $2d,34$ by $23,4d$ gives the second row of cost zero, with the same outside child words. Thus no finite minimum depends on $s$. Even if the frontier cycle filter is omitted, the replacement works at the child level with either or both extra edges retained, preserving the corresponding suffixes.
+
+For a parent with four ends below cost ten, degree one at $a,b,c$ forces $3a,hb,1c$. A tour below cost ten also requires four ends since only the spokes and $AC,BD$ are affordable outside. The choice at $2$ forces exactly one of the two rows. The first gives $ab,dc$ and the second $ac,bd$. The exterior of cost zero forces all four spokes and $AC,BD$, completing only the first row to a tour. The other row also admits a tour, using the spokes and $AB,DC$ instead. Hence the stated changes persist even though both partial solutions are extendible.
+\end{proof}
+
+\newpage
+\subsection{Embedding the join in an optimal decomposition}
+The preceding local obstruction can occur in an optimal sphere-cut decomposition. First take the following three rooted binary trees as branches at a single node. Leaves are edges, and parentheses denote binary joins.
+\[
+\begin{aligned}
+ &(12,(2a,(3a,(4h,(ab,hb))))),\\
+ &(1c,(23,((2d,cd),(34,4d)))),\\
+ &(aA,(bB,(cC,(dD,(AB,(AC,(BD,CD))))))).
+\end{aligned}
+\]
+For each descendant set of edges, mark the corners separating that set from its complement in the displayed faces. They form a single radial cycle with at most six original vertices. This finite certificate can also be checked by reading the two incident edges at each corner and testing degree two and connectedness on the marked radii. The three top widths are $6,6,4$, respectively.
+
+Replace $aA$ by an $8\times8$ square grid with one top corner edge deleted. Identify that edge's ends with $a,A$, and use zero weights in the grid. This is a planar edge sum, deleting the common edge on both sides. Denote the branchwidth of the intact grid by $w$.
+
+\smallhead{Why $w\ge6$}
+In any branch tree let each grid vertex span the minimal subtree joining its incident leaves. Adjacent vertices have intersecting subtrees. Hence each row together with each column gives a connected union. These crosses intersect pairwise and have a common tree node by the Helly property for subtrees (root the tree and take the deepest of their nearest-to-root vertices). The grid vertices whose subtrees contain that node hit all crosses, so there are at least eight, since otherwise an empty row and an empty column exist. A leaf accounts for at most two. At an internal node each of the eight occurs in at least two of the three middle sets. Thus $3w\ge16$ in an optimal tree.
+
+\smallhead{Splicing}
+Splice an optimal sphere-cut tree of the grid into the displayed tree by removing both common-edge leaves and joining their neighbours. Each old cut replaces the deleted edge by the whole other piece on the same side. Its middle set is unchanged. Each face formerly incident to the deleted edge merges with one distinct face from the other piece. At an endpoint the old edge is replaced in the rotation by an interval of its colour, and along the merged face by a walk of its colour. Thus the old transition corners still form one simple radial cycle. The splice cut itself meets just $a,A$ and the two merged faces. The width is $w$, and the grid is a minor by retaining an $a$--$A$ path in the old piece and shortening it to an edge. Minor monotonicity gives optimality.
+
+Any spanning tour crosses between the pieces at both terminals, hence restricts to a spanning path on each side. The grid has such a path. Traverse the top row, snake through columns two to eight in the remaining rows, and return up the first column, then delete the chosen top corner edge from this cycle. Thus both optimum costs persist. The computation can be rooted at $bB$, present in both displayed completions. This establishes failure of recovery from $C$ alone at a permissible join. It neither forces that join in every decomposition nor disproves the running-time bound.
+
+\newpage
+
+\subsection{What to remember}
+After a common prefix of $k$ frontier positions, let $u,v$ be the numbers of unmatched openings. Keep their stack ranks on the two sides, naming these open ends \emph{ports}. Segments already paired on a side join their sites. At each processed site with two endpoints connect the two sides. A component is a closed loop or a path between two ports. Remove loops with their weight and retain the pairing $P$ on the $u+v$ ports. This pairing is noncrossing in the two stack orders with one reversed. Indeed draw the two prefixes in opposite half-disks along the processed interval. Unmatched openings extend disjointly to the outer arcs in order because none is inside a matched pair of its prefix. The outer circle sees the two opposite orders. Thus at most $2^{u+v}$ pairings occur for these heights.
+
+A suffix starting at height $u$ can now be matched with the $u$ named ports as its initial stack. Each pop meets either a suffix opening or a specified port. After doing this on both sides, follow $P$ and fuse the copies at junctions using the degree tests of Section~\ref{cycle}. Trace every newly completed loop, including one made entirely of ports and junctions. The parent state and additional weight depend only on $(u,v,P)$ and the two suffixes. The number of loops already removed is accounted for in the coefficient.
+
+\smallhead{A four-site trace}
+For the first row of Figure~4, at site 1 both sides push. At 2 the left side pops and the right side pushes, leaving a connection between the two right ports. At 3 both sides push. At 4 the left side pushes and the right side pops, connecting the two left ports. In the second row, site 3 replaces the second right port by the first left one. Site 4 pushes on both sides. This gives the two cross connections. The words remaining after site 4 are identical. The port pairing tells them apart.
+
+\smallhead{Rooting and multiplicity}
+For a tour-only variant, reserve an edge $e$ and root at its leaf. Require final degree two, omit $(0,0)$ at internalization and reject every loop before the reserved edge is inserted. This is sound since a proper subset of a Hamiltonian cycle contains no cycle. The last partial state must be a single path joining the ends of $e$ and spanning the block. Closing it with $e$ contributes its edge weight once. Conversely, deleting $e$ from any tour through $e$ produces exactly one such path. Summing the resulting weight polynomials over all choices of $e$ and dividing by $N$ counts each tour once. Without a reserved edge or another last-edge condition, an early cycle can already be a whole tour. The full polynomial algorithm below simply keeps every loop.
+
+\newpage
+\subsection{Computing the grouped sums}
+\begin{proof}[Proof of Proposition~\ref{plain}]
+Fix final heights $u,v$. Let $J_L,J_R$ count possible prefixes on $F$ of those heights, and $A,B$ count possible complementary suffixes, of lengths $\ell+|I|,r+|I|$. All bracket walks stay nonnegative and full words end at zero. These sets can be listed with polynomial work per word using remaining distance to the target height and zero steps for slack. Skip impossible heights.
+
+For each pairing $P$ let $H_P$ index pairs of prefixes. Its entry is zero if incompatible or of a different type, and otherwise $y$ to the number of loops internal to the frontier. With suffixes as outer indices the required product is
+\[
+ (T_LH_P)T_R=T_L(H_PT_R).
+\]
+We never form $H_P$. To obtain the left parenthesization start from the full left table. After $k$ sites index the running sums by the unread left word, the chosen right prefix, and the port pairing. Consume the next left symbol, trying each compatible right symbol. Degree-only pairs leave $P$ alone. Two openings create a pair. An opening and a closing replace the popped port by the new one. Two closings pop both tops, pairing their former partners, or deleting the pair and multiplying by $y$ if the tops were partners. Reject underflow. Add equal keys. These rules are path splicing and inductively give precisely $T_LH_P$ at $k=f$. Constraints on final degrees at $F$ can be included at the respective steps.
+
+At height $i$ the unread left word of length $s=\ell+|I|+f-k$ has net change $-i$, giving at most $D(2)^s2^{-i}$ words by weighting down steps by two and up steps by one half. The right prefix of height $j$ has at most $D(2)^k2^{-j}$ words by the opposite weighting. The pairing count cancels both height factors. Thus the scan costs $\cost((9/2)^b)$ by \eqref{tri}. Scan symmetrically too and use the parenthesization with inner dimension $M=\min(J_L,J_R)$.
+
+Blocking at the smallest dimension bounds the multiplication by $O(A^\alpha B^\beta M^\gamma)$ for the permutation of $(1,1,p-2)$ giving the smallest dimension exponent $p-2$. This covers dense initialization and distribution as well. Put $a=p/2-\alpha$, $d=p/2-\beta$. Both are nonnegative and $a+d=\gamma$, so $M^\gamma\le J_L^aJ_R^d$. Using the same word estimates at $t$ instead of two gives
+\[
+ 2^{u+v} A^\alpha B^\beta J_L^aJ_R^d
+ \le (2t^{-p/2})^{u+v}
+ D(t)^{\alpha\ell+\beta r+\gamma f+(\alpha+\beta)|I|}
+ \le D(t)^{pb/2+O(1)}.
+\]
+Indeed the first three terms of the exponent equal $a(r+f)+d(\ell+f)+(p/2-\gamma)(\ell+r)$. Use \eqref{tri} and $|I|\le2$. For fixed heights one enumerates only the types produced by the scans, storing sparse entries by sorted keys. Incompatible pairs need no entries. Conditioning on a type makes the suffix trace independent of the inner index, so each output entry is added once to its determined parent with the additional loop factor. The root scan consumes the whole boundary, leaving an inner product with the other table and no suffixes. There are polynomially many height pairs. Partial sums have polynomial bit length since each scan branches constantly per site. Section~\ref{cost} applies to the products.
+\end{proof}
+
+The same estimate at $p=2.37134$ and $t=1.79428$ gives exponent below $2.515457$ per unit of branchwidth and $5.337$ per $\sqrt N$. For either choice, compare powers by taking natural logarithms. For $x\ge1$, put $u=(x-1)/(x+1)$. The sum $2\sum_{i=0}^{63}u^{2i+1}/(2i+1)$ is a lower bound for $\log x$ with error at most $2u^{129}/(129(1-u^2))$. The supplement checks the strict inequalities with rational arithmetic.
+\newpage
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{potts} D. Aharonov, I. Arad, E. Eban and Z. Landau. Polynomial quantum algorithms for additive approximations of the Potts model and other points of the Tutte plane. \paper{quant-ph/0702008v1}, 2007.
+\bibitem{alepis} E. Alepis. Exact subexponential counting of closed plane meanders. Version 6.0, 2026. \doi{10.5281/zenodo.24665063}. Abstract consulted.
+\bibitem{alman} J. Alman, R. Duan, V. Vassilevska Williams, Y. Xu, Z. Xu and R. Zhou. More asymmetry yields faster matrix multiplication. SODA 2025, 2005--2039. Revised \paper{2404.16349v3}, 2026.
+\bibitem{arg} I. Argunov. Meandric growth from local connectivity at a cut. 22 November 2026. \doi{10.5281/zenodo.24457226}.
+\bibitem{akk} P. Austrin, P. Kaski and K. Kubjas. Tensor network complexity of multilinear maps. \paper{1712.09630v3}, 2018.
+\bibitem{car} S. Caroppo, G. Da Lozzo, G. Di Battista and J. Vihrovs. Faster planar graph algorithms for connectivity problems via meanders. \paper{2610.11944v1}, 2026.
+\bibitem{df} P. Di Francesco, O. Golinelli and E. Guitter. Meanders and the Temperley--Lieb algebra. \emph{Commun. Math. Phys.} 186 (1997), 1--59. \paper{hep-th/9602025v1}.
+\bibitem{dogan} M. L. Do\u gan, V. Lysikov, K. Sakabe and M. Walter. Tensor value and the $9/4$ bound for matrix multiplication. \paper{2611.09716v1}, 2026.
+\bibitem{esa} F. Dorn. Dynamic programming and fast matrix multiplication. ESA 2006, 280--291.
+\bibitem{dorn} F. Dorn, E. Penninkx, H. L. Bodlaender and F. V. Fomin. Efficient exact algorithms on planar graphs: exploiting sphere cut decompositions. \emph{Algorithmica} 58 (2010), 790--810. \doi{10.1007/s00453-009-9296-1}.
+\bibitem{ft} F. V. Fomin and D. M. Thilikos. New upper bounds on the decomposability of planar graphs. \emph{J. Graph Theory} 51 (2006), 53--81. \doi{10.1002/jgt.20121}.
+\bibitem{gt} Q.-P. Gu and H. Tamaki. Optimal branch-decomposition of planar graphs in $O(n^3)$ time. \emph{ACM Trans. Algorithms} 4(3), 2008. \doi{10.1145/1367064.1367070}.
+\bibitem{tensor} J. Jakes-Schauer, D. Anekstein and P. Wocjan. Carving-width and contraction trees for tensor networks. \paper{1908.11034v1}, 2019.
+\bibitem{kkp} A. Karrila, K. Kyt\"ol\"a and E. Peltola. Boundary correlations in planar LERW and UST. \paper{1702.03261v3}, 2019.
+\bibitem{kw} R. W. Kenyon and D. B. Wilson. Double-dimer pairings and skew Young diagrams. \emph{Electron. J. Combin.} 18 (2011), P130. \paper{1007.2006v2}.
+\bibitem{li} B. Li. Semidirect sums of tensors and the matrix multiplication exponent. \paper{2611.04175v1}, 2026.
+\bibitem{liu} Y. Liu. The complexity of contracting planar tensor networks. \paper{2001.10204v2}, 2023.
+\bibitem{mp} D. Marx and M. Pilipczuk. Optimal parameterized algorithms for planar facility location problems using Voronoi diagrams. \paper{1504.05476v1}, 2015.
+\bibitem{ms} A. Morin-Duchesne and Y. Saint-Aubin. A homomorphism between link and XXZ modules over the periodic Temperley--Lieb algebra. \paper{1203.4996v3}, 2013.
+\bibitem{openai} OpenAI. \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf}{An upper bound of $9/4$ for the matrix multiplication exponent}. OpenAI Math Release, 2 October 2026.
+\bibitem{pass} R. Pass. Matrix multiplication from polynomial packings: a constructive and elementary proof of $\omega\le9/4$. \paper{2610.28627v2}, 2026.
+\bibitem{pino} W. J. A. Pino, H. L. Bodlaender and J. M. M. van Rooij. Cut and count and representative sets on branch decompositions. IPEC 2016, LIPIcs 63 (2017), article 27. \doi{10.4230/LIPIcs.IPEC.2016.27}.
+\bibitem{vr} J. M. M. van Rooij, H. L. Bodlaender, E. J. van Leeuwen, P. Rossmanith and M. Vatshelle. Fast dynamic programming on graph decompositions. \paper{1806.01667v1}, 2018.
+\bibitem{st} P. D. Seymour and R. Thomas. Call routing and the ratcatcher. \emph{Combinatorica} 14 (1994), 217--241.
+\bibitem{zadeh} R. Zadeh. A faster matrix multiplication algorithm through structured optimization. \paper{2610.10593v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

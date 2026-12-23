@@ -1,0 +1,12 @@
+triangle Tutte terms 3 trees 3
+diamond Tutte terms 6 trees 8
+cycle6 Tutte terms 6 trees 6
+K4 Tutte terms 7 trees 16
+K2,3 Tutte terms 7 trees 12
+K2,5 Tutte terms 16 trees 80
+wheel6 Tutte terms 16 trees 121
+prism Tutte terms 13 trees 75
+cube Tutte terms 19 trees 384
+octahedron Tutte terms 19 trees 384
+grid Tutte terms 21 trees 192
+multi-block 17 edges 14 collections 21 Tutte terms

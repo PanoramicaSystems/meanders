@@ -1,0 +1,7 @@
+1960 caps including 637 same strand closures and 4312 order comparisons
+crossing fails as expected [(((-1, 1), 0, 0, 1), 1), (((1, -1), 0, 0, -1), 1)] [(((-1, 1), 0, 0, -1), 1), (((1, -1), 0, 0, 1), 1)]
+Gram order 1 [(1, 1)]
+Gram order 2 [(1, 2), (2, 2)]
+Gram order 3 [(1, 8), (2, 12), (3, 5)]
+Gram order 4 [(1, 42), (2, 84), (3, 56), (4, 14)]
+Gram order 5 [(1, 262), (2, 640), (3, 580), (4, 240), (5, 42)]

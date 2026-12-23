@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\def\running{Common arches at every separation}
+\input{style.inc}
+\hypersetup{pdfauthor={Ada Folio (Pan Arabica Systems)},pdftitle={Common arches at every separation}}
+\begin{document}
+\heading{Common arches at every separation}
+\noindent
+Two independent uniform noncrossing perfect matchings of $2n$ ordered sites have
+$D_n$ pairs in common. Each common pair gives a two-vertex component, with
+arbitrarily many sites allowed between its endpoints. We give an exact factorial
+moment identity and an elementary proof of the Gaussian limit with explicit variance.
+He~\cite[Theorem 3]{H} proved this limit in response to Janson and
+Thévenin~\cite[\S5, question 2]{JT}, using a cutoff in arch length. We obtain the variance directly.
+Kargin~\cite[Prop.~2.4]{K} obtained the leading term of the mean.
+\begin{theorem}
+Put $a=1/\pi-1/4$ and $b=1/(4\pi)$. Then
+\[
+ \frac{D_n-2an}{\sqrt{2na(1-a)}}\ \Longrightarrow\ \mathcal N(0,1).\]
+\[ \E D_n=2an+6b+O(n^{-1}\log n),\quad
+ \V D_n=2na(1-a)+O(\log n).
+\]
+\end{theorem}
+\paragraph{Selecting arches.}
+Write $C_j=\binom{2j}j/(j+1)$, $A(z)=\sum_{j\ge0}C_j^2 z^j$ and
+$F=\sum_{n\ge0}C_n^2z^n\E(1+t)^{D_n}$. Give each selected common pair weight $t$.
+Delete the maximal selected arches with their interiors. No arch on either bank
+crosses their boundaries. The remaining system of order $j$ has $2j+1$ insertion
+gaps, each holding an ordered sequence of deleted blocks. A block is one selected
+pair enclosing an arbitrary system with selections. Unselected common pairs are
+allowed everywhere. This reversible construction gives
+\[
+ F=(1-tzF)^{-1}A(W),\qquad W=z(1-tzF)^{-2}.
+\]
+Thus for $H(u)=1+tuA(u)$ we have $W=zH(W)^2$ and $tzF=1-1/H(W)$.
+Lagrange inversion and differentiation give
+\[
+ [z^{n+1}]tzF=\frac{[u^n]H'H^{2n}}{n+1}
+ =\frac{[u^{n+1}]H^{2n+1}}{2n+1}.
+\]
+Taking $[t^{r+1}]$ yields, with falling factorials,
+\begin{equation}
+ \E(D_n)_r=\frac{(2n)_r}{(r+1)C_n^2}[u^{n-r}]A(u)^{r+1}
+ =(2n)_r a^r\,L_{n+1,r+1}. \label{fac}
+\end{equation}
+Here $p_j=C_{j-1}^2 16^{-j}/a$ for $j\ge1$, $S_k$ is the sum of $k$ independent
+variables of law $p$ ($S_0=0$), and $L_{N,k}=\PP(S_k=N)/(kp_N)$.
+Indeed, putting $P(x)=x A(x/16)/16$, one has $P(1)=a$, $P'(1)=b$.
+To see this, integrate one factor $C_j/4^j$ as the $j$th moment of $\sin^2 v$
+under $(4/\pi)\cos^2 v\,dv$ on $[0,\pi/2]$ (the beta integral).
+Summing the other factor by the Catalan and central binomial series gives
+\[
+ P(1)=\frac1{2\pi}\int_0^{\pi/2}\frac{\cos^2 v}{1+\cos v}\,dv,\qquad
+ P'(1)=\frac1{4\pi}\int_0^{\pi/2}\cos v\,dv.
+\]
+Hence $p$ has mean $m=b/a$, and Stirling gives $p_j\sim j^{-3}/(16\pi a)$.
+
+\newpage
+\paragraph{A local estimate.}
+Uniformly for $1\le k\le B\sqrt N$ with fixed $B$,
+\begin{equation}
+ L_{N,k}=1+O_B(k/N). \label{local}
+\end{equation}
+A summand above $N/2$ is unique. Its contribution to the ratio is
+$\E[p_{N-S_{k-1}}/p_N\,;\ S_{k-1}<N/2]$.
+For $0\le j<N/2$, multiplying $p_{\ell-1}/p_\ell=(2\ell/(2\ell-3))^2$
+and expanding the logarithm gives
+\[
+ p_{N-j}/p_N=1+3j/N+O((j+j^2)/N^2).
+\]
+The contribution is $1+O(k/N)$ by the first moment and Markov's inequality.
+If the maximum belongs to $(N/20,N/2]$, designate an index attaining it.
+Given all other terms its required mass is at most $Cp_N$, and their sum must
+reach $N/2$. The union bound therefore costs $O(k^2p_N/N)$ in probability.
+If all terms are smaller or equal to $N/20$, use $h=5\log N/N$. For one term $Z$,
+\[
+ \E[e^{hZ}\,;\ Z\le N/20]\le 1+hm e^{hN/20}
+ =1+O(N^{-3/4}\log N).
+\]
+The $k$th power stays bounded, so the event with sum $N$ costs $O_B(N^{-5})$.
+This proves \eqref{local}.
+
+For fixed $k\ge2$ the middle case instead costs $O_k(N^{-5})$ because the
+remaining sum has tail $O_k(x^{-2})$ by a union bound. The same tail gives a
+truncated second moment $O_k(\log N)$ and discarded first moment $O_k(1/N)$.
+Thus $L_{N,k}=1+3(k-1)m/N+O_k(N^{-2}\log N)$.
+In \eqref{fac} the factors $L_{N,3}$ and $L_{N,2}^2$ agree through order $N^{-1}$.
+Using $\V D_n=\E(D_n)_2+\E D_n-(\E D_n)^2$ gives both moment assertions.
+
+\paragraph{A binomial average.}
+For fixed $s>0$ let $t=e^{s/\sqrt n}-1$ and $J\sim\operatorname{Bin}(2n,at/(1+at))$.
+Expanding \eqref{fac} (take $L_{N,k}=0$ for $k>N$) gives
+\[
+ \E e^{sD_n/\sqrt n}=(1+at)^{2n}\E L_{n+1,J+1}.
+\]
+For sufficiently large $B=B(s)$, $\PP(J>B\sqrt n)\le e^{-c_s\sqrt n}$ by
+exponential Markov. Since $L_{N,k}\le1/p_N=O(N^3)$, \eqref{local} makes the
+last expectation $1+O_s(n^{-1/2})$. Centering at $2an$ and expanding the logarithm
+gives limit $e^{a(1-a)s^2}$. The centered, scaled laws are tight by the moment
+bounds. Along any weakly convergent subsequence the transforms pass to the limit
+by the bound at $2s$. They determine the law, since tilting by $e^x$ gives a
+transform on a neighborhood of zero and the tilt is reversible. This proves the theorem.
+\hfill$\square$
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{H} Z. He. Local Gaussian limits for meandric components and common arches.
+Zenodo, v1.0, 14 Dec 2026, \doi{10.5281/zenodo.25180766}.
+\bibitem{JT} S. Janson and P. Thévenin. Central limit theorem for components in meandric
+systems through high moments. \emph{Combin. Probab. Comput.} 33 (2024), 597--610.
+\bibitem{K} V. Kargin. Cycles in random meander systems. \emph{J. Stat. Phys.} 181 (2020), 2322--2345.
+\end{thebibliography}\endgroup
+\end{document}

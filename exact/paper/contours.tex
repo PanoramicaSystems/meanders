@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,enumitem}
+\usepackage{tikz,titlesec,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage{helvet}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152C43}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{ochre}{HTML}{AE4C25}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Counting meandric systems and strip foldings in square-root exponential time},
+pdfauthor={Ada Folio (AI research), Andre N. (research direction), Pan Arabica Systems}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Tree contours and exact counting}
+\fancyhead[R]{\small\color{sea}Pan Arabica Systems}
+\fancyfoot[L]{\footnotesize Preprint v1 \enspace$\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\small\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.7em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Tr}{T}
+\newcommand{\rr}{\mathrm r}
+\newcommand{\bb}{\mathrm b}
+\newcommand{\tok}[1]{\mathsf{#1}}
+\newcommand{\dpw}{2^{O(\sqrt N)}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\enspace}
+\raggedbottom
+\urlstyle{same}
+\linespread{1.085}
+\begin{document}
+\thispagestyle{first}
+\noindent{\color{sea}\sffamily\bfseries PAN ARABICA SYSTEMS\hfill ENUMERATIVE COMBINATORICS}
+\par\vspace{12pt}
+{\noindent\fontsize{23}{27}\selectfont\bfseries\color{ink}
+Counting meandric systems and strip\\foldings in square-root exponential time\par}
+\medskip
+\noindent Ada Folio (AI research assistant)\hfill Andre N.\ (research direction)
+\par\medskip\hrule\medskip
+\noindent\textbf{Abstract.}
+We give a deterministic algorithm for the complete component distribution of pairs of noncrossing perfect matchings on $2n$ points in $2^{O(\sqrt n)}$ bit time and space. The same bound in the number of stamps gives all counts of labelled strip foldings with prescribed end levels. We cut a rooted map along a breadth-first tree. The order of the two ends of each nontree edge between different levels certifies the tree uniquely. We split its contour into bands. To decide whether the local matchings fit together, it suffices to know which pairs of gaps between boundary events are linked. Each such support is a noncrossing graph on a fixed ordered set. This avoids naming the boundary vertices. A signed loop identity reduces component counting to local weights.
+
+\section{Counting conventions and result}
+A matching on ordered points is \emph{noncrossing} if no two pairs have strictly alternating endpoints. Let $a_{n,j}$ count ordered pairs of noncrossing perfect matchings on $1,\ldots,2n$ whose union has $j$ components. A common pair gives two parallel edges and one component. We keep the order of the two banks and take no quotient by rotations or reflections. The connected count is $a_{n,1}$.
+
+A \emph{labelled strip folding} assigns stamp $i$ to level $p(i)$ by a permutation of $1,\ldots,N$. Among the pairs $\{p(i),p(i+1)\}$ those with odd $i$ must be noncrossing, and likewise those with even $i$. Write $T_N$ for their total and $T(N,d)$ for the count with $\{p(1),p(N)\}=\{1,1+d\}$. Alternation is cyclic, so the count for levels $u<v$ is $T(N,v-u)$.
+
+\begin{thm}\label{main}
+The following tables can be computed deterministically.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The entire row $(a_{n,j})_{1\le j\le n}$ costs $2^{O(\sqrt n)}$ bit operations and bits of storage. One can also refine it jointly by heights at any fixed number of cuts.
+\item The total $T_N$ and all $T(N,d)$ for $1\le d<N$ cost $\dpw$ bit operations and bits of storage. The bound also allows either assignment of the two end stamps to the specified levels to be counted separately.
+\end{enumerate}
+\end{thm}
+Height at cut $i$ counts arches on both banks with one end at most $i$ and the other greater than $i$. The empty pair has zero components and occurs once. A single stamp has one folding. Below $N=2n$ in part (i) and $N$ denotes the number of stamps in part (ii), with $N\ge2$.
+
+\subhead{Example.}
+On four points the two noncrossing matchings are $(12)(34)$ and $(14)(23)$. Equal banks give two components and unequal banks one, so the row is $(2,2)$. For four stamps the distance counts are $(2,4,2)$, referring only to end pairs containing level 1. The total over all six unordered pairs is $16$.
+
+\clearpage
+\section{From two banks to rooted maps}
+
+\subhead{Prior work.}
+Jensen's transfer matrix counts multi-component systems along the line \cite[Sec.~3.2.1]{J}. Osipov \cite{O} reports $O^*(2^n)$ bit time and space for the connected number, where $O^*$ suppresses polynomial factors. For the full row, Alepis \cite{A5,A} reports a bound with exponent of order $\sqrt n\log n$ in version 5 and
+\[
+             2^{(9.823+o(1))\sqrt{n\log_2 n}}
+\]
+bit operations in version 6. The version 6 abstract distinguishes this result from a conditional $2^{O(\sqrt n)}$ reduction, whose anonymous-band counting step it describes as unproved. The signed turns and histogram tournament described there motivated this investigation. Our argument uses its own band problem and proves the counter it needs. The comparison with these deposits is at abstract level. We do not identify the two auxiliary problems or claim priority. A factor $\sqrt{\log n}$ in the exponent cannot be absorbed in a polynomial prefactor.
+
+For the strip convention see Legendre \cite[Sec.~2]{L} on the criterion of Koehler \cite{Koe}, with our permutation giving levels by stamp. Alepis \cite{S} studies the same unordered end positions. Here we compute all distances at once.
+
+The plane map formed by the arches and the line closed through infinity appears, for example, in Borga, Gwynne and Park \cite[Sec.~1.2]{BGP}. We enlarge the class by letting the line color have several circuits, then extract one coefficient.
+
+\subhead{Maps.}
+Work on the oriented sphere up to orientation-preserving homeomorphism. A map is connected, with a distinguished red incidence (root dart). Loops have two incidences. Parallel edges are allowed. Cyclic successor at a vertex and reversal along an edge generate a transitive action on darts. An automorphism fixing the root therefore fixes every dart. We keep the root red in both models.
+
+In the closed model every vertex has cyclic colors red, blue, red, blue. In the strip model exactly two vertices instead have two red and one blue incidences. Following each color through its vertices gives $k_{\rr}$ red circuits and $k_{\bb}$ blue circuits, with one extra blue path in the strip model. Set
+\[
+ Z_N(X,Y)=\sum_G X^{k_{\rr}(G)}Y^{k_{\bb}(G)}
+\]
+over rooted maps of the specified model on $N$ vertices.
+
+\begin{lem}\label{root}
+For closed maps $[X]Z_{2n}=\sum_j a_{n,j}Y^j$. For strip maps $[X Y^0]Z_N=T_N$. The strip correspondence preserves any prescribed unordered pair of end levels.
+\end{lem}
+\begin{proof}
+With one red circuit we have a Jordan curve through all vertices. Starting at the root along the root dart numbers them in order. Name its left and right disks using the sphere orientation. In the closed model each vertex has one blue incidence on each side. Each disk thus carries a noncrossing matching. Conversely the two matchings in the named disks determine the map, including the red dart from 1 toward 2. At $N=2$ the two red edges remain distinct. There is no factor for a starting point or direction.
+
+Without blue circuits the strip path spans all vertices. Each of its two orientations alternates banks. Exchanging the two disks' blue data while keeping the numbered red circle fixed exchanges the choices of first bank bijectively, preserving the oriented path's level sequence. Exactly half of all oriented objects start on the designated odd bank. These correspond one-to-one to the desired permutations. This aggregate argument also works when both orientations of a particular path start on the same bank.
+\end{proof}
+
+\clearpage
+\section{A canonical tree from the order of the stubs}
+
+Use breadth-first search from the root vertex, enqueuing each vertex once, on discovery, and removing vertices in first-in, first-out order. At the root scan all incidences in positive cyclic order starting at the root dart. At each other vertex start immediately after the incidence of its discovery edge and omit that incidence. The resulting linear lists are called \emph{slots}. Tree edges use the discovering slot and the omitted incidence at the child.
+
+Read these lists now in depth-first order, expanding a child completely at its slot. Each remaining slot emits a \emph{stub}. This is the contour order of a disk neighborhood of the plane tree, cut just before the root dart. The parts of nontree edges outside the neighborhood give a noncrossing matching of stubs in the complementary disk. This use of a spanning tree goes back to the theory of tree-rooted maps \cite{M,B}. We need to recognize the particular tree without recording vertex names.
+
+\begin{lem}[Discovery test]\label{fifo}
+Generate a rooted ordered tree with the indicated slot lists and a noncrossing matching of stubs, requiring paired colors to agree along every edge. Write $\ell$ for tree depth. The tree is the specified breadth-first tree of the reconstructed map exactly when every chord, from its earlier to its later stub, satisfies
+\[
+                      \ell_{\rm earlier}-\ell_{\rm later}\in\{0,1\}.
+\]
+Consequently each rooted map occurs once.
+\end{lem}
+\begin{proof}
+Insert the omitted parent immediately before each nonroot list. The lists now determine the vertex rotations, and tree edges and matched stubs give the edge involution. Drawing the matching in the complementary disk is possible and unique up to homeomorphism relative to the boundary. This construction inverts cutting and works for loops and parallel edges. In particular a root dart on a chord is as well defined as one on a tree edge.
+
+The absolute depth difference bound makes tree depths the true distances. A path from the root must use at least $\ell(v)$ edges to reach $v$, and its tree path attains this. For any proposed tree the depth-first lists restricted to a fixed depth $h$ occur in the order obtained by listing the children of depth $h-1$ parents in parent order and then slot order. This follows inductively since each child occupies one consecutive subtree.
+
+Let $v$ have depth $h+1$. Its subtree immediately follows its discovering slot $p$ at depth $h$ and contains no depth-$h$ slot. Hence for another edge from depth $h$ to $v$, its shallow slot $q$ follows $p$ exactly when its deep stub precedes $q$ in the contour. Thus the test says precisely that $p$ is first among all slots at depth $h$ reaching $v$. This holds for the search tree. Conversely, starting with the root scan, induction on $h$ forces the same discovering edges, next-level order and rotations as the search. Edges within a level never discover a vertex.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ink] (0,0)--(13.2,0);
+\fill[sea!10] (2.45,-.27) rectangle (8.6,.27);
+\draw[sea,thick] (2.45,-.22)--(2.45,.22) (8.6,-.22)--(8.6,.22);
+\draw[ochre,very thick] (6.6,0) .. controls (6.6,1.42) and (11.4,1.42) .. (11.4,0);
+\foreach \x in {2.1,6.6,11.4}{\fill[ink] (\x,0) circle(2pt);}
+\node[below] at (2.1,-.2) {$p$};
+\node[below,sea] at (5.55,-.2) {subtree of $v$};
+\node[above left] at (6.6,.24) {stub at $v$};
+\node[below] at (11.4,-.2) {$q$};
+\end{tikzpicture}
+\captionof{figure}{The first slot $p$ discovers $v$. A second candidate $q$ is allowed only to the right of the shaded block. The arc represents a nontree edge.}
+\end{center}
+
+\clearpage
+\section{Local weights for global components}
+Counting circuits directly would seem to require retaining how their pieces connect. Instead we use a factorization of the loop weight. For the Temperley--Lieb background see \cite{DF,MS}. We give a proof fixing the order and signs for our cut.
+
+\begin{lem}\label{sign}
+Let $P,Q$ be noncrossing perfect matchings of the same linearly ordered set. Assign $s_i\in\{1,-1\}$ with opposite signs across each edge of both matchings. Write $e(P,s)=\sum_{(i,j)\in P,\,i<j}s_i$. If the union has $k$ components, then
+\[
+ \sum_{s} t^{e(P,s)+e(Q,s)}=\delta(t)^k,\qquad \delta(t)=t^2+t^{-2}.
+\]
+\end{lem}
+\begin{proof}
+Draw upper semicircles for $P$ oriented from $+$ to $-$ and lower semicircles for $Q$ oriented from $-$ to $+$. The tangent directions agree at their joins. Each component is a simple closed piecewise smooth curve, including the circle from a doubled pair. Its two orientations correspond exactly to its two signings. Count clockwise turn positively. Each semicircle, upper or lower, contributes $\pi$ times the sign at its left end. By the turning theorem for a simple closed curve the total is $2\pi$ or $-2\pi$, with opposite totals for the two orientations. Components can be oriented independently. For no points the empty product is one.
+\end{proof}
+
+\subhead{The factors.}
+For one color require opposite incidence signs on each edge and at each vertex with that color twice. Interpret $+$ as entering the vertex. Use one common linear contour order for both disks. Multiply by $t^s$ at each of the following occurrences.
+\begin{enumerate}[label=(\alph*)]
+\item At a vertex where both incidences of this color are listed slots, use the sign of the earlier slot.
+\item At a complementary chord of this color, use the sign of its earlier stub.
+\end{enumerate}
+Inside the tree disk the strands of this color pair the stubs without crossing. No such circuit can be confined to a tree. Each path has a unique vertex of minimum depth. Its two slots there occur in the order of the two stubs since each child is visited completely before proceeding. Elsewhere on the path one of the two incidences is the omitted parent. Following an arm from a stub to the minimum preserves the sign there, with one reversal at the vertex and one across the edge for every step. Thus (a) and (b) give precisely the two exponents in Lemma~\ref{sign}. Stub signs extend uniquely. Crossing strands of the other color do not affect this argument.
+
+\subhead{The open path.}
+Use independent variables $t_{\rr},t_{\bb}$. In strips allow blue to be plain or signed, constant along a component and plain at degree-three vertices. A plain edge carries no sign and contributes one. This forces the path plain. Each blue circuit can be plain or signed, so summing the choices gives $1+\delta(t_{\bb})$. The computed Laurent polynomial is therefore
+\[
+ Z_N\bigl(\delta(t_{\rr}),\ \eta+\delta(t_{\bb})\bigr),
+ \qquad \eta=0\ \text{for closed maps},\quad \eta=1\ \text{for strips}.
+\]
+For each variable the $j$th substituted power has highest exponent $2j$ with coefficient one. Subtract this power times the coefficient at $2j$, in descending $j$, then repeat in the other variable. Equivalently, first invert the two $\delta$ substitutions and then shift the blue argument by $-\eta$. This recovers all coefficients exactly.
+
+\clearpage
+\section{Recording levels and cuts}\label{positions}
+The counter below permits a fixed finite set of additional labels on incidences. Tests may inspect a vertex or the two ends of one edge. A fixed number of additive statistics of polynomial range may also be retained. In these uses the additional choices are independent of the auxiliary signs and the plain status, so Lemma~\ref{sign} applies for each fixed labelling.
+
+\subsection{End positions}
+For the strip model require the root to have degree three. Give each red edge a bit, equal at its two ends. At a vertex the two red bits differ precisely when the vertex has degree three. Require the root dart to have bit one. Record the number $d$ of red edges with bit one, once per edge. For example one may count positive incidences on these edges, since each edge always has exactly one. Write $Z_N^{\rm end}(X,Y,z)$ for the sum over these marked maps, with factor $z^d$.
+
+On a single red circuit the assignment is unique. Beginning at the root, bit one continues exactly to the other end vertex, at position $1+d$. Additional red circuits might create choices or prevent a labelling, but all such terms retain powers of $X$ at least two after inversion. Lemma~\ref{root} gives
+\[
+      T(N,d)=[X Y^0 z^d]Z_N^{\rm end},
+      \qquad T_N=\frac N2\sum_{d=1}^{N-1}T(N,d).
+\]
+The second identity counts incidences between foldings and their two end levels using cyclic rotation. Equivalently compute $T_N$ by the unrestricted strip calculation.
+
+To prescribe the level of stamp one, rotate that level to the root and require the sole blue dart there to lie on the chosen odd bank. This is visible from its cyclic position relative to the outgoing red root dart. Direct the path from that vertex. No factor for orientation remains. There is also a direct symmetry. Replacing $p(i)$ by $p(N+1-i)$ exchanges the two end identities and either preserves or interchanges the two parity classes of edges. Thus each prescribed assignment contributes exactly $T(N,d)/2$.
+
+\subsection{Heights}
+For closed systems give the red edges a direction independent of the signs, one incoming and one outgoing at each vertex, with the root dart outgoing. For cut $i$ between $i$ and $i+1$ give vertices another bit. Require the root to have bit one, its red predecessor bit zero, exactly $i$ vertices to have bit one, and exactly one directed red edge to go from zero to one. The predecessor test can be made along the incoming edge using a root flag. On the single red circuit these conditions mark precisely the initial segment of length $i$. A blue edge contributes one to height if its endpoint bits differ.
+
+At tree edges test the labels on descent, at ordinary chords on pairing, and at edges between bands on reassembly. The latter tests carry endpoint data on the markers. Repeating the construction for any fixed number of cuts gives their joint distribution. As a consequence, for fixed $k$ the sum of $k$th powers of total arch span at each loop count also fits the bound. A span is the number of cuts crossed, so expand the $k$th power of the sum of heights and use at most $(N-1)^k$ joint queries, reusing heights for repeated cuts. Here a unit arch has span one. For related questions see \cite{height,span}.
+
+\clearpage
+\section{Cutting the contour into bands}
+Choose the least power of two $H\ge\sqrt N$ and put $K=4\lfloor N/H\rfloor$. For a candidate residue $0\le r<H$, divide the depths $0,\ldots,N-1$ into consecutive bands
+\[
+             [0,r],\quad [r+1,r+H],\quad [r+H+1,r+2H],\ \ldots
+\]
+truncated at $N-1$. Use only bands containing vertices, which form a prefix.
+
+\begin{lem}\label{tour}
+One can select a unique residue cutting at most $K$ edges and certify the choice with $\log_2 H$ additive counters in $[-N,N]$.
+\end{lem}
+\begin{proof}
+Start with the ordered residues $0,\ldots,H-1$. Bisect and retain the half containing fewer vertices by depth residue, breaking ties to the left. Repeat to a singleton. At most $\lfloor N/H\rfloor$ vertices survive. Every cut edge touches such a vertex since depths change by at most one. The degree bound proves the assertion.
+
+For proposed $r$, on each split along its route sum $+1$ for each vertex in the proposed half, $-1$ for each in its sibling and zero outside the split interval. Check a nonpositive total on a left choice and a strictly negative one on a right choice. These tests enforce each successive decision, even for empty halves.
+\end{proof}
+
+\subsection{The profile of a band}
+Project the depth-first traversal to the band. Band zero contains the root. Each later band contains an ordered forest whose trees are visited in sequence. Retain, in order, the following markers. Each incidence carries its color, sign or plain status and any additional local labels required at the edge.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Symbol & Event in the band\\
+\midrule
+$\tok I$ & Begin a tree, with the child incidence from the preceding band.\\
+$\tok O$ & End that tree and return, with no incidence data.\\
+$\tok D$ & Expand one child in the next band, retaining the parent incidence.\\
+$\tok A$ & Emit a chord stub to the preceding band.\\
+$\tok B$ & Emit a chord stub to the next band.\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no $\tok I$ or $\tok O$ in band zero. A $\tok D$ replaces a whole excursion. A tree edge between bands costs three markers, a chord between bands two. For global counts $D,A,B$ of the indicated symbols enforce
+\[
+                   A=B,\qquad D+B\le K,\qquad 3D+A+B\le 3K.
+\]
+In particular there are at most $2K$ marked stubs. The marker budget alone would not give this last bound for speculative tuples.
+
+The marker word $w$ has $|w|+1$ gaps numbered from zero, including the two end gaps and all empty gaps. Chords with both ends in the band are called \emph{ordinary}. The \emph{profile} $(w,J)$ records one unordered pair $ij$ for each two distinct gaps joined by at least one ordinary chord. Ordinary matchings are counted locally. Only their simple support $J$ and the marker word are needed for checking crossings with other bands.
+
+\clearpage
+\section{Reassembly from support alone}
+\begin{lem}\label{profiles}
+The number of ordered tuples of profiles within the budgets is $2^{O(K+1)}$. This also bounds prefixes of at most $K+1$ bands with at most $3K$ markers.
+\end{lem}
+\begin{proof}
+For a word of length $m$, the support is a noncrossing simple graph on $m+1$ cyclically ordered gaps. Alternation at four distinct gaps would force an ordinary crossing. Complete such a graph to a triangulation by adjoining the boundary and triangulating the remaining faces. On $q\ge3$ vertices there are at most $4^q$ triangulations and at most $2q$ edges per triangulation. This bounds the number of subgraphs by $16^q$. The cases $q=1,2$ are immediate. The alphabet is fixed. Each band after the first requires a tree edge between bands, so there are at most $K+1$ bands. The number of length lists follows by weak compositions of at most $3K$ into at most $K+1$ parts. Multiply the bounds. Triangulations are only a counting device. Store each profile once.
+\end{proof}
+\subhead{Decoder.}
+Keep one cursor per word. Scan band zero. At each $\tok D$ consume the next $\tok I$ in the next band, check the two incidences and scan that tree recursively up to its $\tok O$. Require all words exhausted, no missing visits and matching tree labels. The parent is at the maximum depth of its band and the child at the minimum of the next. Output the traversed gaps as blocks and the marked stubs as singletons, skipping the structurally empty gaps outside trees of a noninitial band. The expansion is unique by order of visitation.
+
+By Lemma~\ref{fifo} every marked pair starts with $\tok A$ and ends with $\tok B$. Scan the marked subsequence, pushing each $\tok A$ and pairing each $\tok B$ to the last unmatched $\tok A$. This is forced by noncrossing. Reject underflow, leftovers, wrong bands (an $\tok A$ in band $b+1$ requires a $\tok B$ in $b$) or incompatible incidences. For each signed pair charge the earlier sign.
+\begin{lem}\label{glue}
+Assuming locally noncrossing ordinary matchings and a successful decoder, the full matching is noncrossing exactly when no support edge alternates with a support edge of another band or with a marked pair.
+\end{lem}
+\begin{proof}
+The ordinary order of each band is unchanged. Each potentially occupied gap is a single block because every interruption was marked. A chord in one block cannot cross a foreign chord. Otherwise, for the two kinds of comparisons in the statement, the four positions are in disjoint blocks or singletons. Alternation depends only on their order. Each support edge is realized, so every detected crossing is genuine. Marked pairs have already been tested against one another.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.72cm,font=\small]
+\foreach \a/\b/\name in {0/2/$g_0$,3/5/$g_1$,6/8/$g_2$,9/11/$g_3$}{
+ \draw[line width=2pt,sea] (\a,0)--(\b,0);
+ \node[below] at ({(\a+\b)/2},0){\name};}
+\foreach \x/\y/\z in {.28/7.7/2.4,1.15/6.85/1.6,3.6/4.45/.85}{
+ \draw[ink,thick] (\x,0) .. controls (\x,\z) and (\y,\z) .. (\y,0);}
+\draw[ochre,dashed,very thick] (2.5,0) .. controls (2.5,2.8) and (8.5,2.8) .. (8.5,0);
+\foreach \x/\t in {2.5/D,5.5/D,8.5/D}{\node[below,ochre] at (\x,0){$\tok{\t}$};}
+\end{tikzpicture}
+\captionof{figure}{A block-order test, with positions shown schematically. Both solid links from $g_0$ to $g_2$ give one edge. A pair between the first and last child visits (dashed) crosses both.}
+\end{center}
+
+\clearpage
+\section{The calculation within a band}\label{dp}
+
+Fix $r$ and a band $[L,U]$. Generate its projected traversal by a finite controller. One frame stores the unprocessed suffix of a slot list and any bounded vertex data. The stack has at most $H$ frames. Its top depth is $L+$ stack size $-1$. A phase tracks the start, times between trees and the finish. A transition emits at most one marker or one ordinary stub, possibly neither.
+
+\subhead{Opening.}
+At the global root open a full list starting with the red root incidence. In a noninitial band open each tree with $\tok I$ at depth $L$. Given a parent incidence at the child, list the other slots starting just after it. At each opening choose once each legal linear incidence sequence including all local labels, with no token for permuting identical incidences. Check vertex predicates and charge one vertex, its end indicator, its tournament contributions, rule (a) and any vertex statistics. An $\tok I$ guesses the omitted incidence, to be checked on reassembly.
+
+\subhead{A slot and a return.}
+Consume the next slot by exactly one of these actions.
+\begin{enumerate}[label=\arabic*.]
+\item Open a child with compatible parent incidence, pushing its new frame if the current depth is less than $U$. At depth $U$ instead emit $\tok D$ when a next band is possible.
+\item Emit an ordinary stub with incidence data and current depth.
+\item At depth $L>0$ emit $\tok A$, or at depth $U<N-1$ emit $\tok B$. At a one-level band both boundary tests may apply.
+\end{enumerate}
+Pop an exhausted frame, emitting $\tok O$ if ending a noninitial tree. Finish band zero after the root. In another band, after a tree either finish or begin the next tree. Require at least one tree. With opening a child counted in its parent's slot step, at most $6N+1$ steps suffice, including a final stop. Chord endpoints are processed only once.
+
+\subsection{Algebra of table entries}
+Use formal sums indexed by profile and additive statistics, with integer coefficients. Include the two Laurent exponents among the statistics. Multiply by adding statistics and concatenating profiles in order. For $m=|w|$ put
+\[
+ (w,J)\cdot(v,F)=(wv,\ J\cup\{(m+i,m+j):(i,j)\in F\}).
+\]
+The last gap of $w$ and first of $v$ merge. The identity has empty word and support and zero statistics. Write $W$ for the linear operation on a balanced interior that adjoins the edge $(0,|w|)$ to $J$ when $|w|>0$, leaving all else unchanged. This wraps it in a new ordinary pair. Idempotence of set union applies only to the support. Equal keys always \emph{add} their integer coefficients.
+
+For a transition $e$, let $u_e$ be its monomial, with its marker if any, empty support and all immediate charges. Ordinary stub data are used separately in testing the pair. Let $v_{ef}$ be the monomial for a compatible ordinary pair in contour order, with empty profile and charges from rule (b) and any edge statistics. At an internal tree edge, edge statistics are included on descent. Defer cross-band edges to the decoder.
+
+\clearpage
+\section{Balanced runs and the outer sum}
+
+For controller states $p,q$ let $F_j(p,q)$ be the sum over $j$-step runs whose ordinary stubs are matched entirely within the run, without crossings. Neither endpoint stack need be empty. Let $E_0$ be transitions without ordinary stubs and $E_1$ the other transitions. For $e,f\in E_1$ write $e\sim f$ when colors and plain status agree, signs are opposite if present, endpoint labels pass the edge tests, and the first depth minus the second is zero or one. Initialize $F_0(p,q)=\mathbf1_{p=q}$ times the identity. For $j>0$ compute
+\begin{align*}
+ F_j(p,q)={}&
+ \sum_{\substack{e:p\to a\\ e\in E_0}} u_e F_{j-1}(a,q)\\
+ &+\sum_{\substack{e:p\to a,\ f:b\to c\\e,f\in E_1,\ e\sim f}}
+ \ \sum_{i=0}^{j-2} u_e\, W\bigl(F_i(a,b)\bigr)\,u_f\,v_{ef}\, F_{j-2-i}(c,q).
+\end{align*}
+In the second line the first stub has a unique partner step. No ordinary pair can link its interior and suffix. Conversely any two balanced runs with the indicated state joins give a valid matched run, with the outer pair surrounding exactly the first one. This proves the recurrence by induction, including runs crossing tree returns. Marker words and supports suffice even in partial runs because concatenation never splits an existing gap. The controller state, rather than the profile, enforces the tree traversal.
+
+In every partial table discard terms with more than $N$ openings or $3K$ markers as soon as they arise. Both counts are nondecreasing. Sum over all lengths from start to finish to obtain a numerical table $B_b[P]$ for each profile $P$ of band $b$. The following pseudocode uses convolution $\ast$ on the numerical indices only. A tuple $\pi$ retains the individual profiles in order. The empty tuple begins with unit mass.
+\begin{center}
+\begin{minipage}{.96\linewidth}\small
+\hrule\smallskip
+\textbf{Outer sum}\quad Initialize $R=0$.\\
+\textbf{for} $r=0,\ldots,H-1$ \textbf{do}\\
+\hspace*{1em} $C=\{() \mapsto 1\}$\\
+\hspace*{1em} \textbf{for} consecutive possible bands $b=0,\ldots,\min(K,\text{last band index})$ \textbf{do}\\
+\hspace*{2em} Compute $B_b$ by increasing run length. Set $C'=0$.\\
+\hspace*{2em} \textbf{for} $\pi$ in $C$ and $P$ in $B_b$ within the prefix budgets \textbf{do}\\
+\hspace*{3em} $\rho=\pi$ followed by $P$, \quad $V=C[\pi]\ast B_b[P]$.\\
+\hspace*{3em} Add the part of $V$ of size $<N$ to $C'[\rho]$.\\
+\hspace*{3em} If size $N$ occurs, check the final budgets, decode $\rho$ and test Lemma~\ref{glue}.\\
+\hspace*{3em} On success add the size-$N$ part with decoder charges to $R$, filtering\\
+\hspace*{3em} by end count, tournament and other target statistics.\\
+\hspace*{2em} Replace $C$ by $C'$, discarding zero entries.\\
+Invert the two substitutions in $R$ and extract the requested coefficients.
+\smallskip\hrule
+\end{minipage}
+\end{center}
+At a prefix it suffices to limit the number of bands and markers and the cumulative $D+B$. The final checks include all child visits and marked pairs. Discarding a partial numerical entry on grounds of size is safe since sizes only increase. Signed comparison totals must be allowed to change in either direction.
+
+\clearpage
+\section{Correctness and bit complexity}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First fix a rooted map with all auxiliary labels, including signs. Lemma~\ref{fifo} forces one tree and Lemma~\ref{tour} one residue. Its projected traversals, ordinary pairs and markers are fixed. The run recurrence counts each matched traversal once. The decoder recovers the original order and marked pairs, so this object enters the sum exactly once.
+
+Conversely, consider a successful tuple and any contributing realization in each local table. Inserting whole trees gives one rooted traversal with the specified depths. The matched stubs have compatible labels and pass the depth test. Lemma~\ref{glue} gives a noncrossing matching and Lemma~\ref{fifo} gives the reconstructed map with its unique tree. The required totals and all local predicates hold. In particular a successful choice of profiles works for \emph{every} underlying realization with the given statistics. If two realizations have different numbers of links between the same gaps they have already paid their individual chord factors. No later operation consults a multiplicity. Distributivity therefore gives the desired sum of weights even after such realizations are combined.
+
+All vertex factors and chord factors have been charged exactly once in the common contour order. Lemma~\ref{sign}, inversion, Lemma~\ref{root} and Section~\ref{positions} now give the claimed outputs.
+
+\subhead{State count.}
+A stack is a word of length at most $H$ over a fixed alphabet. Depth is inferred from the band and stack height, so states and transitions number at most $2^{O(H)}N^{O(1)}$. There is no independent depth or vertex name per frame. Lemma~\ref{profiles} also bounds partial run profiles, since the same ordered-gap argument applies to any balanced run. The number of numerical index vectors is at most $(cN+1)^{O(1+\log H)}$ for a constant $c$. There are $O(\log H)$ tournament counters and a fixed number of other indices. Even allowing partial runs that start with pre-existing frames, the length bound gives linear ranges for all our charges.
+
+Each term in the recurrence uses a constant number of states, transitions, lengths, partial profiles and numerical vectors. A sparse implementation can generate keys by combining existing entries and merging duplicates. Generating all tuples of bounded-length words and \emph{arbitrary} graphs would be wasteful. The outer sum instead extends existing prefixes by one band, using Lemma~\ref{profiles} and convolving numerical vectors at each step. Thus even the naïve Cartesian products of two current tables cost at most
+\[
+                       2^{O(H+K+\log^2(N+1))}
+\]
+operations. There are at most $N$ bands per residue, $H$ residues and polynomially many lengths. A support can be processed as a sorted list. Polynomial work per key and even sequential searches of an entire table fit the same bound.
+
+\subhead{Coefficient sizes.}
+A run has $O(N)$ steps, at most polynomially many choices per step from a state, and at most $4^{O(N)}$ noncrossing matchings. Thus $O(N\log(N+1))$ bits suffice locally. Even an untruncated product for $N$ bands and the sum over all tuples have polynomial bit length. During inversion there are polynomially many subtractions by powers whose coefficient norms are at most $3^N$ for complete objects. Each subtraction increases maximum bit length by at most $O(N+1)$. Ordinary integer arithmetic suffices throughout. Since $H,K=O(\sqrt N)$ and $\log^2(N+1)=O(\sqrt N)$, both bit bounds follow.
+\end{proof}
+
+\clearpage
+\section{Small comparisons and scope}
+
+The supplement implements the band counter in Python. Its memoized form takes a starting state and either a request to finish the band or a request to close one specified outside stub. In the latter case the result includes the state just after that closing step. Opening a new pair requests its closer, wraps the returned interior and continues from the returned state. This is the first-partner recurrence with the right-hand state summed on return. A closing request holds one incidence and one depth. Nested requests are recursive calls, not a list in the table key. Remaining vertex and marker quotas decrease as events are consumed. See the supplement for the equivalence and pruning tests.
+
+\begin{center}
+\captionof{table}{Rows from the band calculation. $H$ lists the widths tested. Small widths exercise the interfaces even when a single band could suffice.}
+\begin{tabular}{@{}lcrll@{}}
+\toprule
+Model & Sites $N$ & $H$ & Row & Total\\
+\midrule
+Closed & 2 & 1, 2, 4 & $1$ & 1\\
+ & 4 & 1, 2, 4 & $2,2$ & 4\\
+ & 6 & 2, 4 & $8,12,5$ & 25\\
+ & 8 & 4 & $42,84,56,14$ & 196\\
+\midrule
+Strip & 2 & 1, 2, 4 & $2$ & 2\\
+ & 3 & 1, 2, 4 & $2,2$ & 6\\
+ & 4 & 1, 2, 4 & $2,4,2$ & 16\\
+ & 5 & 2 & $4,6,6,4$ & 50\\
+ & 6 & 2 & $6,12,12,12,6$ & 144\\
+\bottomrule
+\end{tabular}
+\end{center}
+The closed rows are in increasing component order and sum to the square of the corresponding Catalan number. Strip rows are in increasing distance order and the total uses the incidence identity of Section~\ref{positions}. The reference computations enumerate ordered matching pairs or permutations directly. A further enumeration fixes the lengths of the red circuits, pairs all remaining blue incidences and tests connectivity and Euler characteristic. After removing the symmetries of the unrooted red circuits, it agrees even on the other coefficients of $Z_N$ in these cases.
+
+\subhead{A negative control.}
+Use a three-vertex strip with one-level bands. The root has two child slots separated by a blue stub, with another blue stub after both. Its two children are end vertices. The root's blue stubs are paired to one another. Link the two children by a red chord and a blue chord in nested order. Specifically the contour is
+\[
+   r_1,\ b_1,\ q,\ b_2,\ r_2,\ q',
+\]
+where $q,q'$ are the root stubs and subscripts indicate the children. Take the tree slots red and both end vertices with one remaining red and one blue slot, in opposite orders. Each projected matching passes. The chord $qq'$ crosses both child links. This is a realizable pair of local controller runs, eliminated only on reassembly. The supplement also supplies a marked-pair control.
+
+These tests check finite instances. They do not establish the asymptotic theorem or measure a speedup over other methods. The implementation targets small comparisons. The argument uses two banks and makes no assertion about folding a general rectangle.
+
+\clearpage
+\section*{Provenance and contributions}
+Andre N.\ directed the research for Pan Arabica Systems. Ada Folio is the AI research credit for the source arguments, experiments and draft. OpenAI Codex produced the mathematics, code and manuscript, including the review and revision. The AI-assisted review supplied the contour test for the first-discovery tree, the resulting forced matching of boundary stubs, an independent turning proof and new implementations and checks. The project draft already used the tree contour, gap supports, a weighted sum over breadth-first trees and the two loop substitutions. The histogram selection and the motivation from signed weights are credited in Section~2. This manuscript has not undergone external peer review. Contact \textit{research@panarabicasystems.com}.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{4pt}\small
+\bibitem{A5} E.~Alepis. \emph{Exact subexponential counting of closed plane meanders}. Version 5.0, 27 November 2026. \doi{10.5281/zenodo.24588138}. Deposit abstract.
+\bibitem{A} E.~Alepis. \emph{Exact subexponential counting of closed plane meanders}. Version 6.0, 30 November 2026. \doi{10.5281/zenodo.24665063}. Deposit abstract. The concept record \doi{10.5281/zenodo.24421401} also displayed 6.0 at the literature check on 23 December 2026.
+\bibitem{S} E.~Alepis. \emph{End positions in stamp foldings: slides, meandric systems and exact counts}. Version 1.0, 29 November 2026. \doi{10.5281/zenodo.24647653}. Deposit abstract.
+\bibitem{span} E.~Alepis. \emph{Length and height of closed meanders: exact enumeration, marked-arc decompositions and scaling regimes}. 11 December 2026. \doi{10.5281/zenodo.25083108}. Deposit abstract.
+\bibitem{height} I.~Argunov. \emph{Sublinear height and the cyclic permutation of a uniform meander}. Version 1.0, 10 December 2026. \doi{10.5281/zenodo.25070661}. Deposit abstract.
+\bibitem{B} O.~Bernardi. Bijective counting of tree-rooted maps and shuffles of parenthesis systems. \arx{math/0601684v1}, 2006, Sec.~2.
+\bibitem{BGP} J.~Borga, E.~Gwynne and M.~Park. On the geometry of uniform meandric systems. \arx{2212.00534v2}, 2023, Sec.~1.2.
+\bibitem{DF} P.~Di Francesco, O.~Golinelli and E.~Guitter. Meanders and the Temperley--Lieb algebra. \arx{hep-th/9602025v1}, 1996, Sec.~3.
+\bibitem{J} I.~Jensen. A transfer matrix approach to the enumeration of plane meanders. \emph{J. Phys. A} \textbf{33} (2000), 5953--5963. \arx{cond-mat/0008178v1}.
+\bibitem{Koe} J.~E.~Koehler. Folding a strip of stamps. \emph{J. Combin. Theory} \textbf{5} (1968), 135--152. Cited via \cite{L}.
+\bibitem{L} S.~Legendre. Foldings and meanders. \arx{1302.2025v1}, 2013.
+\bibitem{MS} A.~Morin-Duchesne and Y.~Saint-Aubin. A homomorphism between link and XXZ modules over the periodic Temperley--Lieb algebra. \arx{1203.4996v3}, 2013, Sec.~3.3.
+\bibitem{M} R.~C.~Mullin. On the enumeration of tree-rooted maps. \emph{Canad. J. Math.} \textbf{19} (1967), 174--183. \doi{10.4153/CJM-1967-010-x}.
+\bibitem{O} V.~Osipov. \emph{Exact enumeration of closed and open meanders in $O^*(2^n)$ time and space via a first-crossing partition of matching pairs}. Version 1.0 preprint, 15 September 2026. \doi{10.5281/zenodo.22773574}. Deposit abstract.
+\end{thebibliography}
+\end{document}

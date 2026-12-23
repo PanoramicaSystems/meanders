@@ -1,0 +1,9 @@
+0 endpoints 1 matchings 1 Laurent slots
+2 endpoints 1 matchings 2 Laurent slots
+4 endpoints 2 matchings 8 Laurent slots
+6 endpoints 5 matchings 36 Laurent slots
+8 endpoints 14 matchings 184 Laurent slots
+10 endpoints 42 matchings 964 Laurent slots
+12 endpoints 132 matchings 4653 Laurent slots
+14 endpoints 429 matchings 22303 Laurent slots
+recovered 306 disk tables in 4217 degree/size/weight groups

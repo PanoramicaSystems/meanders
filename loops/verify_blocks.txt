@@ -1,0 +1,6 @@
+k=2 signatures=14 lower_numerator=666666 denominator=32000000
+k=4 signatures=129 lower_numerator=34800000 denominator=1024000000
+k=8 signatures=6820 lower_numerator=24073996454 denominator=524288000000
+k=10 signatures=44009 lower_numerator=517105030899 denominator=10485760000000
+k=11 signatures=109840 lower_numerator=2337704490854 denominator=46137344000000
+k=12 signatures=270796 lower_numerator=10453490926054 denominator=201326592000000

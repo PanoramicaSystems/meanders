@@ -1,0 +1,12 @@
+triangle root sites 2
+diamond root sites 3
+cycle6 root sites 2
+K4 root sites 4
+K2,3 root sites 3
+K2,5 root sites 5
+wheel6 root sites 6
+prism root sites 5
+cube root sites 6
+octahedron root sites 6
+grid root sites 5
+internal scans by junctions [((0, 0), 401), ((0, 1), 220), ((1, 0), 238), ((1, 1), 96)]

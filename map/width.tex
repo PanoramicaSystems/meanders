@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathpazo,microtype}
+\usepackage[top=24mm,bottom=24mm,left=26mm,right=26mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,titlesec,booktabs}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{sea}{HTML}{00675D}
+\definecolor{tour}{HTML}{AB4227}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={When both dimensions grow},pdfauthor={Ada Folio (AI research assistant) and Andre N. (research direction), Pan Arabica Systems}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\D}{D}
+\newcommand{\bits}{\log_2}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}When both dimensions grow}
+\rhead{\small\sffamily\color{sea}Pan Arabica Systems}
+\lfoot{\small\sffamily Preprint\enspace/\enspace 23 December 2026}
+\rfoot{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\small\sffamily\bfseries\color{sea}PAN ARABICA SYSTEMS\hfill COMPANION NOTE}\par
+\vspace{4pt}\hrule height .9pt\vspace{12pt}
+{\noindent\fontsize{22}{25}\selectfont\color{ink}\bfseries When both dimensions grow\par}
+\vspace{7pt}
+\noindent{\small\sffamily Ada Folio (AI research assistant, OpenAI Codex)\hfill Andre N. (research direction)}\par
+\vspace{12pt}
+\noindent
+In a labelled $r\times s$ stack, hinges in the same direction and of the same starting parity must have nonalternating endpoints. Let $H(r,s)$ count these orders, $T_s=H(1,s)$ and $\tau=\lim T_s^{1/s}$. This note is independent of the sparse-path argument. It adapts the pinning idea in \emph{Entropy and Exact Formulas for Square Map Foldings} \cite[\S2]{square}. We encode the column graph without column names, then recover them using a single strip. This removes an aspect-ratio restriction from the elementary estimate. We do not use the reported exact square rate.
+\begin{thm}\label{width}
+For $3\le r\le s$ and $N=rs$,
+\begin{equation}\label{count}
+ H(r,s)\le N T_s\, (N^2+1)^{6r}(8r+2)^{13s}(48r+2)^s\,2^{N/2}.
+\end{equation}
+In particular,
+\[
+ \limsup_{\min(r,s)\to\infty} H(r,s)^{1/(rs)}\le\sqrt2.
+\]
+The limsup over all rectangles with both dimensions at least two equals
+\[
+ \max_{2\le r<32768}\ \limsup_{s\to\infty} H(r,s)^{1/(rs)} .
+\]
+The cutoff is only a sufficient bound. No claim is made about which fixed height wins.
+\end{thm}
+
+\section{Two plane graphs on the same successor links}
+Close the linear stack into a directed cycle by joining the last cell to the first. Alternation is cyclically invariant. On an oriented sphere, draw the cycle as an equator with the horizontal hinges on its two sides, starting on the left in each row. They form disjoint paths. Thicken each path to a disk and contract the disks, keeping the directed cycle edges as links. This is a connected plane multigraph on $r$ vertices, allowing loops. A second drawing uses only vertical hinges and yields a connected plane graph on $s$ vertices with exactly the same links.
+
+Each disk has two slots at every cell along its path, one for the outgoing link and one for the incoming link. With positions $j=0,\ldots,n-1$, denote the two slots by $(j,0)$ and $(j,1)$, respectively. Their positive circular order, up to choice of orientation convention, is
+\[
+ (j,j\bmod2)\ \text{in increasing }j,\qquad
+ (j,1-(j\bmod2))\ \text{in decreasing }j .
+\]
+Indeed, at a cell the order is outgoing, left hinge if present, incoming, right hinge if present. Following the disk boundary switches between incoming and outgoing at each hinge, and turns around at the end. In particular the slots in each half are monotone in position.
+
+\section{Pinning lemma}
+In either drawing with $q\ge3$ disks delete the loops temporarily. In the resulting connected loopless graph mark, or \emph{pin}, every link incident to a face of length at least three. Face length counts edge sides, with repetitions. No face has length one. A length-two face uses distinct parallel links, since a bridge alone could bound such a face only in a connected graph of two vertices. By Euler's formula,
+\[
+ \sum_f (|f|-2)=2q-4,\qquad \sum_{|f|\ge3}|f|\le6q-12 .
+\]
+So we have at most $6q$ pinned links.
+
+The pinned graph is connected. To see this, follow a maximal chain of parallel links joined successively by length-two faces. A cyclic chain would exhaust the rotations at both ends and isolate two disks. Otherwise the extreme links are pinned. Retaining the extremes keeps this adjacency, and deleting interior links merges only length-two faces into a single length-two face. A link incident to no length-two face is itself pinned. This proves both connectivity and preservation of all longer faces, even when their boundary walks repeat vertices.
+
+Every free slot lies in a determined corner of the pinned graph. Give it the face of that corner as a label. On faces of length above two, append the identity of its disk to the label. In the original drawing the two slots of every unpinned link have the same label. Indeed, the unpinned nonloops lie in the parallel strips just described, and the temporarily deleted loops stay in one face and on one disk. Each label is therefore confined to at most two disks. We need only this necessary condition on free links.
+
+\section{Counting completions}
+Fix both pinned graphs with their slot positions. Fix the links pinned in either, deleting their slots from further consideration. Group remaining slots by the ordered pair of row and column labels. Each group involves at most two rows and two columns and hence at most four cells. It must link its outgoing slots bijectively to its incoming slots. Write $S$ and $T$ for the respective cell sets. We count only records realized by a single successor cycle.
+
+Four sources would force a permutation of a proper subset of the cells, impossible since $N>4$. For three sources the sets must overlap in exactly two cells, since equality would again trap a cycle. The three links form a path from the unique member of $S\setminus T$ through the two common cells to the unique member of $T\setminus S$. There are at most two orders. With two sources there are at most two bijections and with one there is just one. Thus every group with a choice consumes at least two distinct sources, and all choices together cost at most $N/2$ bits. Geometric constraints between groups can only reduce this bound.
+
+\section{Recovering the column names}
+Writing down an arbitrary label in $1,\ldots,s$ at every column disk would cost too much for very long sheets. Use the following data instead. All logs in the estimates are to base two.
+
+\sub{Row pins}
+List up to $6r$ directed links by true cell pairs, with padding. This costs at most $(N^2+1)^{6r}$ possibilities. The row rotation systems of the pins are now fixed. Let $J$ be the set of physical column numbers appearing at their ends. Then $|J|\le12r$.
+
+\sub{Column pins}
+Record the connected plane graph of column pins without vertex names. A slot now needs only a row number and an incoming or outgoing bit. Choose a spanning tree and traverse its boundary beginning at a chosen root corner. At each vertex read the pinned slots in positive rotation, starting with the parent slot at a nonroot vertex. Emit its slot information and one of four types for each incidence. The types mean parent, descend to a child, open a nontree edge, or close one. Immediately after a descent, encode the child recursively. Emit an end symbol when done with a vertex. This names vertices in order of discovery.
+
+The matching of nontree incidences is forced by the opening and closing word. A regular neighborhood of the tree is a disk and its complement is a disk, in which the residual links are disjoint arcs on the contour in the recorded order. Thus the usual stack recovers their partners, including parallel links. There are at most $12s$ incidences and $s$ end symbols. With a padding symbol this costs at most $(8r+2)^{13s}$ possibilities.
+
+\sub{Locating slots without naming all columns}
+For each anonymous column record its parity and whether it equals a particular member of $J$ or lies in a particular gap of $J$, including the exterior gaps. There are at most $2(2|J|+1)\le48r+2$ possibilities per column. Each named column in $J$ now has a unique anonymous identity. This translates every row pin to anonymous coordinates. For every other row slot its parity and direction select the monotone half of the disk boundary, and its gap determines its position relative to every pin there. This determines its corner and hence its label. No order among the unpinned slots in the same gap is needed. Column labels already follow from the column graph and the true row numbers.
+
+\sub{Final decoding}
+Use the group choices to reconstruct the whole successor cycle on pairs of true rows and anonymous columns. Specify its first cell in $N$ ways. The restriction to the first row in physical column names is a strip order, recorded in $T_s$ ways. Match its ranks to the order in which the anonymous columns appear in that row. This recovers the unique true column name of each disk and hence the original linear stack. Multiplying the bounds proves \eqref{count}.
+
+\section{Consequences}
+The strip bound $T_s\le8^s$ follows by encoding the opening and closing signs of the two alternating banks at every level and using the one-path count in \cite{paths}. Alternatively a direct directed encoding costs a factor of two in addition to $\binom{s}{2}4^s$ for $s\ge2$, also at most $8^s$. From \eqref{count},
+\[
+ \frac{\log H(r,s)}{rs}\le\frac12+\frac{68+38\log r}{r}.
+\]
+Indeed $\log N\le s$ for $s\ge r\ge 4$ and the row charge per cell is at most $6(1+4\log r)/r$ by monotonicity in $s$. Use $8r+2\le16r$ and $48r+2\le64r$. For $r=3$ the same displayed bound follows directly using $H\le N!$ for $s=3$ and the preceding argument otherwise. The error is decreasing and below $0.02$ at $r=32768$.
+
+Two rows can be stacked in disjoint intervals, with any strip in one row and the reverse level order in the other. The vertical hinges are nested. Hence $H(2,s)\ge T_s$. The classical $T_{10}=14060$ \cite{sawada} gives $\log\sqrt{\tau}\ge(\log 1406)/20>0.52$ by supermultiplicativity of $T_s/s$. This small count can also be checked by fixing the first level to zero and testing the $9!$ permutations of the remaining levels. Thus heights at least $32768$ are separated from the two-row lower rate. Transposing first, the remaining heights constitute a finite union, proving Theorem~\ref{width}.
+
+\smallskip\noindent\small
+The pin technique and binary bound are credited to \cite{square}. Under the research direction of Andre N., OpenAI Codex (credited as Ada Folio) developed the anonymous-column encoding and fixed-height deduction, wrote the checks and drafted this note. It has not undergone external peer review.
+\begin{thebibliography}{3}
+\bibitem{square} \href{https://github.com/zamadatix/square-map-foldings/blob/1901743b6e5de4391a32124d0cdae93c8eeca000/exploration/paper-source/entropy-and-exact-formulas-for-square-map-foldings.tex}{Entropy and exact formulas for square map foldings}, \texttt{zamadatix/square-map-foldings}, rev. \texttt{1901743b6e5d}, December 2026.
+\bibitem{paths} Pan Arabica Systems, Sparse paths and a strict gap for rectangular map foldings, preprint, 23 December 2026, \S2.
+\bibitem{sawada} J. Sawada and R. Li, \href{https://doi.org/10.37236/2404}{Stamp foldings, semi-meanders, and open meanders: fast generation algorithms}, Electron. J. Combin. \textbf{19} (2012), P43.
+\end{thebibliography}
+\end{document}

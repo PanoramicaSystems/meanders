@@ -1,0 +1,5 @@
+2 {'objects': 2, 'restored': 8, 'triple': 4, 'reversed': 4, 'odd': 8, 'opened': 0, 'red_max': 2, 'redrawn': 0, 'strict': 0, 'direct': 4, 'one_blue_max': 3, 'direction_controls': 4}
+3 {'objects': 6, 'restored': 96, 'triple': 48, 'reversed': 24, 'odd': 72, 'opened': 24, 'red_max': 4, 'redrawn': 31, 'strict': 0, 'direct': 72, 'one_blue_max': 5}
+4 {'objects': 26, 'restored': 1104, 'triple': 552, 'reversed': 318, 'odd': 768, 'opened': 288, 'red_max': 6, 'redrawn': 577, 'strict': 48, 'direct': 944, 'no_blue': 20, 'one_blue_max': 7}
+5 {'objects': 130, 'restored': 14680, 'triple': 7340, 'reversed': 3846, 'odd': 9480, 'opened': 4040, 'red_max': 8, 'redrawn': 10341, 'strict': 1160, 'direct': 13290, 'no_blue': 160, 'one_blue_max': 9}
+6 {'objects': 652, 'restored': 6520, 'triple': 3260, 'reversed': 614, 'odd': 3612, 'opened': 1820, 'red_max': 2, 'redrawn': 3389, 'strict': 1088, 'direct': 5376, 'one_blue_max': 11}

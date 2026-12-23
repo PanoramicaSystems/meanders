@@ -1,0 +1,9 @@
+m 0 b 1 permutation verification True
+m 1 b 1 permutation verification True
+m 2 b 3 permutation verification True
+m 3 b 14 permutation verification True
+m 4 b 81 permutation verification True
+m 5 b 538 permutation verification False
+m 6 b 3926 permutation verification False
+m 7 b 30694 permutation verification False
+failed exposure control and width cutoff passed

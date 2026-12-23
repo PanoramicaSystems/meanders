@@ -1,0 +1,4 @@
+(3, 3) {'size1': 184, 'live_bits': 16, 'ties': 0, 'ties_with_bits': 0, 'renamed': 72, 'orders': 152, 'size2': 16}
+(3, 4) {'size1': 2560, 'live_bits': 164, 'ties': 0, 'ties_with_bits': 0, 'renamed': 922, 'orders': 1296, 'size2': 164}
+(3, 9) {'size1': 8978, 'live_bits': 390, 'ties': 952, 'ties_with_bits': 223, 'renamed': 590, 'orders': 1100, 'size2': 390}
+(4, 12) {'size1': 15600, 'live_bits': 0, 'ties': 600, 'ties_with_bits': 0, 'renamed': 590, 'orders': 600}

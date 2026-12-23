@@ -1,0 +1,15 @@
+triangle 3 edges 6 disk sides 2 collections 8 subsets 48 roots
+seam mutant [(((), 0, 0, 0), 1), (((), 3, 3, -2), 1), (((), 3, 3, 2), 1)] correct [(((), 0, 0, 0), 1), (((), 3, 3, -2), 1), (((), 3, 3, 2), 1)]
+diamond 5 edges 26 disk sides 4 collections 32 subsets 208 roots
+seam mutant [(((), 0, 0, 0), 1), (((), 3, 3, -2), 1), (((), 3, 3, 0), 2), (((), 3, 3, 2), 1), (((), 4, 6, -4), 1), (((), 4, 6, 4), 1)] correct [(((), 0, 0, 0), 1), (((), 3, 3, -2), 2), (((), 3, 3, 2), 2), (((), 4, 6, -2), 1), (((), 4, 6, 2), 1)]
+cycle6 6 edges 30 disk sides 2 collections 64 subsets 240 roots
+K4 6 edges 56 disk sides 8 collections 64 subsets 448 roots
+seam mutant [(((), 0, 0, 0), 1), (((), 3, 0, -4), 1), (((), 3, 0, 4), 1), (((), 3, 6, -2), 2), (((), 3, 6, 0), 2), (((), 3, 6, 2), 2), (((), 4, 6, -4), 1), (((), 4, 6, -2), 1), (((), 4, 6, 0), 2), (((), 4, 6, 2), 1), (((), 4, 6, 4), 1)] correct [(((), 0, 0, 0), 1), (((), 3, 0, -2), 1), (((), 3, 0, 2), 1), (((), 3, 6, -2), 3), (((), 3, 6, 2), 3), (((), 4, 6, -2), 3), (((), 4, 6, 2), 3)]
+K2,3 6 edges 44 disk sides 4 collections 64 subsets 352 roots
+K2,5 10 edges 302 disk sides 11 collections 1024 subsets 8 roots
+wheel6 10 edges 382 disk sides 22 collections 1024 subsets 8 roots
+prism 9 edges 268 disk sides 16 collections 512 subsets 8 roots
+cube 12 edges 1280 disk sides 32 collections 4096 subsets 8 roots
+octahedron 12 edges 1280 disk sides 68 collections 4096 subsets 8 roots
+grid 12 edges 550 disk sides 14 collections 4096 subsets 8 roots
+combined counts [((0, 0), 5392), ((0, 1), 940), ((1, 0), 940), ((1, 1), 352), ('empty', 882), ('oracle', 1120), ('roots', 1344)]

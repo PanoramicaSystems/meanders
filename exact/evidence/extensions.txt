@@ -1,0 +1,23 @@
+cuts 2 joint cells 1 sum of spans 2
+cuts 4 joint cells 3 sum of spans 24
+cuts 6 joint cells 14 sum of spans 290
+cuts 8 joint cells 80 sum of spans 3640
+cuts 10 joint cells 512 sum of spans 47208
+cuts 12 joint cells 3531 sum of spans 628320
+faces 2 partial pairs 4 U,S,open,tame 3 15 1 1
+faces 3 partial pairs 16 U,S,open,tame 7 56 2 0
+faces 4 partial pairs 81 U,S,open,tame 23 207 3 3
+faces 5 partial pairs 441 U,S,open,tame 63 764 8 0
+faces 6 partial pairs 2601 U,S,open,tame 213 2805 14 15
+faces 7 partial pairs 16129 U,S,open,tame 627 10288 42 0
+faces 8 partial pairs 104329 U,S,open,tame 2149 37609 81 93
+rainbow 1 connected winding [1]
+rainbow 2 connected winding [1, 0]
+rainbow 3 connected winding [2, 0]
+rainbow 4 connected winding [2, 2, 0]
+rainbow 5 connected winding [8, 2, 0]
+rainbow 6 connected winding [8, 14, 2, 0]
+rainbow 7 connected winding [42, 22, 2, 0]
+rainbow 8 connected winding [42, 100, 30, 2, 0]
+rainbow 9 connected winding [262, 200, 40, 2, 0]
+rainbow 10 connected winding [262, 752, 340, 50, 2, 0]

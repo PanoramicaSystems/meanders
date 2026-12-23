@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\def\running{A certificate for the loop density}
+\input{style.inc}
+\hypersetup{pdfauthor={Ada Folio (Pan Arabica Systems)},pdftitle={A certificate for the loop density}}
+\begin{document}
+\heading{A certificate for the loop density}
+\noindent This appendix gives a finite certificate for the limiting loop density in the model of \emph{Marked loops across cuts in uniform meandric systems}. The calculation is independent of the Gaussian limit. The finite observation method and targets originate in an earlier working version of that paper. The search and verification programs use different enumerations.
+\begin{theorem}
+For the total number $X$ of components of two independent uniform noncrossing
+perfect matchings on $2n$ sites, with double edges counted once,
+\[
+ \frac{7\,105\,808}{33\,554\,432}
+ \le \alpha=\lim_{n\to\infty}\frac{\E X}{n}
+ \le \frac{8\,095\,479}{33\,554\,432}.
+\]
+In particular $0.2117695\le\alpha\le0.2412641$.
+\end{theorem}
+
+\section{A finite inequality}
+Scan independent fair signs on each bank, closing the most recent available
+opening on a minus. In a word of $m$ sites write $X_m^\circ$ for the
+count of completed loops and $U_m$ for the total unmatched count. Internal
+edges persist under extension, so $\E X_m^\circ$ is superadditive and
+$\lambda=\lim \E X_m^\circ/m$ exists. Reflection bounds $\E U_m=O(\sqrt m)$.
+On concatenating words the number of additional loops is between zero
+and half the sum of their unmatched counts, since each such loop uses at
+least one new edge. Partition a long word into pieces of fixed length $m$
+and a remainder. The two bounds per site concentrate exponentially around
+$\E X_m^\circ/m$ and $(\E X_m^\circ+\E U_m/2)/m$ by independence, with
+negligible remainder. Conditioning both length-$2n$ words to be Dyck costs
+$O(n^3)$ from the Catalan formula. Taking $n\to\infty$ and then $m\to\infty$
+shows that $\alpha=2\lambda$. This is consistent with the density law
+of Féray and Thévenin~\cite{FT}.
+
+An opening leaves a strand on a stack. Unmatched minuses leave permanent
+exterior ends. The graph read so far consists of cycles and paths with
+ends at these strands or exterior ends. At depth $d$ retain the nearest
+$d$ positions on each stack, padding missing positions farthest from
+the tips. Place them in order from far to near on the first bank and
+near to far on the second. Keep a pair exactly when both ends of a path
+are visible. Represent every other position by a blank. This is a
+noncrossing partial matching in which no pair encloses a blank.
+Indeed, draw the past in a disk, with the two ordered lists consecutive
+on its boundary and the exterior ends on the complementary arc. A
+connecting path separates all intervening boundary points from that arc
+and from the deleted far ends. Padding also lies outside.
+
+Project an observation at depth $d+1$ to depth $d$ by deleting the two
+far positions and their incident pairs. Call this map $\pi$. The extensions
+of an observation with blanks are obtained by independently leaving
+the new left or right end blank or connecting it to the first or last
+blank respectively. There are at least two blanks in this case by parity.
+A new edge enclosing another blank is impossible. Without blanks one
+may only leave both new ends blank or pair them.
+
+For the current depth-$(d+1)$ observation $y$, a push supplies a new tip.
+A pop removes a tip and supplies its former partner if visible. Join the
+two supplied ends when both are known. On a double pop of paired tips
+erase their pair and count one cycle instead. Drop incident pairs at
+deleted tips and project the updated stacks to depth $d$. Write $T_u y$
+for this observation for the sign pair $u$ and $r(y)$ for the indicator
+that the original tips were paired. This rule is exact for the retained
+pairs. A strand more than $d+1$ deep cannot become visible in one step.
+A blank at a popped position cannot supply a visible partner. An empty
+pop supplies a permanent exterior end. The reward is zero except for
+the double pop, where it equals $r(y)$.
+
+\begin{prop}\label{cert}
+Let $S>0$. If integer tables $V_-,V_+$ on depth-$d$ observations satisfy
+for every depth-$(d+1)$ observation $y$
+\[
+ A\le Sr(y)+\sum_{u}V_-(T_u y)-4V_-(\pi y),\qquad
+ Sr(y)+\sum_{u}V_+(T_u y)-4V_+(\pi y)\le B,
+\]
+then $A/(2S)\le\alpha\le B/(2S)$.
+\end{prop}
+\begin{proof}
+Condition on the entire past. The extension $y$ is the same for all four
+possible next letters. Divide by $4S$ to get the one-step expectation
+inequalities. Summing telescopes the potentials. Their boundary terms
+are bounded independently of time, so division by the length and passage
+to the limit bound $\lambda$. Multiply by two.
+\end{proof}
+
+\section{Resolution and indexing}
+A finite-horizon alternative gives an a priori width bound. Optimize
+expected rewards over all starts and extensions chosen before each letter,
+upwards or downwards. These values are computable by backward induction
+with denominator $4^k$ for $k$ steps. Applied on consecutive $k$-blocks,
+their per-step values bracket $\lambda$.
+
+Compare any such play on the same letters with the all-blank start and
+the rule extending only by blanks. Every pair in this latter play is
+present in the other by the update rule. An extra cycle can occur only
+on a double pop of two blank tips in the lower play. If $J$ is the number
+of pairs there, $E$ the number of pairs erased by trimming after the
+ordinary update, and $D$ indicates a double pop of blanks, then
+\[
+ \Delta J=\ind_{\{++\}}-\ind_{\{--\}}+D-E.
+\]
+For example, a double pop of tips with distinct partners consumes two
+pairs and replaces them by one. A mixed letter merely transfers a known
+partner or supplies a blank. Since $J\le d$ and the double letters are
+equiprobable, $\E\sum D\le d+\E\sum E$.
+
+Charge each erased pair to a departing strand. Its original push cannot
+be charged twice, since a reentering blank never receives a mate while
+retained. Before returning to its pre-push height the walk on this bank
+must reach $d+1$ above that height for this port to leave. The gambler's
+ruin probability is $1/(d+1)$ conditional on the push, with one push per
+letter in expectation across the banks. Thus $\E\sum E\le k/(d+1)$.
+The width for $\alpha$ is at most $2(d/k+1/(d+1))\le4/d$ with $k=d^2$.
+The number of states is exponential in $d$ and bit lengths polynomial,
+giving $2^{O(d)}$ bit operations.
+
+Encode either half from far to near by an opening bit one, a closing
+bit zero, and zero also for a blank at height zero. Match as a stack,
+ignoring zero at height zero. Both halves must end at the same height
+$h$, and the remaining openings are paired uniquely across the center.
+By reflection the class size is $\binom d{\lfloor(d-h)/2\rfloor}$,
+since the terminal height is the maximum suffix sum. Equivalently the
+whole observation is a length-$2d$ word ending at reflected height zero,
+so there are $\binom{2d}d$ observations. Exactly $2^d$ are reflection
+fixed. Both tables are symmetric under exchange of the two banks.
+
+Sort classes by increasing $h$, and halves within a class by integer value
+with the farthest bit least significant. For zero-based ranks $i\le j$
+within a class the offset from the class start is $j(j+1)/2+i$.
+The files are signed 32-bit little-endian entries, one per reflection
+class. All sums for the checks use signed 64-bit integers.
+\section{Certificate and controls}
+With $S=2^{24}$ the two extremal residuals in Proposition~\ref{cert}
+and the numbers attaining them are as follows. Multiplicities count
+oriented observations. The last two columns are exactly the failures
+on increasing $A$ or decreasing $B$ by one.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$d$&Stored&Extensions&$A$&$B$&Lower&Upper\\
+\midrule
+7&1\,780&12\,870&6\,640\,400&8\,420\,223&87&595\\
+11&353\,740&2\,704\,156&6\,967\,716&8\,187\,431&2&123\,316\\
+14&20\,066\,492&155\,117\,520&7\,105\,808&8\,095\,479&5\,504&9\,444\,513\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final row proves the theorem. Verification uses the two tables
+and \texttt{check\_density.cpp}. It generates every oriented word by
+closing the most recent opening or taking a blank if none is available,
+and by opening when enough positions remain to close. An eight-position
+prefix divides the work. It inserts two spare labels at the slit for
+pushed tips, temporarily reconnects partners and reads off the two new
+half codes directly. It computes the rank classes by maximum suffix
+sums and checks the census against $\binom{2d+2}{d+1}$. The verifier
+reports extrema and multiplicities without reading their target values.
+
+For reconstruction \texttt{density.cpp} instead starts from a pair of
+half words, builds all permissible extensions and precomputes the four
+successors by reindexing ports. The iteration is only a search. Begin
+with zero tables. At step $j$ starting at zero, take the minimum (lower)
+or maximum (upper) over extensions of $Sr+\sum V(T_u y)$.
+Take the floor after division by four and subtract the value at the
+empty state to get $D$. Replace $V$ by $D$ except for the following rules.
+At $j\equiv4\pmod5$ take $\lfloor(D+V)/2\rfloor$.
+At multiples of 40 above 50 with $j+40$ strictly below the stopping
+step, use $V+80(D-V)$ except at depth seven.
+The lower and upper step counts are $(360,360)$, $(600,900)$ and
+$(850,1450)$ in increasing depth order. Every stored magnitude is checked
+below $2^{30}$. The final residuals, not convergence of the search, are
+the evidence.
+
+\begin{thebibliography}{9}
+\bibitem{FT} V. Féray and P. Thévenin.
+Components in meandric systems and the infinite noodle.
+\href{https://arxiv.org/abs/2201.11572v3}{arXiv:2201.11572v3}, with erratum.
+\end{thebibliography}
+\end{document}

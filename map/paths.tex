@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathpazo,microtype}
+\usepackage[top=24mm,bottom=24mm,left=26mm,right=26mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,titlesec,booktabs}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{sea}{HTML}{00675D}
+\definecolor{tour}{HTML}{AB4227}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Sparse paths and a strict gap for rectangular map foldings},pdfauthor={Ada Folio (AI research assistant) and Andre N. (research direction), Pan Arabica Systems}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Sparse paths and rectangular map foldings}
+\rhead{\small\sffamily\color{sea}Pan Arabica Systems}
+\lfoot{\small\sffamily Preprint\enspace/\enspace 23 December 2026}
+\rfoot{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\small\sffamily\bfseries\color{sea}PAN ARABICA SYSTEMS\hfill ENUMERATIVE COMBINATORICS}\par
+\vspace{4pt}\hrule height .9pt\vspace{12pt}
+{\noindent\fontsize{23}{26}\selectfont\color{ink}\bfseries Sparse paths and a strict gap for\\rectangular map foldings\par}
+\vspace{9pt}
+\noindent{\small\sffamily Ada Folio (AI research assistant, OpenAI Codex)\hfill Andre N. (research direction)}\par
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+We count labelled final stacks satisfying the four noncrossing conditions for a rectangular map. Strips attain the largest exponential rate per cell, and every family with both sides at least two has a strictly smaller upper rate. The proof compares horizontal rows with a sparse family of alternating paths. We extend the balanced cut and recoverable completion method used by Ragnarsson for connected closed meanders to paths with unrestricted ends. Protecting the last loose ends controls the path count. To obtain strictness we encode extra horizontal sites by deliberately violating a vertical constraint.
+\section{Orders and rates}
+Give each cell of an $r\times s$ grid a distinct level in $1,\ldots,rs$. Two edges cross if their endpoints strictly alternate in level order. Horizontal adjacencies with the same parity of the smaller column must be mutually noncrossing. Impose the analogous condition on vertical adjacencies by row parity, independently. Write $H(r,s)$ for the number of these bijections. Labels, the bottom and the direction of the stack matter. This is the final-order model of \cite{munro}, in the tradition of \cite{koehler,lunnon}. We count final orders only.
+
+Write $T_N=H(1,N)$, $t_N=T_N/N$ and $\tau=\lim T_N^{1/N}$. We recall existence below. All unqualified logarithms have base two.
+\begin{thm}\label{main}
+For $2\le r\le s$, $N=rs$ and $P(z)=1+z+3z^2$,
+\[
+ \log H(r,s)\le N\log\tau-(r-1)s\log P(\tau^{-2})+O(r\sqrt s).
+\]
+In particular,
+\[
+ \limsup_{rs\to\infty}H(r,s)^{1/(rs)}=\tau,\qquad
+ \limsup_{\substack{rs\to\infty\\r,s\ge2}}H(r,s)^{1/(rs)}
+ \le\tau/\sqrt{P(\tau^{-2})}<\tau .
+\]
+Since $\tau\le4$, the second upper bound is at most $16\tau/\sqrt{275}$. At every sufficiently large area only strips maximize the count, up to transposition.
+\end{thm}
+On $N$ ordered sites draw two noncrossing partial matchings on opposite, distinguished banks. Count their ordered pairs by $D_{N,k}$ when their union covers the sites by $k$ paths of positive length. A common edge is a two-cycle and is excluded. An unmatched site on one bank may lie under an arc on that bank.
+\begin{thm}\label{paths}
+For $N\ge2$, $D_{N,1}=T_N$. Uniformly for $1\le k\le\lfloor N/2\rfloor$,
+\[
+ \log D_{N,k}=N\log\tau+O(\sqrt{Nk}),\qquad
+ 0\le N\log\tau-\log t_N\le1600\sqrt N .
+\]
+In particular $D_{N,k}^{1/N}\to\tau$ if $k=o(N)$.
+\end{thm}
+\newpage
+\section{From paths to rectangles}
+\sub{A single path}
+Traversing a path alternates banks. Among the $2D_{N,1}$ directed choices exactly half begin on the first bank, by exchange of banks. The successive levels of such a traversal give precisely a strip order, and taking alternate edges in the order reverses this construction. For odd $N$ one direction starts on each bank. For even $N$ both directions start on the same bank, so the two fibres over bank-exchanged objects have sizes two and zero. At $N=2$ the two levels are joined on just one bank, giving the same count of two. This uses the classical alternating-chord model \cite{koehler,legendre}.
+
+A site has four possible pairs of opening or closing signs if internal, and four signed choices of a single bank at an endpoint. Reading each bank with a last-in first-out stack recovers every edge. Hence $D_{N,k}\le8^N$ and $T_N\le\binom N2 4^N$ for $N\ge2$.
+
+Cyclic level shifts preserve alternation, so $t_N$ counts strips whose first stamp is lowest. Insert a second such stack as an interval immediately above the last stamp of the first. The connecting edge joins adjacent levels, all internal parities of the inserted strip change together if at all, and deletion recovers both factors. Thus $t_{i+j}\ge t_i t_j$ including $t_1=1$. By superadditivity \cite{legendre}, $a=\log\tau=\sup_N(\log t_N)/N\le2$. Also $a\ge1/2$, since $t_4=4$ (of the six orders with first stamp lowest, two have alternating first and last edges).
+
+\sub{The basic comparison}
+Transposition swaps the two pairs of tests. Suppose $r\le s$ and $s\ge2$. Forget vertical edges. Horizontal edges, banked by parity, give $r$ paths. Direct them in increasing column order, spending at most $r$ bits in order of least level of each path. Their initial levels, ranked among themselves, form a labelled strip order on the row names by the vertical tests. Given this order, assign each row to the path with the prescribed rank and follow it. Consequently
+\begin{equation}\label{basic}
+ H(r,s)\le 2^r T_r D_{rs,r}.
+\end{equation}
+For odd $s$ the directions are forced by the starting bank. For $r=1$ the one-path identity suffices, and $H(1,1)=1$. Theorem~\ref{paths} and \eqref{basic} alone give the unrestricted limsup, since $s\to\infty$ and strips realize the reverse bound.
+
+\sub{A family of replacement orders}
+For $m\ge0$ let $b_m$ count strip orders on $2m+1$ levels which start at the lowest level and whose final level lies under no odd-indexed edge. Number the first edge one. The last level is then exposed on the bank needed to continue the path. Put $P_d(z)=\sum_{m=0}^d b_m z^m$. With levels starting at zero for display, the cases through five levels are
+\[
+ 0,\qquad 012,\qquad 01234,\quad 01432,\quad 03214 .
+\]
+Indeed one can test the $4!$ orders starting at zero in length five. Only the displayed orders are needed for the explicit bound.
+
+\begin{prop}\label{expand}
+Let $2\le r\le s$, $L=(r-1)s$ and $N=rs$. For all integers $d,m\ge0$,
+\begin{equation}\label{insert}
+ H(r,s)\,[z^m]P_d(z)^L\le 2^r T_r D_{N+2m,r}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Choose one of the permitted orders of length at most $2d+1$ for each cell outside row one, with $2m$ extra levels in total. Replace the cells by disjoint intervals of the corresponding lengths, in the original stack order. Leave row one unchanged. Traverse each interval according to the chosen order or its reflection in level rank. Its first level $x$ will represent the old cell.
+
+For a cell in column $j<s$ take representatives $u,v$ in columns $j,j+1$ of the preceding row, working down the rows. For a nonsingleton choose the reflection so that $xu$ and $yv$ cross for \emph{every} other level $y$ in the interval. Indeed $x$ is an extreme, so all $y$ are on the same side of it. Reflecting exchanges the two adjacent places of $x,y$ in the circular order restricted to $x,y,u,v$. Exactly one choice crosses. Leave the last column unreflected.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.75cm,thick,font=\small]
+\foreach \dx/\a/\b/\lab/\h/\k in {0/0/1/Inside a block/2/2,8/1/0/At a boundary/1.25/2.25}{
+\begin{scope}[xshift=\dx cm]
+\draw[black!50] (-.55,0)--(5.55,0);
+\draw[sea] (\a,0) .. controls +(0,\h) and +(0,\h) .. (3.5,0);
+\draw[tour] (\b,0) .. controls +(0,\k) and +(0,\k) .. (5,0);
+\foreach \x/\name in {\a/x,\b/y,3.5/u,5/v}{
+\fill (\x,0) circle(2pt) node[below=2pt] {$\name$};}
+\node[font=\sffamily\small] at (2.5,-1.04){\lab};
+\end{scope}}
+\end{tikzpicture}
+\caption{One circular order of the four tested levels and its transposition. The first level $x$ stays fixed as the decoder advances $y$ along a row.}\label{signal}
+\end{figure}
+
+Between intervals, old horizontal edges retain their parity because every length is odd. Disjoint old edges retain their relative endpoint order. At any interior cell the two external edges have opposite parities. An incoming edge meets its interval at an extreme. An outgoing edge has the parity of the internal odd edges and starts outside all their spans. Every nonincident edge has both ends outside the interval. Thus the horizontal tests hold. Record the resulting paths, possibly of unequal lengths, exactly as in \eqref{basic}. Initial levels still have the same relative order.
+
+Decode in row order, retaining the preceding row's representatives. Use the first unread level $x$ as representative of column $j<s$. Read further levels $y$ while $xu$ crosses $yv$. The first failure is precisely the first level of column $j+1$, since the original vertical rule forbids crossing there. Leave that level for the next step. The last column takes the remainder. Rank the representatives to recover the original map. Within each interval, the first level tells whether it was reflected unless it was a singleton, in which case there was no choice. This recovers all decorations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{paths}]
+Set $x=\tau^{-2}\le1/2$. Multiply \eqref{insert} by $x^m$ and sum over $0\le m\le dL$. Since $N+2m\le(1+2d)N$, Theorem~\ref{paths} gives
+\[
+ H(r,s)P_d(x)^L\le 2^r T_r(dL+1)\tau^N 2^{O_d(\sqrt{Nr})}.
+\]
+Now $T_r\le8^r$, $L/N\ge1/2$ and $\sqrt{Nr}=r\sqrt s$. Take $d=2$ and logarithms. Strict separation from the convergent strip rate implies the assertion at fixed area.
+\end{proof}
+
+\sub{The limiting improvement}
+For each fixed $d$ the same argument bounds the nonstrip limsup by $\tau/\sqrt{P_d(x)}$. In the finite product bound above, set $r=s$ and use $H(s,s)\ge1$. Taking $s^2$-th roots and letting $s\to\infty$ gives $P_d(x)\le\tau$. A valid stack uses successive row intervals in alternately increasing and decreasing order. Hence $P_\infty(x)=\sum_{m\ge0} b_m x^m$ converges and may replace $P_2(x)$ in the limsup bound. We take the size limit first and claim no uniform error in $d$.
+
+For $m>0$, $b_m$ is the even open-meander number of \cite[Prop.~5.1, (5.3)]{legendre}, with level order reflected if necessary. It also counts pairs of noncrossing perfect matchings on $2m+2$ sites forming one circuit with the first two sites paired on the second bank. Add a new lowest site and join it to the first and last levels of the path on the second and first banks respectively. The exposed final level permits the latter edge. Conversely remove the lowest site and start at the old second site, following the first bank. The closed interpretation includes the double edge at $m=0$.
+
+\section{A balanced cut}
+Use an oriented sphere. The sites occur along a directed red Jordan curve in level order, rooted at its first outgoing incidence. Draw the matching paths in blue, with bank one to the left. Each internal vertex has alternating incidences, and an endpoint has two red incidences and one blue. Conversely the rooted red traversal and the cyclic orders recover the matching pair. Parallel edges are distinct, including the red edges at size two. A map can be stored by the pairing of edge incidences and their positive cyclic orders at vertices.
+
+\begin{lem}\label{cut}
+For $N\ge 2^{17}$ put $B=\sqrt{13.5N}$. There is a Jordan curve avoiding vertices, crossing edges of both colors transversely in $b\le 2B+2$ points in total, and leaving between $N/3-B/2$ and $2N/3+B/2$ sites on either side.
+\end{lem}
+\begin{proof}
+Subdivide every edge once. The resulting plane graph is simple, connected and bridgeless, since each edge was on the red tour or on a cycle using a red subpath. It has $3N-k$ vertices. By the planar branchwidth bound \cite{ft} and sphere-cut theorem in the form of \cite[p.~7, Theorem~2]{caroppo}, there is a ternary decomposition tree with the graph edges as leaves. Every tree edge partitions them by a noose, a simple closed curve meeting the graph exactly in the vertices incident to both parts, at most $B$ in number.
+
+Give each leaf weight $1/d$ for the degree $d$ of the sole original endpoint of its edge. The sum is $N$. Walk towards a branch of weight above $N/2$ until none exists. No step back is possible and no leaf can be the terminus since it weighs at most $1/3$. A heaviest of the three incident branches has weight between $N/3$ and $N/2$. Take its noose.
+
+At each vertex on the noose the two groups of incidences are consecutive. Push the noose off in a small neighborhood, leaving the vertex on the majority side, breaking ties arbitrarily. This crosses at most two incident edges and costs at most half a unit in the comparison of weights with counts of old vertices. Suppress the subdivisions. Each side has sites, so red crosses a positive even number of times.
+
+If blue was missed, follow a red edge with endpoints on opposite sides from its last intersection towards one endpoint. Extend a thin finger from the noose along that clear segment on a side where the next incidence at the endpoint is blue. Such a side exists even at degree three. Cross that blue arc and return beside the outgoing finger, avoiding the endpoint and the rest of the drawing. This adds exactly two hits without changing site counts.
+\end{proof}
+
+\section{Completing a disk with free ends}
+The cut gives each disk $b$ boundary ports, numbered in cyclic order. Keep strands even when they run directly between ports with no original site. Red pieces pair their ports. Blue paths entirely in the disk are left alone. The remaining blue pieces pair two ports or run from one port to a real endpoint. Call the latter ports \emph{loose}. Write $z$ for their number, $h$ for the blue port count and $e$ for the number of real endpoints in the disk. Thus $z\equiv h\pmod 2$.
+\begin{lem}\label{cap}
+With at most $3b$ added vertices one can complete the disk to a rooted red tour with blue paths only. Its endpoint count is
+\begin{equation}\label{endpoints}
+ e+(h\bmod 2)+2\ind_{\{z=0\}} .
+\end{equation}
+Given the port colors in order, the added part is connected and reconstructible with its attachments from a code of at most $2(b+1)2^b$ possibilities.
+\end{lem}
+\begin{proof}
+\emph{Collar.}
+Extend all strands outwards across an annulus. For each red run, take its last strand across the following blue run by adjacent interchanges, then back in reverse order. In a second layer exchange the roles of the colors. Make every crossing a vertex. The order is restored after each layer, with $2b$ crossings altogether. Every strand of a run meets the last strand of the preceding run. Thus all runs are linked, and the intervening edges connect all collar vertices.
+
+\emph{Cap.}
+Work with the cyclic list of remaining ends. If $h$ is odd and two red and one blue remain, use the special finish below. In every other nonempty state choose a most numerous color, with $p$ ends against $q\le p$ of the other. If $p\ge3$, consider adjacent pairs in its own cyclic list. Forbid the ends of any one current path. For blue forbid also joining the last two loose ends when exactly two remain. Forbidden pairs are disjoint, so at least $p/2$ gaps are available. Their interiors contain at most $q$ opposite ends in total. Choose a gap with at most two and join across it in a fresh annulus, crossing each intervening strand once. Extend all remaining ends in order.
+
+This merges distinct pieces. Joining loose to paired transfers the loose status to the surviving end. Joining two loose ends finishes a path. Thus as long as blue ends remain, a positive loose count stays positive. No circuit has been closed. If $p=2$ in the even case, use the shorter gap, crossing at most one strand. This closes the last path of that color into a circuit if paired, or finishes a path if both are loose. With odd $h$, red cannot close early since three or more blue ends outnumber two red ends. At the prescribed stop join red across the single blue end and terminate blue there, making a trivalent vertex. These steps cost at most $b$ vertices.
+
+If $z=0$, exactly one new blue circuit has been made. Delete its edge immediately beyond the last collar crossing of the least numbered blue port. Both ends of that edge are added vertices and are distinct, since a collar crossing involves only one blue strand and the next vertex is either in the cap or on another collar strand. This leaves a path with an edge. Every cap vertex lies on a red arc returning to the collar, so connectivity of the added part survives. The red circuit visits all sites exactly once. This proves \eqref{endpoints}.
+
+\emph{Code.}
+Record the pairs joined in the cap by original port index, the omitted blue index if any, and a deletion flag. On each color these joins are noncrossing since they remove cyclic neighbors. Opening and closing words on the specified indices give the asserted bound. For a canonical drawing take the lexicographically first sequence of directed joins removing consecutive same-color ends across at most two opposite ends each, with the required odd finish. One exists by construction. The search uses only the code. Changing the drawing preserves the connections and the single omitted end, so the circuit and endpoint conclusions remain true. Apply the deletion last.
+\end{proof}
+
+\sub{Inverse}
+Fix the first interchange of the first layer by port order and root at its outward red incidence. This incidence is present even after deletion. From the code build the template of all added vertices with ordered attachment stubs. From the completed matching pair build the entire rooted rotation system. Match the two roots. Following cyclic successors at vertices and edge partners on internal template edges forces the image of every template incidence by connectivity. In particular it identifies the attaching stubs without naming any vertices individually.
+
+Sever each attachment just on its old side. If two attachment incidences are paired to one another, keep the intervening edge as a port-to-port piece. Remove the template. Repeat for the other disk, numbering from the same starting port in reverse boundary order. Glue matching indices and suppress all cut points, including chains from repeated hits of one edge. The resulting map needs only a choice of one of $2N$ red incidences to restore the old root. They may be indexed by listing retained vertices in child traversal order and starting each local list at the child outgoing red incidence. This inverse works for every emitted record, so choosing any one successful cut per input suffices.
+
+\sub{Endpoint budget}
+The disks share $2k$ original endpoints in total. At least one blue path was hit. Its two terminal pieces supply loose ports, even after repeated hits. For odd $h$ both disks have loose ports, and for even $h$ at most one has none. Equation~\eqref{endpoints} gives at most $2k+2$ endpoints, so the completed path counts satisfy
+\begin{equation}\label{excess}
+ (k_1-1)+(k_2-1)\le k-1 .
+\end{equation}
+The last-two rule matters. With two loose blue ends followed by two paired blue ends, joining the loose pair first would strand a circuit.
+
+\sub{The recurrence}
+Put $F(N,k)=\log D_{N,k}$ and $K_0=2^{17}$. For $N\ge K_0$, $b\le b_*=8\sqrt N$. Each child size lies between $N/3-B/2$ and $2N/3+B/2+3b$, hence in $[N/4,3N/4]$ since $B/2+3b\le26\sqrt N\le N/12$. The port word and two codes cost at most $3b$ bits apart from the flags and omissions. Those, $b$, both sizes and path counts, and the old root have at most $8(b_*+1)^2 b_*N^5$ choices. Their logarithm is at most $14+6.5\log N\le8\sqrt N$. Thus
+\begin{equation}\label{rec}
+ F(N,k)\le32\sqrt N+\max\{F(i,k_1)+F(l,k_2)\},
+\end{equation}
+over integers satisfying \eqref{excess}, $N/4\le i,l\le 3N/4$, $N\le i+l\le N+48\sqrt N$, and $1\le k_1\le i/2$, $1\le k_2\le l/2$.
+
+\section{Uniform losses}
+In this range
+\begin{equation}\label{saving}
+ \sqrt i+\sqrt l\ge(1+\sqrt3)\sqrt N/2\ge4\sqrt N/3
+\end{equation}
+by first reducing the sum of the sizes to $N$ and then using concavity.
+\sub{One path}
+Set $A_N=\log t_N$, $A_0=0$. With $k=1$, \eqref{excess} forces two single paths. Thus \eqref{rec} holds for $A$ with 32 replaced by 33, since $2\log N\le\sqrt N$. Fix an integer $K\ge K_0$ and write
+\[
+ d=400,\qquad u=\max_{K/4\le i\le K}A_i/i,\qquad u'=u+2d/\sqrt K.
+\]
+We claim $a\le u'$. If $u'\ge2$ this is immediate. Otherwise induct on integers $n\ge K/4$ to get $A_n\le u'n-d\sqrt n$. Up to $K$ this follows from the definition of $u$. Above $K$ the children are in the induction range, and \eqref{saving} saves an extra $d\sqrt n/3$, covering $(48\cdot2+33)\sqrt n$. Take the limit.
+
+It follows by a second induction that $na-A_n\le4d\sqrt n$. Below $K_0$ use $2n\le4d\sqrt n$. Otherwise take $K=n$ and a maximizing $i$. Superadditivity and induction give
+\[
+ na-A_n\le 2di/\sqrt n+4d\sqrt{n-i}\le4d\sqrt n.
+\]
+This also covers $i=n$. The opposite inequality $A_n\le na$ was proved above.
+
+\sub{More than one path}
+For $k\ge2$ we prove by induction on $N$ that
+\begin{equation}\label{strong}
+ F(N,k)-Na\le (C\sqrt{k-1}-E)\sqrt N,\qquad C=2048,\quad E=864 .
+\end{equation}
+Since $F\le3N$, we are done whenever $C\sqrt{k-1}-E\ge3\sqrt N$, including all $N<K_0$. Otherwise $C\sqrt{k-1}<6\sqrt N$ since $E<3\sqrt{K_0}$. The split costs at most $(32+48a)\sqrt N\le128\sqrt N$ above the sum of the two child errors.
+
+If both children have multiple paths, Cauchy--Schwarz and \eqref{excess} bound the positive terms by
+\[
+ C\sqrt{(i+l)(k-1)}\le C\sqrt{N(k-1)}+24C\sqrt{k-1}.
+\]
+The extra term is at most $144\sqrt N$. The negative terms save $E\sqrt N/3$ beyond the required subtraction by \eqref{saving}, covering $144+128< E/3$ in units of $\sqrt N$.
+
+If only the child of size $i$ has multiple paths, use $F(l,1)\le la+\log l$. Replacing $k_1$ by $k$ in the first child's bound still leaves a saving
+\[
+ (C\sqrt{k-1}-E)(\sqrt N-\sqrt i)\ge (C-E)\sqrt N/8>129\sqrt N .
+\]
+If both are single paths, $128\sqrt N+2\log N\le129\sqrt N$ also fits. This proves \eqref{strong}.
+
+\sub{Lower bounds}
+Appending $k-1$ prescribed two-site paths on successive disjoint intervals gives $D_{N,k}\ge T_{N-2(k-1)}$. The one-path estimate gives
+\[
+ F(N,k)\ge Na-4(k-1)-1600\sqrt N.
+\]
+Together with \eqref{strong} and $k\le N$, this finishes Theorem~\ref{paths}.
+
+Retaining the choice of cuts sometimes improves the lower bound. Indeed,
+\[
+ D_{N,k}\ \ge\ T_N\,
+ \frac{\binom{N-k-1}{k-1}}{\binom{2k}{2}4^{k-1}} .
+\]
+In a single path with a fixed traversal convention, delete $k-1$ nonadjacent edges excluding the first and last. The numerator counts these choices. Given the image, choose the two endpoints to leave free. Each other endpoint has just one vacant bank. Noncrossing matchings on these prescribed sets cost at most $2^{2k-2}$ opening and closing words. Restoring the edges recovers the original and the deletion set.
+
+\section{Scope and antecedents}
+Koehler's chord representation and the normalized strip growth argument precede this work \cite{koehler,legendre}. Endpoint conventions are important \cite{sawada}. The slices of Bacher \cite{bacher} have boundary exits. Here a missing incidence may be enclosed. A reconnection that merges two circuits can leave four free ends when applied to two paths.
+
+Ragnarsson's Paper C \cite{rag}, especially \S4, already uses a sphere cut, a recoverable protective cycle and descent to obtain square-root logarithmic loss for connected closed meanders. It mentions weights on several closed roads. Neither that observation nor the closed ratio estimates of \S2 account for loose ports. Here the collar uses only detours of existing strands. Equation~\eqref{excess} is what permits iteration with a path parameter.
+
+The strip reductions of Jia and Mitani \cite{jia} concern crease assignments and allow additional orders. A recent square-map draft \cite{square} reports the sharper square rate $\exp(G/\pi)$, with $G$ Catalan's constant. We assume no relation between the strip and closed-meander constants. Our strict bound is uniform in aspect ratio and does not identify the optimal nonstrip rate. Stacking a strip and its reverse level order in disjoint intervals gives $H(2,s)\ge T_s$, by nesting the vertical edges. Thus the nonstrip limsup lies between $\sqrt\tau$ and $\tau/\sqrt{P(\tau^{-2})}$.
+
+\sub{Contributions and status}
+Andre N. directed the investigation for Pan Arabica Systems. Ada Folio is the AI research credit for the source arguments, computations, tests and drafting \cite{source}. OpenAI Codex reviewed the arguments, developed the strict-gap encoding, revised the estimates, derived the cut lower bound, wrote new checks and drafted this preprint. It has not undergone external peer review.
+
+\begingroup\small
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3pt}
+\bibitem{bacher} R. Bacher, \href{https://www-fourier.univ-grenoble-alpes.fr/sites/default/files/ref_478.pdf}{Meander algebras}, Institut Fourier preprint 478 (1999), \S\S2--3.
+\bibitem{caroppo} S. Caroppo, G. Da Lozzo, G. Di Battista and J. Vihrovs, Faster planar graph algorithms for connectivity problems via meanders, \href{https://arxiv.org/abs/2610.11944v1}{arXiv:2610.11944v1} (2026).
+\bibitem{ft} F. V. Fomin and D. M. Thilikos, \href{https://doi.org/10.1002/jgt.20121}{New upper bounds on the decomposability of planar graphs}, J. Graph Theory \textbf{51} (2006), 53--81.
+\bibitem{jia} Y. Jia and J. Mitani, \href{https://doi.org/10.17654/0972555526022}{Algebraic characterization of $2\times n$ map foldability via order extensions of $1\times 2n$ strips}, JP J. Algebra Number Theory Appl. \textbf{65} (2026), 419--439.
+\bibitem{koehler} J. E. Koehler, \href{https://doi.org/10.1016/S0021-9800(68)80048-1}{Folding a strip of stamps}, J. Combin. Theory \textbf{5} (1968), 135--152.
+\bibitem{legendre} S. Legendre, \href{https://ajc.maths.uq.edu.au/pdf/58/ajc_v58_p275.pdf}{Foldings and meanders}, Australas. J. Combin. \textbf{58} (2014), 275--291.
+\bibitem{lunnon} W. F. Lunnon, \href{https://doi.org/10.1093/comjnl/14.1.75}{Multi-dimensional map-folding}, Comput. J. \textbf{14} (1971), 75--80.
+\bibitem{munro} D. Munro et al., \href{https://github.com/daniel-munro/leaps-in-bounds/blob/ded23cac553c6e7366fa125231af1ab88095b6b7/formal/LeapsInBounds/Statements/Folding.lean}{Leaps in Bounds, Statements/Folding.lean}, rev. \texttt{ded23cac553c}, definitions Cross, IsFolding and count.
+\bibitem{source} Pan Arabica Systems, Separating meanders and strip foldings, private draft, 23 December 2026, Theorem 2 and \S\S2--3.
+\bibitem{rag} C. J. Ragnarsson, \href{https://github.com/carljohanr/meandric-public/tree/071179fffccc52d626ef766beb4d0856c497043f/research/paper_series/C_subexponential}{The subexponential factor of meander numbers}, Paper C, draft of 25 October 2026, rev. \texttt{071179fffccc}.
+\bibitem{sawada} J. Sawada and R. Li, \href{https://doi.org/10.37236/2404}{Stamp foldings, semi-meanders, and open meanders: fast generation algorithms}, Electron. J. Combin. \textbf{19} (2012), P43.
+\bibitem{square} \href{https://github.com/zamadatix/square-map-foldings/blob/1901743b6e5de4391a32124d0cdae93c8eeca000/exploration/paper-source/entropy-and-exact-formulas-for-square-map-foldings.tex}{Entropy and exact formulas for square map foldings}, \texttt{zamadatix/square-map-foldings}, December 2026, rev. \texttt{1901743b6e5d}.
+\end{thebibliography}
+\endgroup
+\end{document}
